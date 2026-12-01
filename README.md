@@ -75,6 +75,8 @@ The certificate combines the per-occupation asymptotic upper bounds with the geo
 
 [OneLongVariable](Goldbach1745928/OneLongVariable.lean) proves the single completed interval bound of §3.10. The unweighted discrepancy from the reduced residue mean is at most one, and the weighted bound holds for any nonnegative monotone weight.
 
+[OccupationMultiplicity](Goldbach1745928/OccupationMultiplicity.lean) proves the exact factorial multiplicity of the fixed band allocation in §6 and transfers bounds on labelled factor lists to the high-rank correction.
+
 The historical V6 library remains available under `Goldbach174602/` and can be built with `lake --wfail build Goldbach174602`.
 
 ## Cite and reuse

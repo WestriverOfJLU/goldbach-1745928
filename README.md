@@ -21,6 +21,8 @@ lake --wfail build +Goldbach174602.RefinedBound
 
 Lean checks both scalar margins and derives the corresponding counting consequences under [RefinedAnalyticBounds](Goldbach174602/RefinedBound.lean).
 
+The [exact grid certificate](Goldbach174602/ExactGridCertificate.lean) also proves the geometric bound `J < 0.473556412`. It gives factor exponent `0.745923` with a normalized restricted count above `3/500000` using the V6 actual-count estimates.
+
 ## Numerical reproduction
 
 Check the supplied rational transcripts and the final inequalities from the repository root. This step uses only the Python standard library.
@@ -50,19 +52,13 @@ lake env lean Audit.lean
 
 The main library includes the counting identities and weight inequalities, the finite sieve and convolution reductions, parts of the prime distribution estimates, and the rational endgame. The build above was verified with Lean 4.33.0-rc1 on Windows using the pinned dependency versions.
 
-The following additional targets cover the geometric grid upper bound and exact coefficient packing used for the correction integral.
+The following additional target checks the simplex integration domains and the exact coefficient packing. It links the V6 correction integral to its directed rational upper bound. Recomputing the integer convolution in the kernel uses more memory than the main build.
 
 ```sh
-lake --wfail build +Goldbach174602.CorrectionPolynomialBound +Goldbach174602.ExactGridPacking
+lake --wfail build +Goldbach174602.ExactGridCertificate
 ```
 
-To recompute the correction grid's rational upper-bound comparison in the Lean kernel, build the additional arithmetic certificate. This target is more memory-intensive than the main library.
-
-```sh
-lake --wfail build +Goldbach174602.ExactGridArithmetic
-```
-
-The remaining work includes the distribution transfer above the square-root barrier, the asymptotic bounds for the actual marked counts, and the link between the correction integral and the final computed certificate. This repository contains the checked Lean modules from the project.
+The remaining work includes distribution transfer above the square-root barrier and the asymptotic estimates linking the actual prime counts to the signed sieve contribution, the correction integral, and the excluded semiprime mass.
 
 ## Cite and reuse
 

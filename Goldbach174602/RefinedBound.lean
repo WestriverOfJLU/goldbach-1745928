@@ -23,7 +23,7 @@ theorem four_mark_endpoint_lt_refinedK :
       14492987501 / 500000000000 < refinedK := by
   norm_num [refinedK]
 
-private theorem log_upper_from_five_terms {b z u : ℝ} (hz₀ : 0 ≤ z) (hz₁ : z < 1)
+theorem log_upper_from_five_terms {b z u : ℝ} (hz₀ : 0 ≤ z) (hz₁ : z < 1)
     (he : (1 + z) / (1 - z) = 1 / b)
     (hu : (∑ i ∈ Finset.range 5, z ^ (2 * i + 1) / (2 * i + 1)) +
       z ^ (2 * 5 + 1) / (1 - z ^ 2) < u / 2) :
@@ -63,7 +63,7 @@ structure RefinedAnalyticBounds (b : ℝ) : Prop where
   excludedSemiprimes :
     AsymptoticUpper (excludedNormalizedAt b) (refinedK * Real.log (1 / b))
 
-private theorem asymptoticLower_lt_liminf {f : ℕ → ℝ} {a c : ℝ}
+theorem asymptoticLower_lt_liminf {f : ℕ → ℝ} {a c : ℝ}
     (h : AsymptoticLower f a) (hc : c < a) :
     (c : EReal) < liminf (fun N => (f N : EReal)) evenAtTop := by
   have : evenAtTop.NeBot := evenAtTop_neBot

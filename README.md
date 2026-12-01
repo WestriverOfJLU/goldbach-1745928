@@ -10,6 +10,17 @@ Research materials for Jianzhao Wang’s preprint *The (1+1.74602) Bound in Gold
 
 The English PDF and TeX are the original V6 files. The [Chinese companion](paper/zh/Goldbach_174602_CN.pdf) is an earlier reader’s version, with its own [TeX source](paper/zh/Goldbach_174602_CN.tex). Use the English V6 for citations to the proof. The original TeX sources use XeLaTeX with Chinese fonts.
 
+## Tighter exponent from the V6 certificates
+
+The [refinement note](paper/notes/tighter-exponent.md) gives the directed margins for factor exponent 0.745928 with normalized restricted count above 1/400000, and for 0.745994 with the original count coefficient 3/5000. It uses the unrounded V6 transcripts and the V6 analytic estimates.
+
+```sh
+python numerics/supplement/verify_refined.py
+lake --wfail build +Goldbach174602.RefinedBound
+```
+
+Lean checks both scalar margins and derives the corresponding counting consequences under [RefinedAnalyticBounds](Goldbach174602/RefinedBound.lean).
+
 ## Numerical reproduction
 
 Check the supplied rational transcripts and the final inequalities from the repository root. This step uses only the Python standard library.

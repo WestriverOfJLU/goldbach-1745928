@@ -8,8 +8,14 @@ namespace Goldbach174602
 open Filter
 
 noncomputable def ordinaryNormalized (N : ℕ) : ℝ := (chenPrimes N).card / H N
-noncomputable def restrictedNormalized (N : ℕ) : ℝ := (restrictedPrimes boundExponent N).card / H N
-noncomputable def excludedNormalized (N : ℕ) : ℝ := (excludedTriples boundExponent N).card / H N
+noncomputable def restrictedNormalizedAt (b : ℝ) (N : ℕ) : ℝ :=
+  (restrictedPrimes b N).card / H N
+
+noncomputable def excludedNormalizedAt (b : ℝ) (N : ℕ) : ℝ :=
+  (excludedTriples b N).card / H N
+
+noncomputable def restrictedNormalized : ℕ → ℝ := restrictedNormalizedAt boundExponent
+noncomputable def excludedNormalized : ℕ → ℝ := excludedNormalizedAt boundExponent
 noncomputable def weightedNormalized (N : ℕ) : ℝ := (weightedSum N : ℝ) / H N / 7
 noncomputable def correctionNormalized (N : ℕ) : ℝ := (correctionSum N : ℝ) / H N / 7
 
@@ -47,22 +53,26 @@ theorem weighted_normalized_le_ordinary {N : ℕ} (hN : 2 ≤ N) :
   unfold weightedNormalized correctionNormalized ordinaryNormalized
   linarith only [hdiv]
 
-theorem ordinary_eq_restricted_add_excluded (N : ℕ) :
-    ordinaryNormalized N = restrictedNormalized N + excludedNormalized N := by
+theorem ordinary_eq_restricted_add_excluded_at {b : ℝ} (hb₀ : 0 ≤ b) (hb₁ : b ≤ 1) (N : ℕ) :
+    ordinaryNormalized N = restrictedNormalizedAt b N + excludedNormalizedAt b N := by
   have h : ((chenPrimes N).card : ℝ) =
-      ((restrictedPrimes boundExponent N).card : ℝ) + ((excludedTriples boundExponent N).card : ℝ) := by
-    exact_mod_cast counting_partition (b := boundExponent) (by norm_num [boundExponent])
-      (by norm_num [boundExponent]) N
-  unfold ordinaryNormalized restrictedNormalized excludedNormalized
+      ((restrictedPrimes b N).card : ℝ) + ((excludedTriples b N).card : ℝ) := by
+    exact_mod_cast counting_partition hb₀ hb₁ N
+  unfold ordinaryNormalized restrictedNormalizedAt excludedNormalizedAt
   rw [h, add_div]
 
-/-- The two inequalities of V6 Proposition `prop:reduction` in epsilon form. -/
-theorem countingReduction {L C B : ℝ}
+theorem ordinary_eq_restricted_add_excluded (N : ℕ) :
+    ordinaryNormalized N = restrictedNormalized N + excludedNormalized N :=
+  ordinary_eq_restricted_add_excluded_at (by norm_num [boundExponent])
+    (by norm_num [boundExponent]) N
+
+/-- V6's counting reduction for any fixed factor exponent in [0, 1]. -/
+theorem countingReductionAt {b L C B : ℝ} (hb₀ : 0 ≤ b) (hb₁ : b ≤ 1)
     (hl : AsymptoticLower weightedNormalized L)
     (hc : AsymptoticUpper correctionNormalized C)
-    (hb : AsymptoticUpper excludedNormalized B) :
+    (hb : AsymptoticUpper (excludedNormalizedAt b) B) :
     AsymptoticLower ordinaryNormalized (L - C) ∧
-      AsymptoticLower restrictedNormalized (L - C - B) := by
+      AsymptoticLower (restrictedNormalizedAt b) (L - C - B) := by
   constructor
   · intro ε hε
     obtain ⟨nL, hL⟩ := hl (ε / 2) (by linarith)
@@ -84,7 +94,15 @@ theorem countingReduction {L C B : ℝ}
     have hnB : nB ≤ N := by omega
     have hn₂ : 2 ≤ N := by omega
     linarith only [hL N hnL he, hC N hnC he, hB N hnB he,
-      weighted_normalized_le_ordinary hn₂, ordinary_eq_restricted_add_excluded N]
+      weighted_normalized_le_ordinary hn₂, ordinary_eq_restricted_add_excluded_at hb₀ hb₁ N]
+
+theorem countingReduction {L C B : ℝ}
+    (hl : AsymptoticLower weightedNormalized L)
+    (hc : AsymptoticUpper correctionNormalized C)
+    (hb : AsymptoticUpper excludedNormalized B) :
+    AsymptoticLower ordinaryNormalized (L - C) ∧
+      AsymptoticLower restrictedNormalized (L - C - B) :=
+  countingReductionAt (by norm_num [boundExponent]) (by norm_num [boundExponent]) hl hc hb
 
 /-- The analytic estimates still to be proved from V6 §§3–7. These are
 theorem hypotheses about the defined counts and do not add axioms to Lean. -/
@@ -129,26 +147,36 @@ theorem liminf_of_analyticBounds (h : AnalyticBounds) :
   exact ⟨(EReal.coe_lt_coe_iff.mpr hc₁).trans_le (le_liminf_of_le (by isBoundedDefault) h₁),
     (EReal.coe_lt_coe_iff.mpr hc₂).trans_le (le_liminf_of_le (by isBoundedDefault) h₂)⟩
 
-theorem representation_of_analyticBounds (h : AnalyticBounds) :
+theorem representation_of_positive_restricted {b : ℝ}
+    (h : EventuallyEven fun N => 0 < restrictedNormalizedAt b N) :
     EventuallyEven fun N => ∃ p r q : ℕ, p.Prime ∧ (r = 1 ∨ r.Prime) ∧ q.Prime ∧
-      N = p + r * q ∧ r ^ 50000 ≤ q ^ 37301 := by
+      N = p + r * q ∧ (r : ℝ) ≤ (q : ℝ) ^ b := by
   classical
-  obtain ⟨_, _, c, hc, N₀, hN₀⟩ := quantitative_of_analyticBounds h
+  obtain ⟨N₀, hN₀⟩ := h
   refine ⟨max 2 N₀, ?_⟩
   intro N hN he
-  have hcount := (hN₀ N (by omega) he).2
-  have hc₀ : 0 < c := by linarith
   have hn : 0 < H N := H_pos (by omega)
-  have hcard : 0 < (restrictedPrimes boundExponent N).card := by
-    have hnorm : 0 < restrictedNormalized N := hc₀.trans_le hcount
-    unfold restrictedNormalized at hnorm
-    have hpos := (lt_div_iff₀ hn).mp hnorm
-    rw [zero_mul] at hpos
-    exact_mod_cast hpos
+  have hcount := hN₀ N (by omega) he
+  unfold restrictedNormalizedAt at hcount
+  have hpos := (lt_div_iff₀ hn).mp hcount
+  rw [zero_mul] at hpos
+  have hcard : 0 < (restrictedPrimes b N).card := by exact_mod_cast hpos
   obtain ⟨p, hp⟩ := Finset.card_pos.mp hcard
   obtain ⟨hpN, hp, r, q, hr, hq, heq, hsize⟩ := Finset.mem_filter.mp hp
   have hpN' := Finset.mem_range.mp hpN
-  exact ⟨p, r, q, hp, hr, hq, by omega, (exponent_as_nat_powers r q).mp hsize⟩
+  exact ⟨p, r, q, hp, hr, hq, by omega, hsize⟩
+
+theorem representation_of_analyticBounds (h : AnalyticBounds) :
+    EventuallyEven fun N => ∃ p r q : ℕ, p.Prime ∧ (r = 1 ∨ r.Prime) ∧ q.Prime ∧
+      N = p + r * q ∧ r ^ 50000 ≤ q ^ 37301 := by
+  obtain ⟨_, _, c, hc, N₀, hN₀⟩ := quantitative_of_analyticBounds h
+  have hc₀ : 0 < c := by linarith
+  have hpositive : EventuallyEven fun N => 0 < restrictedNormalizedAt boundExponent N :=
+    ⟨N₀, fun N hN he => hc₀.trans_le (hN₀ N hN he).2⟩
+  obtain ⟨N₁, hN₁⟩ := representation_of_positive_restricted hpositive
+  refine ⟨N₁, fun N hN he => ?_⟩
+  obtain ⟨p, r, q, hp, hr, hq, hsum, hpow⟩ := hN₁ N hN he
+  exact ⟨p, r, q, hp, hr, hq, hsum, (exponent_as_nat_powers r q).mp hpow⟩
 
 theorem representation_real_of_analyticBounds (h : AnalyticBounds) :
     EventuallyEven fun N => ∃ p r q : ℕ, p.Prime ∧ (r = 1 ∨ r.Prime) ∧ q.Prime ∧

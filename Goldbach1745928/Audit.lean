@@ -1,6 +1,7 @@
 import Goldbach1745928.ExactGridCertificate
 import Goldbach1745928.RoughSquareRemoval
 import Goldbach1745928.ExcludedTruncation
+import Goldbach1745928.OneLongVariable
 
 #print axioms Goldbach1745928.liminf_of_refinedAnalyticBounds
 #print axioms Goldbach1745928.representation_of_refinedAnalyticBounds
@@ -13,3 +14,5 @@ import Goldbach1745928.ExcludedTruncation
 #print axioms Goldbach1745928.weightedLower_of_sieveBounds
 #print axioms Goldbach1745928.excludedUpper_of_largeExcluded
 #print axioms Goldbach1745928.largeExcluded_rough_eventually
+#print axioms Goldbach1745928.OneLongVariable.pointError_eq_coprimeMean
+#print axioms Goldbach1745928.OneLongVariable.weighted_interval_abs_le

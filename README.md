@@ -73,6 +73,8 @@ The certificate combines the per-occupation asymptotic upper bounds with the geo
 
 [ExcludedTruncation](Goldbach1745928/ExcludedTruncation.lean) proves that the small-product excluded semiprimes contribute `o(H_N)` and that both factors of every remaining excluded semiprime eventually exceed the fixed roughness cutoff used in §6.
 
+[OneLongVariable](Goldbach1745928/OneLongVariable.lean) proves the single completed interval bound of §3.10. The unweighted discrepancy from the reduced residue mean is at most one, and the weighted bound holds for any nonnegative monotone weight.
+
 The historical V6 library remains available under `Goldbach174602/` and can be built with `lake --wfail build Goldbach174602`.
 
 ## Cite and reuse

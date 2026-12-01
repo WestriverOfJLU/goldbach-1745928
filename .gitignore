@@ -1,0 +1,8 @@
+/.lake/
+/.lake-packages/
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.synctex.gz

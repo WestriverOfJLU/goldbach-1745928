@@ -1,0 +1,408 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=155mm,textheight=234mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fontspec,xeCJK}
+\IfFontExistsTF{Liberation Serif}
+  {\setmainfont{Liberation Serif}}
+  {\IfFontExistsTF{Times New Roman}
+     {\setmainfont{Times New Roman}}
+     {\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
+       ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]}}
+\IfFontExistsTF{Noto Serif CJK SC}
+  {\setCJKmainfont{Noto Serif CJK SC}}
+  {\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolSong-Regular.otf,BoldItalicFont=FandolSong-Bold.otf]}
+\usepackage{microtype,booktabs,longtable,array,calc,etoolbox,enumitem,needspace}
+\usepackage[unicode,hidelinks,hypertexnames=false]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 王建诏}
+\fancyhead[R]{\small 陈氏权重的二次改进}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{2em}\linespread{1.06}
+\setlength{\parskip}{0pt}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{3em}
+\setlength{\hfuzz}{2pt}
+\hypersetup{pdftitle={哥德巴赫问题的 (1+1.74602) 界：基于陈氏权重的二次改进},pdfauthor={王建诏}}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\theoremstyle{definition}
+\newtheorem{definition}{定义}[section]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\renewcommand{\abstractname}{摘要}\renewcommand{\proofname}{证明}\renewcommand{\refname}{参考文献}\renewcommand{\tablename}{表}
+\title{哥德巴赫问题的 \mbox{\((1+1.74602)\)} 界\\基于陈氏权重的二次改进}
+\author{王建诏（Jianzhao Wang）\\[4pt]\normalsize 中国科学院大学}
+\date{}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+对任意充分大的偶数 \(N\)，至少有 \(1.98805H_N\) 个素数 \(p<N\) 使余数 \(N-p\ge2\) 按重数计至多有两个素因子。至少有 \((3/5000)H_N\) 个素数加数 \(p\) 允许表示 \(N=p+rq\)，其中 \(q\) 为素数，\(r=1\) 或 \(r\) 为素数，且 \(r\le q^{0.74602}\)。这里 \(H_N=C(N)N/(\log N)^2\)，\(C(N)\) 为陈氏奇异因子。本文在权重中加入 \(\binom{v_2}{2}\)，其中 \(v_2\) 计数指数 \(\log_N\ell\) 落在 \([31/200,25/128)\) 内的素因子。定向有理数估计给出带符号筛项的系数 \(L>5.20024\)，并借助欧拉数卷积得到修正质量 \(J<0.473564\)。带四个标记的 Buchstab 展开给出素数乘积族的上界系数 \(K=6.783\)。取 \(b=0.74602\)，两个计数下界分别由 \(L-KJ\) 和 \(L-K(J+\log(1/b))\) 得到。
+\end{abstract}
+\noindent\textbf{关键词}　哥德巴赫问题、陈氏定理、加权筛、Buchstab 恒等式、良好可分解系数。\\
+\textbf{2020 年数学主题分类}　11N35, 11N36, 11P32。
+
+\section{引言}
+陈氏定理 \cite{chen} 断言，每个充分大的偶数都可以表示为一个素数与一个按重数计至多含两个素因子的整数之和。按第~\ref{statement-notation-and-reduction} 节的归一化，李润博 \cite[定理~1.1]{li} 证明了这类表示的计数下界为 \(1.9728H_N\)。当余数为合数时，还可以问，较小的素因子相对于较大的素因子能小到什么程度。Chan \cite[推论~1.4]{chan} 对此给出了 \(r\le q^{0.74816865}\)。本文同时改进计数下界和相对因子界。
+
+\begin{theorem}\label{thm:main}
+令 \(b=37301/50000=0.74602\)，并采用第~\ref{statement-notation-and-reduction} 节中 \(D_{1,2}(N)\)、\(D_b(N)\) 和 \(H_N\) 的定义。则
+\[
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_{1,2}(N)}{H_N}>1.98805,
+ \qquad
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_b(N)}{H_N}>\frac{3}{5000}.
+\]
+特别地，每个充分大的偶数 \(N\) 都可以表示为 \(N=p+rq\)，其中 \(p,q\) 为素数，\(r=1\) 或 \(r\) 为素数，且 \(r\le q^{0.74602}\)。
+\end{theorem}
+
+我们修改陈氏权重，对落在同一固定中间指数区间的无序素因子对赋予正权。这一增益既提高加权计数的下界，也改变来自至少三个素因子的余数的修正项。我们按这些余数在五个区间中的因子个数分类，再用欧拉数卷积估计所得的单纯形积分之和。
+
+\Needspace{8\baselineskip}
+Chan \cite[第~3--4 节、第~6 节及附录~C 和~F]{chan} 利用投影和带标签的卷积构造实际筛系数，并在选定的前缀（包括四因子前缀）上提高筛水平，以改进密度上界。本文采用相关的系数构造和 Lichtman 的大模数分布估计 \cite[命题~5.2 和~6.1]{lichtman}。证明中，第四标记的增益来自对带标记计数的精确 Buchstab 展开。我们对展开中的各项使用通常的单侧筛界，再由线性筛函数的微分恒等式求出默认筛水平下的比较量。由此得到修正项和被排除的半素数所需的上界。
+
+\section{问题陈述、记号与归约}\label{statement-notation-and-reduction}
+
+全文令 \(b=37301/50000\)，并令 \(N\) 遍历正偶数。定义
+
+\[
+C(N)=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right)\prod_{\ell\mid N,\ell>2}\frac{\ell-1}{\ell-2},\quad H_N=C(N)N/(\log N)^2.
+\]
+
+两个乘积均遍历素数 \(\ell\)。记 \(\Omega(m)\) 为 \(m\) 按重数计的素因子个数。令 \(D_{1,2}(N)\) 计数满足 \(N-p\ge2\) 和 \(\Omega(N-p)\le2\) 的素数 \(p<N\)。令 \(D_b(N)\) 计数满足 \(N-p=rq\) 的素数 \(p<N\)，其中 \(q\) 为素数，\(r=1\) 或 \(r\) 为素数，且 \(r\le q^b\)。令 \(B_b(N)\) 计数满足 \(p+rq=N\) 和 \(q^b<r\le q\) 的素数三元组 \((p,r,q)\)。
+
+\begin{proposition}[计数归约]\label{prop:reduction}
+设式 (W) 中 \(S_j\) 各项的带符号贡献（含因子 \(1/7\)）至少为 \((L+o(1))H_N\)，式 (W) 中扣除的修正项至多为 \((KJ+o(1))H_N\)。若 \(B_b(N)\le(K\log(1/b)+o(1))H_N\)，则
+\[
+ \begin{aligned}
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_{1,2}(N)}{H_N}&\ge L-KJ,\\
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_b(N)}{H_N}&\ge L-KJ-K\log(1/b).
+ \end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+素数余数有唯一的 \(r=1\) 表示，半素数余数有唯一的有序因子对 \(r\le q\)，其中允许 \(r=q\)。所以每个被排除的半素数表示在 \(B_b(N)\) 中恰计一次，得到 \(D_b(N)=D_{1,2}(N)-B_b(N)\)。第一个下界由式 (W) 得出。第二个下界先扣除 \(B_b(N)\) 的上界，再取下极限便可得到。
+\end{proof}
+
+证明中，第~\ref{distribution-transfer-for-actual-marked-coefficients} 节把通常的线性筛界转移到带标记计数上。第~\ref{four-mark-upper-bound-for-positive-prime-products} 节给出余数为素数时的计数系数 \(K\)，第~\ref{positive-terms-of-a-modified-chen-weight} 节从加权和中得到 \(L\)。第~\ref{geometric-mass-and-correction} 节计算来自至少三个素因子的余数的加权修正质量 \(J\)，以及被排除半素数的几何质量 \(\log(1/b)\)。将这两个质量分别乘以 \(K\)，便得到命题~\ref{prop:reduction} 中的两个扣除项。第~\ref{numerical-certificate-methodology-and-final-comparison} 节给出最终比较所用数值界的证书。
+
+采用允许的素数集合 \(\mathcal P_N=\{\ell>2:\ell\text{ 为素数},\ell\nmid N\}\)，在该集合上令 \(g_N(\ell)=1/(\ell-1)\)，在其余素数上取零，并将其乘法延拓到无平方因子的整数。记 \(P_N(z)=\prod_{\ell\in\mathcal P_N,\ell<z}\ell\) 和 \(V_N(z)=\prod_{\ell<z}(1-g_N(\ell))\)。当指数 \(t\) 位于 \((0,\infty)\) 的任一紧子集时，Mertens 定理一致地给出 \[
+V_N(N^t)=(1+o(1))\frac{2e^{-\gamma}C(N)}{t\log N}.
+\] 由绝对收敛的欧拉乘积的尾项以及截断以上的 \(N\) 的素因子可知，\(V_N(N^t)\) 与 \(2C(N)\prod_{\ell<N^t}(1-1/\ell)\) 的比值同 1 的差为 \(O((N^t)^{-1}(1+\log N/\log N^t))\)。将 \(g_N\) 与奇素数上的 \(g_0(\ell)=1/(\ell-1)\) 比较，可得带固定常数的一维乘积不等式。在任意一部分素数上另置 \(g_N=0\) 后，该不等式依然成立。注意 \(C(N)\gg1\)。
+
+归一化的线性筛函数为 \(\mathcal F=F/(2e^\gamma)\) 和 \(\mathcal f=f/(2e^\gamma)\)。当 \(1\le s\le3\) 时，\(s\mathcal F(s)=1\)。当 \(s\le2\) 时，\(\mathcal f(s)=0\)。当 \(s>3\) 时，\((s\mathcal F)'=\mathcal f(s-1)\)。当 \(s>2\) 时，\((s\mathcal f)'=\mathcal F(s-1)\)。\(F\) 递减到 1，\(f\) 递增到 1，二者的误差均为 \(O(e^{-s})\)。下文仅使用对按原定义取值的三次条件 Rosser 权重的通常单侧线性筛估计。权重的定义见 \cite[第~6.1 节]{lichtman}，密度估计见 Rosser--Iwaniec 筛 \cite{iwaniec,suzuki}。
+
+\section{带标记筛的单侧分布转移}\label{distribution-transfer-for-actual-marked-coefficients}
+
+下文的带标记估计由通常的线性筛和 Lichtman 的分布估计 \cite[命题~5.2、6.1及引理~6.3]{lichtman} 推出。先建立支撑条件，再构造实际的卷积系数，并推导极限意义下的单侧界。
+
+\subsection{模数分解}\label{modulus-factorization}
+
+设 \(x\) 为乘积的尺度，满足 \(N/(\log N)^B\ll x\ll N\)。令 \(U=x^u\) 为第一双线性变量可能取的尺度，满足 \(x^{3\delta}\le U\le x^{1/3+\delta/4}\)。取 \(\theta=7/32\)、\(A_0=Ux^{-\delta}\)，并固定充分接近 1 的 \(a_R>1\)。于是 \(x^\delta\le A_0\le x^{1/3-\delta/2}\)，且当 \(N\) 充分大时有 \(N<x^{a_R}\)。
+
+\cite{lichtman} 的命题~6.1 给出有序模数 \(d=\ell_1\cdots\ell_j\) 的分解 \(d=abc\)。要求对每个位置均满足完整平方条件 \(\ell_1\cdots\ell_{i-1}\ell_i^2<x^{T-2\delta}\)，并取 \(1/2\le T\le\vartheta_{a_R}(t_1)\)，或者在 \(t_1\le\mu_{a_R}\) 时采用三变量版本。这里 \(t_i=\log_x\ell_i\)。该分解满足 \[
+\begin{aligned}a&\le A_0,& A_0^2bc^2&\le x^{1-3\delta},\\ x^{a_R\theta}A_0ab^5c^2&\le x^{2-3\delta},& (A_0c/b)^{2\theta}A_0ab^5c^2&\le x^{2-2\delta}.\end{aligned}
+\] 代入 \(U=A_0x^\delta\) 后，命题 5.2 中四个条件的指数分别留有 \(\delta,\delta,2\delta,(1-2\theta)\delta\) 的余量。因此取充分小的固定 \(\epsilon>0\)，即使经过二进分割和下文所述的有界支撑扩张，该命题的四个不等式仍然成立。可取 \(a_R-1\) 足够小，使 \(N<x^{1+\epsilon}\)。后一关系也可直接由 \(N/x\) 至多为对数幂推出。
+
+在 \(a_R=1\) 时，将单变量上限记为 \[
+v(t)=\min((1+t)/2,(32-34t)/39,57/64-3t/2),\qquad \mu=25/128.
+\] 定义 \(\psi(A,B)=A1_{A\ge B}\)，并令 \[
+w(x,y,z)=\psi(\min((66-34z)/107,153/256-3z/8,1-2y),(1+x)/2),
+\] 三变量上限（Lichtman 式 (6.4)）为 \[
+\begin{aligned}V(x,y,z)=\max\{&v(x),v(y),v(x+y),v(x+y+z),\\ &w(x,y,z),w(x,z,y),\\ &\psi(v(x+z),x+2y+z),\psi(v(y+z),2x+y+z)\}.\end{aligned}
+\] 这些上限作为极限指数使用。应用命题时，实际筛水平略低。具体地，取远离 \(\psi\) 各分支的激活边界和 \(t_1=\mu\) 的有限个紧子区域，在 \(a_R\downarrow1\) 时使用相应的仿射公式，再将每个上限降低一个固定小量。排除条带的测度趋于零。在回退区域使用 \(v(t_1)\) 或一个合法的低于半级的上限。显式标记前缀中的各坐标均有固定的正下界。下文对剩余粗尺度素数沿用同一个完整支撑论证。在随后使用的三变量继承公式中，可以剔除激活条件没有正余量的分支，并在取极限前去掉一个固定宽度的小条带。如果继承的最大值等于 \(v(t_1)\)，则直接使用单变量分支。应用命题前，对所有完整平方条件均检查严格余量。
+
+对一段固定标记前缀中选出的子集 \(I\)，令 \(b_I=\prod_{i\in I}\ell_i\)、\(s_I=\sum_{i\in I}t_i\)。若完整平方条件与下式 \[
+s_I+\sum_{i<j,\,i\notin I}t_i+2t_j<T\quad(j\notin I)
+\] 在标记前缀上均成立，且前缀后的通常平方条件也成立，则还可以使用低于 \(v(s_I)\) 的实际筛水平。事实上，剩余部分的不等式正是上述补集条件在前缀后的延续。令 \(D=x^{T-2\delta}\)，严格上限保证 \(b_I\) 落在引理 6.3 的临界区间内。若 \(D/(A_0b_I)\ge1\)，按递减顺序将补集中的素数分配到容量为 \(A_0\) 和 \(D/(A_0b_I)\) 的两组。每次插入素数 \(q\) 时，两组剩余容量之积至少为 \(q^2\)，故至少有一组可以容纳 \(q\)。此时可应用引理 6.3。若 \(D/(A_0b_I)<1\)，则用完整平方条件将所有素数分配到容量为 \(A_0,D/A_0\) 的两组。取 \(c=1\)、\(b'<b_I\)。由 \(A_0^2b'\le A_0D\)、\(A_0ab'^5\le D^2b_I^3\)、\((A_0/b')^{2\theta}A_0ab'^5\le D^{2+2\theta}b_I^{3-4\theta}\) 以及临界区间的上端点，可得 (6.3)，并留有严格余量（\(T<3/5\)）。同一论证也涵盖选定的四因子前缀。
+
+下文对乘积使用的上界筛中，所有粗尺度素数均不超过 \(N^\rho\)，其中 \(\rho=19/96\)。若粗尺度模数至多有两个因子，可直接分解。在以 \(x\) 为底的指数记号中，写成 \(t_2\le t_1\le\rho+o(1)\)，缺少的素数对应指数零。若 \(t_2\le u-\delta\)，取 \((a,b,c)=(\ell_2,\ell_1,1)\)。否则取 \((1,\ell_1,\ell_2)\)，此时 \(u<t_2+\delta\)。代入命题 5.2 可得正余量。第一种情形有 \(2u+t_1\le2/3+\rho+O(\delta)<1\)，第二种有 \(2u+t_1+2t_2\le5\rho+O(\delta)<1\)。第一种情形下最后两个指数分别至多为 \(\theta+1/3+6\rho, (1+2\theta)/3+(6-2\theta)\rho\) 加 \(O(\delta)\)，第二种则分别至多为 \(\theta+8\rho,(8+2\theta)\rho\) 加 \(O(\delta)\)，均小于 2。零因子的情形是平凡的。对于原始单素数计数，正贡献方案中的低秩粗尺度模数指数严格低于 \(1/2\)，可能出现的最大和为 \(\sigma+\beta\)、\(2\mu\)、\(\tau+\alpha\) 或 \(2\beta\)，故可用 Bombieri--Vinogradov 定理。该定理也直接适用于已经指定筛水平低于半级的带标记项。
+
+\subsection{实际系数的构造}\label{realizing-the-coefficients}
+
+一个原始乘积盒 \(\mathcal B\) 是由素数元组组成的族，每个素因子分别位于独立区间 \(I_i\subset[P_i,2P_i]\)，其中 \(P_i\ge N^\kappa\)，\(\kappa>0\) 固定，秩至多为 11，乘积尺度为 \(x\asymp\prod P_i\)。这里按元组计数，允许不同元组得到同一个乘积。记 \(X=|\mathcal B|\)、\(X_d=\#\{\boldsymbol p\in\mathcal B:(\prod p_i,d)=1\}\)，并定义 \[
+\Delta(d)=\sum_{\boldsymbol p\in\mathcal B}1_{\prod p_i\equiv N\ (d)}-X_d/\varphi(d).
+\] 带标记计数固定 \(r\) 个互异且递减排列的筛素数 \(\ell_1,\ldots,\ell_r\in\mathcal P_N\)，要求其乘积整除 \(n=N-\prod p_i\)，并筛去 \(N^z\) 以下的素数，其中 \(z\le\log_N\ell_r\)。对标记指数的固定、紧致、分片仿射区域积分，所有标记指数和截断指数均至少为 \(h>0\)。在各区域使用第~\ref{modulus-factorization} 节允许的极限总上限 \(T<3/5\)。余筛参数 \((T-\sum t_i)/z\) 对上界须大于 1，对非零下界须大于 2。采用零下界时无需分布定理。除使用低于半级的 Bombieri--Vinogradov 定理的情形外，假设所有显式标记满足平方条件 \(\sum_{i<j}t_i+2t_j<T\)。余筛的 Rosser 上权重满足奇数位置的立方条件，下权重满足偶数位置的立方条件与首因子平方条件。由此，所有接续素数也满足完整平方条件，上述支撑假设覆盖整个带标记模数。
+
+\textbf{通常 Rosser 权重的投影。} 设 \(\mathcal P\) 为 \(z\) 以下的有限素数集合，\(0\le g(p)<1\)，并将 \(g\) 乘法延拓到无平方因子的乘积。记 \(V(t)=\prod_{p\in\mathcal P,\ p<t}(1-g(p))\)。用递减排列的素数序列表示每个无平方因子的子集。通常的 Rosser 上权重支撑由满足奇数位置立方条件的序列组成，下权重支撑由满足偶数位置立方条件和首因子平方条件的序列组成。下筛参数 \(s=\log D/\log z>2\) 时，首因子平方条件自动成立。两种支撑对取前缀均封闭。首次被排除的前缀在上权重中长度为奇数，在下权重中长度为偶数。以 \(\mathcal E^\pm\) 记这些首次被排除的前缀集合。
+
+精确的密度恒等式为 \[
+\sum_{d\in\mathcal T^\pm}\mu(d)g(d)
+=V(z)\pm\sum_{e\in\mathcal E^\pm}g(e)V(P^-(e)).\tag{P1}
+\] 每个被排除的序列都由唯一的首次被排除前缀归类。对这样的前缀 \(e\)，任意后缀的总和为 \(\mu(e)g(e)V(P^-(e))\)。从完整容斥乘积中扣除这些和，即由奇偶性得到所示符号。
+
+设 \(w<z\)。把同样的条件和筛水平限制在不小于 \(w\) 的素数上，记相应密度为 \(M_w^\pm\)。这棵受限树中首次被排除的前缀，正是原树中所有素因子均不小于 \(w\) 的首次被排除前缀。沿用后缀求和可得 \[
+V(w)M_w^\pm=V(z)\pm\sum_{e\in\mathcal E^\pm,\ P^-(e)\ge w}g(e)V(P^-(e)).\tag{P2}
+\] 正负号之后的各求和项均非负。因此 \[
+V(w)M_w^+\le M^+,\qquad V(w)M_w^-\ge M^-.\tag{P3}
+\] 原有的上下除数和逐点界住筛指示函数。证明仍使用首次被排除前缀的论证，只需取 \(g(p)=1_{p\mid n}\)。限制素数范围后这一性质保持。对\emph{完整}的通常 Rosser 权重，密度界为 \(M^+\le V(z)(F(s)+o(1))\) 和 \(M^-\ge V(z)(f(s)-o(1))\)。若 \(s\le2\)，取零下界。此处所需的是这些通常的单侧线性筛界与 (P3)，粗糙树密度与筛函数之间只通过这些不等式联系起来。
+
+对于本文在 \(p>2,p\nmid N\) 上取的 \(g_N(p)=1/(p-1)\)，一维条件是一致的。在 \([u,v)\) 上的乘积商不超过对全部奇素数使用该密度得到的乘积商。由 Mertens 定理和绝对收敛的修正乘积，后者至多为 \((1+O(1/\log u))\log v/\log u\)。因此，当 \(N\to\infty\) 且所有截断指数固定为正时，通常的筛误差是一致的。当上筛参数介于 1 和 3 之间，即 \(z>D^{1/3}\) 时，也可使用截断 \(D^{1/3}\) 处的上权重。这时权重相同，Mertens 定理给出 \(F(s)=2e^\gamma/s\)。
+
+\textbf{带标签的卷积构造。} 固定一个紧的标记指数区域，其中所有显式标记和余筛截断指数均至少为 \(h>0\)。选取比极限上限低一个固定严格余量的实际筛水平。对下筛参数未达到正下界条件的分支使用零。一个带标记项有 \(r\) 个预先指定的互异递减素数，其余下的 Rosser 项有 \(j\) 个低于截断的递减素数。剩余素数小于最后一个标记素数，故标记位置与剩余位置互不相交。显式标记的条件与通常的余筛支撑一起给出完整平方条件。对于原始素数序列中筛水平低于半级的项，可以直接使用相应分布定理。
+
+相对于严格余量和原始乘积的下限指数 \(\kappa\)，取 \(\delta\) 足够小。第~\ref{modulus-factorization} 节取 \(A_0=Ux^{-\delta}\) 所得的分解，使 \cite{lichtman} 的命题~5.2 中四个不等式均有严格余量。选取比该余量小得多的 \(\epsilon_0>0\)，再取远小于 \(\epsilon_0\) 的 \(0<\xi<h\)，令 \(w=N^\xi\)。通常的筛仅施加在不小于 \(w\) 的剩余素数上。粗尺度位置数至多为 \(R=\lceil .6/\xi\rceil+1\)，与 \(N\) 无关。
+
+为明确构造系数，分别给 \(r\) 个标记位置与 \(j\) 个剩余位置加标签。各组内部排序后，检查是否属于指定区域和支撑。每个合法的互异元组恰有 \(r!j!\) 种带标签表示。因此，粗尺度和的除数系数等于所有合法带标签元组按系数 \((-1)^j/(r!j!)\) 求和。将每个位置的指数划分成宽至多为 \(\omega\) 的固定网格。对上界，正系数区域用外覆盖，负系数区域用内覆盖。对下界则互换。这些不等式逐点适用于互异元组。经排序后，各检验由有限组仿射不等式构成，覆盖差异落在非平凡边界超平面的 \(O(R\omega)\) 邻域内。恒等约束精确保留。
+
+在每个保留的带标签网格盒中选出一个合法代表，并按第~\ref{modulus-factorization} 节分解其有序模数。若盒中没有合法素数元组，则舍去该盒。将各标签位置固定分配到代表所确定的组。扩至整盒时，各组的指数至多改变 \(R\omega\)。取 \(\omega\) 足够小，即可保留四个严格不等式。暂时允许重复素数时，该盒的系数恰为 \[
+\begin{gathered}\rho_{\mathcal C}(d)=\frac{(-1)^j}{r!j!}(\gamma_1*\gamma_2*\gamma_3)(d),\\ \gamma_i(q)=\#\{(\ell_v)_{v\in I_i}:\ \ell_v\text{ 位于分配给它的网格单元中},\ \prod_{v\in I_i}\ell_v=q\}.\end{gathered}\tag{P4}
+\] 各系数以 \(R!\) 为界，支撑在与 \(N\) 互素的整数上。分组可以依赖第一个双线性尺度。式 (P4) 左侧的系数对同一网格盒中的元组计数，与如何分组无关。
+
+令 \(L_0(n)\le 1_{(n,P_N(w))=1}\le U_0(n)\) 为水平 \(N^{\epsilon_0}\) 的通常小素数下界与上界多项式。求上界时，将正的粗尺度项乘以 \(U_0\)，负项乘以 \(L_0\)。求下界时互换。这一操作保留逐点不等式。在式 (P4) 中把小素数系数附到 \(\gamma_3\)。两部分的素数支撑不相交，故卷积仍有界。指数变化至多为 \(\epsilon_0\)，可以由严格余量容纳。对各组作二进分割只引入 \(\log N\) 的固定次幂。
+
+得到分布估计后，可以删去暂时允许的重复粗尺度素数。每个这类项都满足 \(\ell^2\mid d\) 且 \(\ell\ge N^\xi\)。由于 \(Q\le N^{.6}\)，系数及原始元组的重数均有界，它们对等差数列计数的总贡献为 \[
+\ll \sum_{\ell\ge N^\xi}\sum_{d\le Q,\ell^2\mid d}(N/d+1)
+\ll N^{1-\xi}\log N+QN^{-\xi}.
+\] 对互素均值使用 \(\sum_{d\le Q,\ell^2\mid d}1/\varphi(d)\ll\log N/\ell^2\)。即使对至多为对数幂个的网格盒求和，两种误差也均可忽略。
+
+带标记素数的倒数总质量有界，且 \(\prod_{N^\xi\le p<N^{.6}}(1+g_N(p))\ll \xi^{-1}\)，故粗糙部分系数的主项密度在取绝对值后为 \(O_h(\xi^{-1})\)。通常筛在参数 \(\epsilon_0/\xi\) 下给出两种小素数密度偏离 \(V_N(w)\) 至多为 \(V_N(w)(O(e^{-\epsilon_0/\xi})+o(1))\)，因为它们分别从上下界住精确乘积。附加小素数系数造成的代价至多为 \[
+\bigl(O_h(\xi^{-2}e^{-\epsilon_0/\xi})+o(1)\bigr)\frac{C(N)}{\log N}.
+\] 固定 \(\xi\) 后，Mertens 定理给出 \([\xi,.6]\) 上素数倒数测度向 \(dt/t\) 的弱收敛。有限个边界条带的并在相应乘积测度下的质量为 \(O_{h,\xi}(\omega)\)。附加小素数系数后，边界贡献为 \((O_{h,\xi}(\omega)+o(1))C(N)/\log N\)。删去重复的粗尺度素数，记上述上界和下界多项式的系数为 \(\rho^+\) 与 \(\rho^-\)。它们支撑在与 \(N\) 互素的无平方因子模数上。对任一系数 \(\rho\)，记 \(S_\rho=\sum_{\boldsymbol p\in\mathcal B}\sum_{d\mid N-\prod p_i}\rho(d)\)。实际带标记筛计数 \(S_{\mathrm{mark}}\) 满足
+\[
+ S_{\rho^-}\le S_{\mathrm{mark}}\le S_{\rho^+}.
+\]
+固定 \(h\) 及严格的筛水平余量后，先取远小于 \(\epsilon_0\) 的 \(\xi\)，再取远小于 \(\xi\) 的 \(\omega\)。取 \(N\to\infty\) 后，上述两个密度误差界都可以在 \(C(N)/\log N\) 的单位下任意小。投影不等式 (P3) 将 \(V_N(w)M_w^\pm\) 的密度与相应的完整通常 Rosser 密度比较。
+
+\subsection{乘积盒上的分布}\label{distribution-on-product-boxes}
+
+下面说明为何命题 5.2 适用于这些实际系数。当原始秩至少为三时，将最小的素数尺度取为 \(U\)，则 \(N^\kappa\ll U\ll x^{1/3}\)。素数系数绝对值至多为 1，支撑在粗糙数上。由通常的 Siegel--Walfisz 定理并去掉辅助整数的素因子，可知它满足 Lichtman 的辅助 Siegel--Walfisz 估计 (2.2)。另一系数计数其余素数的乘积，至多为 \(10!\)。故可直接应用命题 5.2。
+
+当原始秩为一或二，特别是两个素数尺度都接近 \(x^{1/2}\) 时，需要先作分解，再应用分布估计。
+
+\textbf{例外集估计。} 设模数系数 \(\rho(d)\) 以除数函数的固定次幂为界，且 \(d\le Q\le N^{3/5}\)。又设序列以除数函数的固定次幂为界，其支撑由 \(O(x\log^{-M}x)\) 个 \(n\ll N\) 的整数构成。当 \(M\) 足够大时，该序列对带符号分布和的贡献为 \(O_A(x\log^{-A}x)\)。事实上，当 \(n\ne N\) 时，对 \(|N-n|\) 的约数求模数系数的绝对值之和，可由一个固定阶的除数函数控制。使用 Cauchy--Schwarz 不等式以及在 \(n\) 和 \(|N-n|\) 上的固定阶除数矩估计，得到 \(O(x\log^{C+B/2-M/2}x)\)。精确均值项用 \(\sum_{d\le Q}|\rho(d)|/\varphi(d)\ll\log^{O(1)}N\) 控制。在 \(n=N\) 处，贡献为 \(O(QN^{o(1)})\)，仍节省一个固定幂次。上述论证也允许除数型界乘上固定对数幂，并可用于把除数型有界的第二个双线性系数截断至 \(\log^T x\)。取足够大的固定 \(T\)，由除数矩估计，例外值仅有 \(O(V\log^{-M}x)\) 个，故例外乘积至多有 \(O(x\log^{-M}x)\) 个。
+
+\textbf{分解。} 将每个原始素数的指示函数换成限制在粗糙数 \(n\) 上的 \(\Lambda(n)/\log n\)，阈值取 \(z_0=x^{1/(\log\log x)^3}\)。尺度 \(P\) 上的指数至少为二的素数幂至多有 \(O(P^{1/2}\log P)\) 个，例外乘积数为 \(O(xN^{-\kappa/2}\log N)\)，故由上述估计可在带符号分布和中作此替换。对每个 \(\Lambda\)，在原尺度 \(P\) 上应用三阶 Heath--Brown 恒等式（Lichtman 引理 3.3）。每项最多有六个整数位置，其中 Möbius 位置至多为 \((2P)^{1/3}\)，其余位置的系数为 1 或 \(\log n\)。原乘积是 \(z_0\)-粗糙数，因此可将每个位置也限制为 \(z_0\)-粗糙数，允许取 1。对耦合的原始区间约束，将每个位置划分为端点比为 \(1+\log^{-D}x\) 的区间。得到的盒数至多为对数幂。边界盒中的某个原始乘积位于端点附近长度 \(O(P\log^{-D}x)\) 的区间，受影响的完整乘积值有 \(O(x(\log^{-D}x+N^{-\kappa}))\) 个，所有元组重数都以固定阶除数函数为界。因此取足够大的固定 \(D\)，可由例外集估计舍去边界盒。在剩余盒上，将原始对数的倒数换为常数，其误差为 \(O(\log^{-D-2}x)\)。再次用除数矩估计可得任意对数幂节省。剩余位置约束均为独立区间。盒数和对数损失可由更强的局部对数精度吸收。
+
+\textbf{存在中尺度位置。} 若某个位置的尺度满足 \(x^{3\delta}\le U\le x^{1/3+\delta/4}\)，则用它作为第一个变量。作适当的对数归一化后，系数有界。第二个系数以除数函数的固定次幂为界，可按前述方法截断。下面验证系数为 1 或 \(\mu\) 的粗糙中尺度位置满足 Siegel--Walfisz 条件。含对数的系数由分部求和处理。取偶数 \(H=2\lfloor(\log\log x)^2\rfloor\)，并令 \[
+U_0(n)=\sum_{e\mid n,e\mid P(z_0),\omega(e)\le H}\mu(e),\qquad G_0(n)=\sum_{e\mid n,e\mid P(z_0),\omega(e)=H+1}1,
+\] 这里 \(P(z_0)\) 遍历全部相应素数。Bonferroni 不等式给出 \(0\le U_0(n)-1_{P^-(n)>z_0}\le G_0(n)\)。该多项式的每个除数均 \(\le y=z_0^{H+1}=x^{o(1)}\)。由基本对称和的阶乘界及 Mertens 定理，\(\sum_{\omega(e)=H+1,e\mid P(z_0)}1/e\ll_A\log^{-A}x\)。因此中尺度区间上的总误差为 \(O_A(U\log^{-A}x+y)\)。按 \(e\) 展开，代入 \(n=ev\)，并用 \(\mu(ev)=\mu(e)\mu(v)1_{(v,e)=1}\)，便将 Siegel--Walfisz 条件归结为带有与 \(e\) 互素附加约束的通常序列。由容斥及通常的 Siegel--Walfisz 定理得到所需结果，对辅助整数 \(d\) 的损失至多为 \(\tau(d)^{O(1)}\tau(e)^{O(1)}\)。为使容斥界对大除数也一致，对大于 \(U^{1/4}\) 的除数 \(d'\) 用平凡计数 \(U/d'+1\)，所求和的除数至多为 \(\tau(de)\) 个。对较小的除数，Siegel--Walfisz 定理的区间仍有正幂长度。在 Möbius 情形中，也可以利用带互素限制的 Möbius 狄利克雷卷积，将各辅助素数逐一去掉。具体地，\(\mu(n)1_{(n,D)=1}\) 等于 \(\mu*1_{p\mid v\Rightarrow p\mid D}\)。其中大 \(v\) 的贡献由 \(\sum_{v>U^{1/4},p\mid v\Rightarrow p\mid D}1/v\le U^{-1/8}\prod_{p\mid D}(1-p^{-1/2})^{-1}\ll U^{-1/8}\tau(D)^{O(1)}\) 控制，小 \(v\) 则使用通常的 Siegel--Walfisz 定理。当剩余类是既约的时，与级数模数不互素的除数对两边的贡献均为零。最后，\(\sum_{e\mid P(z_0)}\tau(e)^C/e\ll\log^{O_C(1)}x\)。这证明了所需的辅助 Siegel--Walfisz 估计，并且具有任意对数幂精度。大级数模数可用平凡的级数估计处理。对第~\ref{realizing-the-coefficients} 节给出的三个实际卷积因子应用命题 5.2，此时所需条件均有严格余量。所有权重均可归一化成绝对值至多为 1 的序列，只损失固定常数或对数幂。
+
+\textbf{没有中尺度位置。} 所有短位置的尺度均低于 \(x^{3\delta}\)。由于最多有 12 个位置，它们的尺度之积满足 \(M\ll x^{36\delta+o(1)}\)。其余位置的尺度大于 \(x^{1/3+\delta/4}\)，是通常的系数 1 或对数位置，因为 Möbius 位置的尺度至多为 \(x^{1/3+o(1)}\)。长位置至少有一个，至多有两个。对长位置的粗糙性用上述 Brun 上界多项式展开。每个长尺度均为正幂尺度，且阶乘界成立，故误差支撑在至多 \(O_A(x\log^{-A}x)\) 个完整乘积构成的例外集上。该多项式以除数函数的固定次幂为界。用例外集估计处理这部分误差即可。这一处理避开了对有符号的下界多项式求乘积。
+
+若只有一个长位置，固定短位置的乘积和该长位置的 Brun 除数后，每个区间上的等差数列计数与其精确互素均值之差为 \(O(\tau(d))\)。若固定的乘积与 \(d\) 不互素，则由 \((d,N)=1\) 可知两边均为零。若有两个长位置，固定短位置的乘积以及两个 Brun 除数，再在独立区间内计数 \(uv\equiv a\pmod d\)，其中 \((a,d)=1\)。扣除精确互素均值后，完备化公式为 \[
+ d^{-2}\sum_{j,k\bmod d}\widehat I(j)\widehat J(k)\left(S(aj,k;d)-c_d(j)c_d(k)/\varphi(d)\right)
+\] 其中符号或频率下标的互换不影响估计。两个零频轴上的贡献均恒为零。对非零频率，由 Weil 界和 \(\sum_{0\ne j\bmod d,e\mid j}|\widehat I(j)|\ll(d/e)\log(2d)\)，Kloosterman 部分为 \(O(\sqrt d\tau(d)^C\log^C(2d))\)。具体地，用 \(\sum_{e\mid(j,k,d)}e^{1/2}\) 控制最大公因子因子，余下的和为 \(\sum e^{-3/2}\)。借助 \(|c_d(j)|\le\sum_{e\mid(j,d)}e\)，Ramanujan 部分也满足同样的界。各区间上的对数权重用分部求和处理。只有一个长位置时，总误差为 \(MyQx^{o(1)}\)。有两个时，总误差为 \(My^2Q^{3/2}x^{o(1)}\)。这里 \(Q\le N^{3/5}\)，且 \(y=x^{o(1)}\)。当 \(\delta<10^{-5}\) 时，两者都有固定幂次的节省。至此完成原始秩为一或二时的分布证明，且独立区间的端点可以任意选取。
+
+对原始素数序列中已经指定筛水平低于半级的项，通常的 Bombieri--Vinogradov 定理直接控制有界筛系数。在卷积构造中，对保留的指数网格盒及其二进分块求带符号估计之和，然后去掉重复的粗尺度素数。
+
+\Needspace{4\baselineskip}
+固定辅助参数后，对任意 \(A\) 有以下估计，分别适用于上、下界系数：
+\[
+ S_{\rho^\pm}=\sum_d\rho^\pm(d)\frac{X_d}{\varphi(d)}
+ +O_A(x\log^{-A}x)
+ +O\bigl(N^{1-\xi}\log N+QN^{-\xi}\bigr),
+ \qquad Q\le N^{3/5}.
+\]
+隐含常数可以依赖固定的构造参数。利用逐点不等式与单侧密度比较，即可将这些界转移到原带标记计数。
+
+\subsection{得到的带标记估计}\label{the-resulting-marked-bound}
+
+\begin{lemma}[带标记筛的转移]\label{lem:marked-transfer}
+取第~\ref{realizing-the-coefficients} 节所述的原始素数元组盒 \(\mathcal B\)，尺度满足 \(N/(\log N)^B\ll x\ll N\)。设 \(\mathcal D\) 是 \(r\) 个标记指数 \(t_1>\cdots>t_r\) 的紧致分片仿射区域。令 \(z=z(\boldsymbol t)\) 为固定的分片仿射余筛截断指数，在无标记的根处取常数。所有标记指数和 \(z\) 都至少为 \(h>0\)。若 \(r>0\)，要求 \(z\le t_r\)。
+
+在远离激活边界的每个紧子区域上，分片仿射上限 \(T<3/5\) 须允许从下方任意逼近 \(T\) 的实际筛水平，并在这些水平上以严格余量满足第~\ref{modulus-factorization} 节和第~\ref{realizing-the-coefficients} 节的分解与标记平方条件。原始素数序列中指定筛水平低于半级的项可以使用 Bombieri--Vinogradov 定理。求跨越激活边界的上界时，假设被排除条带上有合法的回退筛水平。
+
+记 \(s=(T-\sum_i t_i)/z\)。在求上界的区域要求 \(s>1\)。在求下界的区域上，当 \(s\le2\) 时取零。归一化后的上下界系数为
+\begin{equation}
+ I^+=4\int_{\mathcal D}\frac{\mathcal F(s)}{z\prod_i t_i}\,d\boldsymbol t,
+ \qquad
+ I^-=4\int_{\mathcal D}\frac{\mathcal f(s)}{z\prod_i t_i}\,d\boldsymbol t ,
+ \tag{M}\label{eq:marked-density}
+\end{equation}
+其中按所求方向选用相应的积分。在无标记的根处，这两个系数分别为 \(4\mathcal F(T/z)/z\) 和 \(4\mathcal f(T/z)/z\)。
+
+对任意 \(\eta>0\)，上界为 \((I^++\eta+o(1))C(N)X/\log N\)，下界为 \((I^--\eta-o(1))C(N)X/\log N\)。两者均另有一个加性误差，其绝对值在任何至多由对数幂个此类盒组成的集合上求和后为 \(o(H_N)\)。固定区域和参数后，\(o(1)\) 对各盒一致成立。
+\end{lemma}
+
+\begin{proof}
+在上、下界多项式的带符号估计中，用 \(X/\varphi(d)\) 替换精确互素均值。对无平方因子的系数，这一步的代价为
+\[
+ \sum_d\frac{|\rho^\pm(d)|}{\varphi(d)}|X-X_d|
+ \ll X\,N^{-\kappa}\log N.
+\]
+先对原始元组及其各个素因子 \(p\ge N^\kappa\) 求和，再使用 \(\sum_{p\mid d,d\le Q}1/\varphi(d)\ll (\log Q)/(p-1)\)，即可得到上述界。固定所有构造参数后，系数均有界。取 \(A\) 充分大，带符号的级数误差、重复素数的误差和均值替换误差之和为 \(o(H_N)\)。这里 \(x\ll N\)，盒数至多为对数幂，且由元组重数有界可知 \(X\ll N\)。
+
+对每个带标记元组，通常的筛界和式 (P3) 给出的投影密度上界为 \(V_N(N^z)(F(s_{\mathrm{phys}})+o(1))\)，下界为 \(V_N(N^z)(f(s_{\mathrm{phys}})-o(1))\)，其中 \(s_{\mathrm{phys}}\) 使用实际筛水平。乘以 \(\prod_i g_N(\ell_i)\) 后对标记求和。第~\ref{realizing-the-coefficients} 节的两个主项密度误差以 \(C(N)/\log N\) 为单位写成
+\[
+ O_h\!\bigl(\xi^{-2}e^{-\epsilon_0/\xi}\bigr)
+ +O_{h,\xi}(\omega)+o(1).
+\]
+固定实际筛水平的余量后，按构造依次选取 \(\delta\)、\(\epsilon_0\)、\(\xi\)、\(\omega\)。先取足够小的 \(\xi\)，再取足够小的 \(\omega\)，使密度误差达到要求。由于 \(\log x=\log N+O(\log\log N)\)，将 \(\log_x\) 换为 \(\log_N\) 时，各盒中指数的变化一致地为 \(o(1)\)。严格余量可吸收这一变化。
+
+在固定的正指数区间上，Mertens 定理给出每个标记位置的极限素数倒数测度 \(dt/t\)。指数至少为 \(h\) 且整除 \(N\) 的素数，其倒数质量为 \(O_h(N^{-h})\)。系数 \(4\) 来自 \(V_N(N^z)\sim 2e^{-\gamma}C(N)/(z\log N)\) 及 \(F,f\) 的归一化。在保持严格余量的紧子区域上，由连续性可使实际筛水平逼近 \(T\)。从激活边界附近去掉的条带，其倒数质量趋于零。在这些条带上，上筛参数至少为 \(1\)，且 \(z\) 与标记指数均至少为 \(h\)，故被积函数有界。在排除的下界条带使用零，在上界条带使用合法的回退水平。可在令 \(N\to\infty\) 之前，将筛水平余量、条带宽度及密度误差都控制在容差 \(\eta\) 内。最后应用 \(S_{\rho^-}\le S_{\mathrm{mark}}\le S_{\rho^+}\)。
+\end{proof}
+
+在以下应用中，舍去 \(m\le N/(\log N)^B\) 的乘积，其中 \(B>3\)。由于元组重数有界，其总质量为 \(o(H_N)\)。对原始素数序列，舍去同一小范围以及 \(O(\log N)\) 个整除 \(N\) 的素数。由于标记指数均至少为 \(h\)，每个原始整数只对应有界多个标记元组。
+
+
+
+\section{非负加权素数乘积族的四标记上界}\label{four-mark-upper-bound-for-positive-prime-products}
+
+取 \(\rho=19/96\)、\(\mu=25/128\)、\(\Theta=299/500\)。定义 \[
+T_3(t_1,t_2,t_3)=\begin{cases}V(t_1,t_2,t_3),&t_1\le\mu,\\v(t_1),&t_1>\mu.\end{cases}
+\] \begin{proposition}\label{prop:upper} 第~\ref{geometric-mass-and-correction} 节所述非负加权素数乘积族的归一化上界至多为 \(K=6.783\)。\end{proposition}
+\begin{proof} 对一个乘积盒，在 \(N^\rho\) 处筛选，得到 \(N-m\) 为素数的计数上界。实际先取 \(\rho'<\rho\)，再令 \(\rho'\uparrow\rho\)。小于该截断的正素数贡献至多为 \(O(N^\rho)\) 乘以有界的元组重数。对固定的 \(h>0\)，写出精确的 Buchstab 展开 \[
+S(\rho')=S(h)-\sum_{h\le t_1<\rho'}S_{\ell_1}(h)+\sum_{h\le t_2<t_1<\rho'}S_{\ell_1\ell_2}(h)-\sum_{h\le t_3<t_2<t_1<\rho'}S_{\ell_1\ell_2\ell_3}(t_3).
+\] 此处的截断用对数指数表示。在无标记的 \(h\) 处用总筛水平 .49 给上界。当 \(h\) 足够小时，所有粗尺度素数的指数都小于 \(h\)，因而 \(v(t_1)\ge 1/2\)。对于秩至少为三的支撑，在水平 \(1/2\) 应用命题 6.1，该支撑严格低于这一水平。对一标记的 \(h\) 处以 \(v(t_1)\) 为上限给下界，对二标记的 \(h\) 处以同一水平给上界。对三标记的截断 \(t_3\) 以 \(T_3\) 为上限给下界，余筛参数至多为 2 时取零。这里 \(v(t_1)\ge3t_1\) 在 \((0,\rho]\) 上成立，且 \(v(t_1)-2t_1\ge\rho\)。因此，\(t_1<\rho\) 时前两个标记平方条件严格成立。三标记下界为正时，第三个平方条件也成立，其余平方条件来自通常的余筛 Rosser 条件。式 (M) 因而适用，包括第~\ref{distribution-transfer-for-actual-marked-coefficients} 节中已经处理的低秩情形。
+
+对固定的余筛上限 \(R\)，由微分方程得精确恒等式 \begin{equation}
+\frac{d}{du}\frac{\mathcal F(R/u)}u=-\frac{\mathcal f(R/u-1)}{u^2}\ (R/u>1),\qquad
+\frac{d}{du}\frac{\mathcal f(R/u)}u=-\frac{\mathcal F(R/u-1)}{u^2}\ (R/u>2).
+\tag{B}
+\end{equation} 将展开的四项与仅用于数值比较的参考上限 \(\Theta\) 对照。由于 \(\Theta>3\rho\)，式 (B) 可用于参考展开直至二标记，其组合恰等于 \(4\mathcal F(\Theta/\rho')/\rho'\)。前三个采用小截断的项中，实际和参考余筛指数都有一致的正下界。由 \(F,f=1+O(e^{-s})\)，可知其密度差在 \(h\downarrow0\) 时趋于零，因子 \(h^{-1}\log^2(\rho/h)\) 不影响这一极限。将剩余项比较，得到上界 \begin{equation}
+U_* = \frac4\rho\mathcal F(\Theta/\rho)+4\int_{0<t_3<t_2<t_1<\rho}\frac{\mathcal f((\Theta-P_3)/t_3)-\mathcal f((T_3-P_3)/t_3)}{t_1t_2t_3^2}\,d\boldsymbol t,
+\tag{U}
+\end{equation} 其中 \(P_j=t_1+\cdots+t_j\) 为指数部分和，筛计数则记为 \(S_j\)。这一上界是由逐项比较得到的。
+
+下文改进负号的三标记项。在 \(T_3>P_2+3t_3\) 的区域内，将该项由 \(t_3\) 向 \(h\) 作 Buchstab 展开。在小截断处使用下界，在第四层子项上使用上界。第四层的默认水平 \(T_3\) 合法，因为 \(P_3+2t_4\le P_2+3t_3<T_3\)。其余平方条件由余筛上权重给出。式 (B) 在默认水平下恰好恢复原有的下筛密度。在 \texttt{four\_endpoint.py}（网格参数 1000）所选的不相交四维盒上，前三个坐标的上端点均 \(\le\mu\)，\(T_3\) 的下界严格大于 \(P_2+3t_3\)。同时，一个含有第四位置的子集给出 \(v(s_I)\) 的常数下界，它严格大于 \(T_3\) 的上界，且满足全部补集平方条件。可从下方任意逼近此端点来选择实际第四层水平，分解由第~\ref{modulus-factorization} 节给出。所有完整平方条件如上继承。在其余第四层子项上保留默认水平，三标记下界密度为零的区域仍使用零下界。由此保留了全部正项。改进量为选定盒的并 \(\mathcal C_4\) 上的积分 \begin{equation}
+G_4=4\int_{\mathcal C_4}\frac{\mathcal F((T_3-P_4)/t_4)-\mathcal F((T_4-P_4)/t_4)}{t_1t_2t_3t_4^2}\,d\boldsymbol t.
+\tag{G4}
+\end{equation} 这里只用到单侧筛估计。(G4) 中的差值来自在同一精确 Buchstab 展开中用式 (B) 计算默认水平下的项。
+
+选定盒的截断均严格为正，故取 \(h\) 小于其中最小的截断。在下界为正的区域内，可以先限制在有严格余量的紧子域上，其补集保留未展开的下界，再让该子域趋于整个区域。(U) 的尾部可积。令 \(D(s)=\mathcal F(s)-\mathcal f(s)\)，当 \(s\ge3\) 时有 \(D'\le-2D/s\)，从而 \(s\ge10\) 时 \(D(s)\le100D(10)/s^2\)。由于 \(T_3-P_2\ge\rho\)，\(t_3<h_1=1/100\) 的部分具有如下上界 \[
+\frac{200D(10)h_1}{(\rho-h_1)^2}\left(\log^2(\rho/h_1)+2\log(\rho/h_1)+2\right).
+\] 这也说明外层极限 \(\rho'\uparrow\rho\) 是合法的。数值证书给出 \[
+U_*\le\frac{287597313627080056845369}{42220962575000000000000},\qquad G_4\ge\frac{14492987501}{500000000000}.
+\] 二者之差 \(<6.782733<6.783=:K\)。严格的差距吸收了第~\ref{distribution-transfer-for-actual-marked-coefficients} 节所有固定的逼近余量。因此，对该节所述的每个乘积盒，余数为素数的计数均有系数为 \(K\) 的上界，另加求和后可忽略的误差。利用第~\ref{geometric-mass-and-correction} 节的几何转移，该结论也适用于其中的有限秩乘积区域。四个标记即已足够。\end{proof}
+
+\section{改进的陈氏权重及其带符号和}\label{positive-terms-of-a-modified-chen-weight}
+
+固定下列精确指数 \[
+\alpha=9/100,\quad\beta=31/200,\quad d_0=25/128,\quad\sigma=29/125,\quad\tau=29/100.
+\] 对无平方因子的 \(N^\alpha\)-粗糙整数 \(m=N-p\ge2\)，分别以 \(r,d,s,t\) 计数 \(N^\beta,N^{d_0},N^\sigma,N^\tau\) 以下的素因子。令 \[
+W=6+1_{r=0}-2t-d-s+r(d+s-r-1)+\binom{d-r}{2},\qquad E=1_{\Omega(m)\ge3}\max(W,0).
+\] 在该集合之外令 \(W=E=0\)。\begin{lemma}\label{lem:weight} 权重满足 \(W-E\le 7\mathbf1_{\Omega(m)\le2}\)。\end{lemma}
+\begin{proof} 对 \(\Omega\ge3\)，有 \(W-E\le0\)。当 \(\Omega\le2\) 时，分别检查 \(r=0,1,2\)。若 \(r=0\) 且两个因子均在 \([\beta,d_0)\) 中，附加二项式项非零，此时 \(W=0\)。其余 \(r=0\) 的情形中二项式项为零且 \(W\le7\)。若 \(r=1\)，有 \(W=4-2t\le2\)。若 \(r=2\)，则为 0。因此 \(W-E\le7\cdot1_{\Omega\le2}\) 逐点成立。\end{proof} 所有秩至多为 11，权重有界。处理 \(N^\alpha\) 以上素数的平方因子产生 \(O(N^{1-\alpha})\) 的代价。剔除作为原始素数的 \(N\) 的素因子，代价为 \(O(\log N)\)。可能的情形 \(m=1\) 只产生 \(O(1)\) 的代价。
+
+对于无平方因子的粗糙整数，令 \(A,B,C,D_*,E_*\) 为第~\ref{geometric-mass-and-correction} 节的五个互不相交的素因子指数类别，并以 \(v_1,\ldots,v_5\) 计数各类中的素因子。于是 \(r=v_1\)、\(d=v_1+v_2\)、\(s=v_1+v_2+v_3\) 且 \(t=v_1+v_2+v_3+v_4\)。特别地，附加项 \(\binom{d-r}{2}\) 恰为 \(B\) 类中无序素因子对的个数。这个二次项同时进入带标记的正贡献和高秩修正项。
+
+在 \(\mathcal A=\{N-p:p<N, p\text{ 为素数},p\nmid N\}\) 上，分别以 \(\alpha,\beta\) 为截断定义无标记项 \(S_1,S_2\)，其余各项的截断均为 \(\alpha\)。定义单标记项 \(S_3,S_4,S_5,S_6,S_7\)，其指数区间依次为 \([\alpha,d_0),[d_0,1/4),[1/4,57/224),[57/224,\tau),[d_0,\sigma)\)。再分别在 \(A\times A,B\times A,C\times A,B\times B\) 上定义配对项 \(S_8,S_9,S_{10},S_{BB}\)，其中 \(A=[\alpha,\beta),B=[\beta,d_0),C=[d_0,\sigma)\)。当两个因子来自同一区间时，仅取严格排序的因子对，每对计一次。具体而言，对给定类型的素数元组 \(\boldsymbol\ell\)，令 \[
+S(\mathcal A_{\boldsymbol\ell},N^z)=\#\{m\in\mathcal A:(m,P_N(N^z))=1,\ \prod_i\ell_i\mid m\}.
+\] 每个带标记的 \(S_j\) 由该式在指定元组类别上取 \(z=\alpha\) 后求和得到。无标记项用空元组，其中 \(S_2\) 取 \(z=\beta\)。由于权重及每个整数允许的标记数均有界，剔除重复素因子的代价为 \(o(H_N)\)。展开 \(r(d+s-r-1)=r(r-1)+2r(d-r)+r(s-d)\) 和 \(-2t-d-s=-4d-2(t-d)-(s-d)\)，得到 \begin{equation}
+\begin{aligned}D_{1,2}(N)\ge\frac17\bigl(&6S_1+S_2-4S_3-2S_4-2S_5-2S_6-S_7\\ &+2S_8+2S_9+S_{10}+S_{BB}\bigr)\\ &-\tfrac17\sum_p E(N-p)+o(H_N).\end{aligned}
+\tag{W}
+\end{equation}
+
+以下给出各项的单侧积分界。所有筛水平均取第~\ref{distribution-transfer-for-actual-marked-coefficients} 节的极限水平。因为 \(|\mathcal A|\sim N/\log N\)，主项以 \(H_N\) 为单位。
+
+\textbf{无标记项。} 令 \(h=1/500,T_0=.49\)。当 \(t_1\le\beta\) 时，取 \[
+\begin{aligned}T_1(t_1)&=\max(v(t_1),w(t_1,t_1,t_1)),\\ T_2&=\max(T_1(t_1),v(t_2),v(t_1+t_2),w(t_1,t_2,t_2)),\\ T_3&=V(t_1,t_2,t_3).\end{aligned}
+\] 对实际剩余素数，第二、第三坐标均不超过 \(w\) 公式中代入的坐标。由 \(w\) 对这两个参数的单调性，以及固定的第一参数阈值，可知这些上限可合法继承。\(T_3\ge T_2\ge T_1\)。三变量条件 \(t_1<\mu\) 也成立。对低于半级的初始上限，采用经典的 Bombieri--Vinogradov 定理。低秩情形按第~\ref{modulus-factorization} 节处理。为在 \(z=\alpha,\beta\) 处求下界，先在根处以 \(h\) 为截断作 Buchstab 展开，再把第一层上界子项展开到 \(h\)。第二层下界子项只在参数使下界为正时展开到 \(h\)。式 (B) 给出下界 \[
+\frac4z\mathcal f(T_0/z)+g_1(z)+g_2(z)+g_3(z),
+\] 其中三个非负增益是在有序区域 \(h\le t_j<\cdots<t_1<z\) 上的积分 \[
+\begin{aligned}g_1&=4\int\frac{\mathcal F((T_0-t_1)/t_1)-\mathcal F((T_1-t_1)/t_1)}{t_1^2}\,dt_1,\\ g_2&=4\int\frac{\mathcal f((T_2-P_2)/t_2)-\mathcal f((T_1-P_2)/t_2)}{t_1t_2^2}\,dt_1dt_2,\end{aligned}
+\] \[
+g_3=4\int_{T_2>P_2+2t_2}\frac{\mathcal F((T_2-P_3)/t_3)-\mathcal F((T_3-P_3)/t_3)}{t_1t_2t_3^2}\,d\boldsymbol t.
+\] 各积分均包含全部坐标的微分。对于第一层上界子项，\(T_1-t_1>t_1\)。对于第二层的正下界，\(T_2>t_1+3t_2\)。对于第三层上界，\(t_1+t_2+2t_3\le t_1+3t_2<T_2\le T_3\)。此前的平方条件均得到继承。未激活的下界取零。展开分支时保留全部正号子项，即使有些子项未选用改进水平。参考水平 \(T_0>3\beta\)，故第一个恒等式中的参数也合法。程序 \texttt{root.py} 只计完全包含于积分域、严格满足正增益条件且在需要时下界为正的网格盒，从而得到积分下界。舍去下标相同或跨越边界的盒保留了这个下界方向。
+
+\textbf{单标记项。} 对指定区间内的 \(u\)，当 \(\max(v(u),1/2)>2u\) 时取 \(T(u)=\max(v(u),1/2)\)，否则取 \(1/2\)。对半级的选择，用留有任意小余量的 Bombieri--Vinogradov 定理理解。所有余筛上界参数均大于 1。对高于半级的选择，标记平方和余筛平方条件都成立。其余选择由 Bombieri--Vinogradov 定理控制。上界积分为 \[
+(4/\alpha)\int\mathcal F((T(u)-u)/\alpha)\,du/u.
+\] 对 \(S_3\)，从 \(\alpha\) 展开至 \(h\) 以改进上界，将第二层下界上限从 \(v(t_1)\) 提高到 \(\max(v(t_1),v(t_2),v(t_1+t_2),w(t_1,t_2,t_2))\)。在未选中的区域保留默认水平。证书仅使用 \(v(t_1)>t_1+3\alpha\) 且 \(t_1<d_0\) 的网格盒，因此第二层下界和全部平方条件均合法。由式 (B)，上界的节省量是 \(\mathcal f\) 在新余筛水平与旧余筛水平处的值之差对 \(h\le t_2<\alpha\) 的积分，测度为 \(4dt_1dt_2/(t_1t_2^2)\)。其余单标记项均用原上界。
+
+\textbf{双标记项。} 当 \(t_1\le d_0\) 时，令 \[
+T=\max(v(t_1),v(t_2),v(P_2),w(t_1,t_2,\alpha),w(t_1,\alpha,t_2),1/2).
+\] 当 \(t_1>d_0\) 时，取 \(\max(v(t_1),1/2)\)。必要时回退到经典的半级筛水平。实际第三个剩余素数的指数 \(\le\alpha\)，所以上限可以继承上述三变量分支。下界积分为 \[
+(4/\alpha)\int\mathcal f((T-P_2)/\alpha)\,dt_1dt_2/(t_1t_2).
+\] 在下界为正的区域 \(T>P_2+2\alpha\) 上，对 \(S_8,S_9,S_{10}\)，因 \(t_2<\beta<2\alpha\)，第二个平方条件成立。又因 \(t_1\le\sigma<1/4\)，第一个平方条件也成立。对 \(S_{BB}\)，有 \(v(t_1)\ge3t_1\)，在 \(t_1<d_0\) 时所有平方条件成立。对 \(S_8,S_9\)，将为正的下界项从 \(\alpha\) 展开至 \(h\)，再将第三层上界从继承的上限 \(T\) 提高到 \(V(t_1,t_2,t_3)\ge T\)。由于 \(t_3\le\alpha\)，展开区域中有 \(P_2+2t_3<T\)，故所有平方条件成立。增益是 \(\mathcal F\) 在旧水平与新水平处的值之差按测度 \(4dt_1dt_2dt_3/(t_1t_2t_3^2)\) 所得的积分。未作改进的区域继续使用继承的上限，原下界非正的区域仍取零。至此，\texttt{components.py}、\texttt{pair\_gain.py}、\texttt{single\_gain.py} 和 \texttt{root.py} 的所有条目均由式 (M) 和精确的 Buchstab 恒等式得到，全程仅使用通常线性筛界。
+
+表~\ref{tab:components} 列出各分项和单独增益的向外舍入界，计算方法见第~\ref{numerical-certificate-methodology-and-final-comparison} 节。
+
+\begin{table}[htbp]\centering\small\caption{归一化带标记计数的单侧数值界。}\label{tab:components}
+\begin{tabular}{@{}llr@{}}
+\toprule\noalign{}
+项目 & 方向 & 端点 \\
+\midrule
+\(S_{1}\) & 下界 & 12.475796 \\
+\(S_{2}\) & 下界 & 6.951911 \\
+\(S_{3}\) & 上界 & 9.699736 \\
+\(S_{4}\) & 上界 & 3.259341 \\
+\(S_{5}\) & 上界 & .272400 \\
+\(S_{6}\) & 上界 & 2.296754 \\
+\(S_{7}\) & 上界 & 2.207973 \\
+\(S_{8}\) & 下界 & 1.744428 \\
+\(S_{9}\) & 下界 & 1.382621 \\
+\(S_{10}\) & 下界 & .712449 \\
+\(S_{BB}\) & 下界 & .228061 \\
+\(S_{3}\) 的节省量 & 下界 & .004271 \\
+\(S_{8}\) 的增益 & 下界 & .017663 \\
+\(S_{9}\) 的增益 & 下界 & .005986 \\
+\bottomrule
+\end{tabular}\end{table}
+
+将这些界代入式 (W) 中修正前的带符号 \(S_j\) 项并计入因子 \(1/7\)，得到 \(L>5.20024\)。
+
+\section{几何质量与修正项}\label{geometric-mass-and-correction}
+
+固定秩 \(k\)，并要求各素数均 \(\ge N^\kappa\)。取坐标 \(t_i=\log_N p_i\)、\(y=\prod p_i/N\)。在有界的分片常数占用区域上，元组计数测度除以 \(N/\log N\) 后趋于 \[
+\frac{dt_1\cdots dt_{k-1}\,dy}{t_1\cdots t_{k-1}(1-\sum_{i<k}t_i)},\quad t_k=1-\sum_{i<k}t_i,\quad 0<y\le1.
+\] 证明如下。先限制在 \(y\ge\eta>0\)。固定前 \(k-1\) 个素数，记其乘积为 \(P\)。对于正指数的紧区域，素数定理一致地给出径向区间 \([aN/P,cN/P]\) 内的最后一个素数的计数为 \((1+o(1))(c-a)N/(P\log(N/P))\)。对其余变量应用 Mertens 定理，得到矩形区域上的积分，从而也得到边界测度为零的区域上的积分。对于 \(y<\eta\)，若最后一个素数的允许区间非空，则其计数为 \(O(\eta N/(P\log N))\)。再对固定正指数范围内的素数倒数求和，可知这部分至多含 \(O_\kappa(\eta N/\log N)\) 个元组。令 \(\eta\downarrow0\)。原始素数出现重复时，整数计数为 \(O(N^{1-\kappa})\)，乘以固定重数后仍可忽略。
+
+为将第~\ref{four-mark-upper-bound-for-positive-prime-products} 节用于这些区域，以端点比为 \(1+\omega\) 的独立区间覆盖原始素数变量，其中 \(\omega>0\) 固定，并对外覆盖应用乘积上界。由同一测度公式，边界盒沿指数边界或径向边界的归一化质量在 \(\omega\downarrow0\) 时可以任意小。盒数至多为 \(N\) 的对数幂，分布误差求和后可忽略。带标记构造的主项误差与盒的质量成正比，因此求和后仍可以任意小。将非负分片常数权重按有限个占用情形分割后，应用同一论证。借助式 (M) 得到 \(K=6.783\) 的一致非负乘积上界。独立区间的外覆盖处理了带精确边界的耦合区域。
+
+令占用向量为 \(v=(v_1,\ldots,v_5)\)，对应区间为 \([\alpha,\beta),[\beta,d_0),[d_0,\sigma),[\sigma,\tau),[\tau,1]\)。对 \(k=\sum v_i\ge3\)，按所指定的方式将带标签的坐标固定分配到各区间，定义相应单纯形区域 \(\mathcal R_v\)，其中 \(t_k=1-\sum_{i<k}t_i\)。对每个无平方因子的乘积，在这一固定分配下有 \(\prod v_i!\) 种排序。因此修正质量为 \[
+J=\sum_{k=3}^{11}\sum_{\sum v_i=k}\frac{\max(W(v),0)}{7\prod v_i!}\int_{\mathcal R_v}\frac{dt_1\cdots dt_{k-1}}{t_1\cdots t_k}.
+\] 乘积上界给出 \(\limsup \sum_p E(N-p)/(7H_N)\le KJ\)。
+
+\Needspace{4\baselineskip}
+程序 \texttt{correction.py} 给出包络界
+\[
+ J\le\frac{396966088350619}{838252800000000}<.473564.
+\]
+
+对被排除的半素数，将乘积限制为 \(rq\ge N/(\log N)^B\)。对固定的正数 \(\kappa<b/(1+b)\)，这保证 \(r,q\ge N^{\kappa}\)。更小的乘积贡献为 \(o(H_N)\)。其几何质量恰为 \[
+\int_{b/(1+b)}^{1/2}\frac{dt}{t(1-t)}=\log(1/b),
+\] 这是因为在极限中 \(t_r+t_q=1\) 且 \(bt_q<t_r\le t_q\)。故有 \(\limsup B_b(N)/H_N\le K\log(1/b)\)。
+
+\section{定向数值界}\label{numerical-certificate-methodology-and-final-comparison}
+
+补充压缩包包含七个数值脚本及其输出记录。命令 \texttt{run\_all.sh} 重新计算各个包络界并运行 \texttt{verify.py}。验证器读取有理端点，生成表~\ref{tab:components} 的定向舍入结果，并用精确有理数运算核验最终比较。
+
+对筛函数的包络界，设 \(A(s)=s\mathcal F(s),B(s)=s\mathcal f(s)\)。在各自的初始区间上，初值精确为 1 和 0，导数满足 \(A'=\mathcal f(s-1)\) 和 \(B'=\mathcal F(s-1)\)。表格使用按单调性选取端点的矩形求积法，或使用带定向舍入的梯形求积法。由方程与单调性，在每个光滑的单位分支上有 \(|\mathcal F'|,|\mathcal f'|\le1\)，进一步求导得 \(|\mathcal F''|,|\mathcal f''|\le3\)。每个单位分支的端点与网格对齐，故单步宽度 \(1/P\) 上的梯形误差至多为 \(1/(4P^3)\)。若自变量超过表格范围，可用表格最后一个节点处 \(\mathcal f\) 的下界和 \(\mathcal F\) 的上界同时界住两个函数。所有除法和包络界均用精确整数或有理数运算得到，其中包括对单标记区间的非整数网格端点作向外舍入。
+
+对差值，令 \(Q_F=-s^2\mathcal F'(s)\)、\(Q_f=s^2\mathcal f'(s)\)。在相应的正值区域内，由 \(Q_F'=-s\mathcal f'(s-1)\) 和 \(Q_f'=s\mathcal F'(s-1)\) 可知两者非负且非增。因此，对固定上限 \(L\le M\)，差值 \(\mathcal F((L-S)/u)-\mathcal F((M-S)/u)\) 在合法区域内关于 \(S,u\) 递增。取旧上限的上界、新上限的下界和 \(S,u\) 的最小值即可得到下界。对于 \(\mathcal f((M-S)/u)-\mathcal f((L-S)/u)\)，若两个参数都大于 2，则差值对任一坐标递增。若旧参数小于 2，差值递减。因此，盒上的最小值在某个顶点取得。求上界时还要纳入旧参数等于 2 的折点。这说明了 \texttt{root.py}、\texttt{base.py} 和 \texttt{four\_endpoint.py} 中的端点选取。对于三重积分里平移后的参数 \((L-S)/u-1\)，在对 \(u\) 求导时以 \(s+1\) 替代 \(s\)，单调性结论依然成立。\texttt{base.py} 中，若盒跨越该折点，旧上限的下界为 \(B\)，前两个坐标之和至多为 \(S_{\max}\)，末坐标至少为 \(z\)，则折点位置满足 \(u=(B-S)/3\ge\max(z,(B-S_{\max})/3)\)。于是可在最小可能的 \(u\) 处对 \(\mathcal f(2+(\Theta-B)/u)\) 取上界。(U) 的初始参考项用 \(3\le s\le4\) 时的 \(\mathcal f(s-1)\le(s-3)/2\)，得到 \(4/\Theta\,(1+(\Theta/\rho-3)^2/4)\)。尾部估计使用 \(\log(\rho/.01)<3\) 与第~\ref{four-mark-upper-bound-for-positive-prime-products} 节已经给出的 \(D(10)\) 上界。
+
+计算导数增益的脚本先将 \(S\) 和末坐标换成各自的下端点，再在上限变化范围内所包含的子区间上积分。对于配对增益，\(Q_F\) 在 \([1,3],[3,13/4],[13/4,7/2],[7/2,15/4],[15/4,4]\) 上的合法下界依次为 \(1,23/36,3/10,2/11,1/15\)。它们来自 \(3\le s\le4\) 时的 \(Q_F(s)\ge1-s\log(s-2)/(s-1)\)，以及各端点上相应的初等对数上界 .25、.5、.6、.7，例如由指数级数得到。对于单标记增益，取 \(Q_f(s)=s\mathcal F(s-1)-s\mathcal f(s)\) 在步长为四分之一的各区间右端点处的下界。作代换 \(R=T-S\) 后，导数增益是将 \(Q(R/u)/R^2\) 对 \(R\) 积分，并乘以 \(4/\prod t_i\)。因此，每段可用有理数 \(q(1/R_l-1/R_u)\) 乘以相应的正素数密度测度来估计。仅在对非负增益求下界时舍去其他区域。上界积分覆盖整域。由对称性，同一网格下标重复时，用 \(1/2\) 或 \(1/6\) 可得到盒内有序部分的准确体积。在取最大值或最小值之前，分别包围各仿射上限分支的有理端点。对 \(\psi\) 分支，求下界时使用严格激活条件，求上界时使用非严格激活条件。
+
+对于 \(J\)，网格盒 \(t_i\in[a_i/M,(a_i+1)/M]\) 的贡献至多为 \(\prod M/a_i\) 乘以它与单纯形相交的切片体积。在盒内的分数坐标中，切片满足 \(\sum u_i=M-\sum a_i=j\)。由单位立方体坐标和的容斥公式，其在前 \(k-1\) 个坐标中的测度为 \(\langle k-1,j-1\rangle/(M^{k-1}(k-1)!)\)，其中分子为欧拉数。\texttt{correction.py} 纳入与各区间相交的全部网格盒，将相应的非负倒数序列作向上舍入卷积，再乘以对应的欧拉数和占用权重。这样既覆盖所有边界盒，也覆盖整个积分域。卷积代码在每次使用 NumPy 卷积前均检查整数溢出界。其余整数数组采用脚本指定的尺度与网格，其分母和乘积均在有符号 64 位整数范围内。导数积分中的标量乘积使用 Python 任意精度整数。
+
+\section{定理~\ref{thm:main} 的证明}
+向外舍入的有理端点给出 \(L>5.20024\)、\(J<.473564\) 和 \(U_*-G_4<6.783=K\)。对于普通陈氏计数，由命题~\ref{prop:reduction} 得
+\[
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_{1,2}(N)}{H_N}
+ \ge L-KJ>5.20024-6.783\cdot .473564=1.988055388>1.98805.
+\]
+取 \(b=37301/50000\)，令 \(z=(1-b)/(1+b)\)。带有显式尾项上界的正项级数给出
+\[
+ \log(1/b)\le 2\sum_{j=0}^{23}\frac{z^{2j+1}}{2j+1}+\frac{2z^{49}}{49(1-z^2)}.
+\]
+由有理数包络界得到
+\[
+ 5.20024-6.783\bigl(.473564+\log(1/b)\bigr)>3/5000.
+\]
+再由命题~\ref{prop:reduction} 的第二个界，得到
+\[
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_b(N)}{H_N}
+ \ge L-KJ-K\log(1/b)>3/5000.
+\]
+由于 \(H_N\to\infty\)，每个充分大的偶数 \(N\) 均有一个满足约束的表示。\hfill\(\square\)
+
+
+\section*{数据与代码可用性}
+补充压缩包包含整数求积程序、记录的有理端点以及验证程序。程序使用 Python~3 和 NumPy。压缩包中的 README 给出了重现各包络界与最终比较的命令。所给下界是在 \(N\) 趋于无穷时成立的渐近下界。
+
+\section*{AI 辅助工作披露}
+论文的主要数学思想和证明策略由作者提出。作者使用 OpenAI Codex（包括 GPT-6.2 Sol）辅助核查部分论证、复现数值证书，并修订行文和补充验证脚本。作者对最终稿件和补充材料负责。
+
+\Needspace{14\baselineskip}\begin{thebibliography}{99}
+\raggedright
+\bibitem{chen} J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, \emph{Scientia Sinica} \textbf{16} (1973), 157--176.
+\bibitem{li} R. Li, On Chen's theorem, Goldbach's conjecture and almost prime twins II, \emph{Mathematical Reports} \textbf{28} (2026), 39--61; \href{https://arxiv.org/abs/2405.05727}{arXiv:2405.05727}.
+\bibitem{chan} S. Chan, Theorem (1+1.75) on the Goldbach conjecture, preprint (2026), \href{https://aixiv.science/pdf/aixiv.261111.000001v1.0.pdf}{aiXiv.261111.000001v1.0}.
+\bibitem{lichtman} J. D. Lichtman, Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier, \href{https://arxiv.org/abs/2309.08522v1}{arXiv:2309.08522v1} (2023).
+\bibitem{iwaniec} H. Iwaniec, Rosser's sieve, \emph{Acta Arithmetica} \textbf{36} (1980), 171--202.
+\bibitem{suzuki} Y. Suzuki, \emph{The Rosser--Iwaniec sieve}, seminar notes, \href{https://www.suzuyu1729.com/notes/NagoyaSeminar2022/RosserIwaniec.pdf}{online text}, especially Lemma 14.7.
+\bibitem{heathbrown} D. R. Heath-Brown, Prime numbers in short intervals and a generalized Vaughan identity, \emph{Canadian Journal of Mathematics} \textbf{34} (1982), 1365--1377, \href{https://doi.org/10.4153/cjm-1982-095-9}{doi:10.4153/cjm-1982-095-9}.
+\end{thebibliography}
+\end{document}

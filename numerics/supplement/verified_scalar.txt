@@ -1,0 +1,23 @@
+Table 1 (directed rounding)
+S1         lower 12.475796
+S2         lower 6.951911
+S3         upper 9.699736
+S4         upper 3.259341
+S5         upper 0.272400
+S6         upper 2.296754
+S7         upper 2.207973
+S8         lower 1.744428
+S9         lower 1.382621
+S10        lower 0.712449
+SBB        lower 0.228061
+S3 saving  lower 0.004271
+S8 gain    lower 0.017663
+S9 gain    lower 0.005986
+
+L from rounded table = 3640177/700000
+J upper = 396966088350619/838252800000000
+U_* - G4 upper = 286373497861320729295219/42220962575000000000000
+Chen count coefficient lower bound = 497013847/250000000
+PASS: Chen count coefficient > 1.98805
+Restricted count coefficient lower bound (approximate display) = 0.0006169242746037736
+PASS: margin > 3/5000

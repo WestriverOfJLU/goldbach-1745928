@@ -1,10 +1,10 @@
-import Goldbach174602.SimplexGridCell
-import Goldbach174602.DirectedConvolution
+import Goldbach1745928.SimplexGridCell
+import Goldbach1745928.DirectedConvolution
 
 open Filter Finset Set MeasureTheory
 open scoped ENNReal
 
-namespace Goldbach174602.CorrectionGeometry
+namespace Goldbach1745928.CorrectionGeometry
 
 noncomputable def reciprocalDensity {d : ℕ} (t : Fin d → ℝ) : ℝ :=
   (∏ i, 1 / t i) * (1 / (1 - ∑ i, t i))
@@ -88,4 +88,4 @@ theorem reciprocal_gridCell_integral_le {d M last : ℕ} (a : Fin d → ℕ)
     _ ≤ ∫ _t in S, B := integral_mono_ae (integrable_gridCellDensity a hM ha hlast) hc hbound
     _ = _ := by simp [B, S, Measure.real, integral_const, mul_comm]
 
-end Goldbach174602.CorrectionGeometry
+end Goldbach1745928.CorrectionGeometry

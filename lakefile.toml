@@ -1,6 +1,6 @@
 name = "goldbach174602"
 version = "0.1.0"
-defaultTargets = ["Goldbach174602"]
+defaultTargets = ["Goldbach1745928"]
 
 [[require]]
 name = "mathlib"
@@ -14,3 +14,6 @@ rev = "9d4c3a4010d42aedd9e7231bf94386019cfffccc"
 
 [[lean_lib]]
 name = "Goldbach174602"
+
+[[lean_lib]]
+name = "Goldbach1745928"

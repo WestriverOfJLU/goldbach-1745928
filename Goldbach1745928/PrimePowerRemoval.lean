@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 open Finset
 open scoped ArithmeticFunction
 
-namespace Goldbach174602.HeathBrown
+namespace Goldbach1745928.HeathBrown
 
 /-- The normalized von Mangoldt coefficient used in rectangularization. -/
 noncomputable def logNormalized (n : ℕ) : ℝ := Λ n / Real.log (n : ℝ)
@@ -74,4 +74,4 @@ theorem exceptional_pair_products_card (I J E F : Finset ℕ) :
     _ ≤ (E ×ˢ J).card + (I ×ˢ F).card := Nat.add_le_add card_image_le card_image_le
     _ = _ := by simp
 
-end Goldbach174602.HeathBrown
+end Goldbach1745928.HeathBrown

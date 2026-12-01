@@ -2,7 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
-namespace Goldbach174602
+namespace Goldbach1745928
 
 noncomputable def boundExponent : ℝ := 37301 / 50000
 noncomputable def L₀ : ℝ := 520024 / 100000
@@ -100,4 +100,4 @@ theorem restricted_margin : (3 / 5000 : ℝ) < L₀ - K₀ * J₀ -
   norm_num [L₀, K₀, J₀] at hcost ⊢
   linarith only [hcost]
 
-end Goldbach174602
+end Goldbach1745928

@@ -8,7 +8,7 @@ import Mathlib.Tactic.Linarith
 
 open Finset
 
-namespace Goldbach174602.Buchstab
+namespace Goldbach1745928.Buchstab
 
 /-- Surviving the strict prime cutoff in V6. The caller supplies the
 allowed prime set, which may depend on the even integer. -/
@@ -151,4 +151,4 @@ theorem three_mark_expansion {α : Type*} (source : Finset α) (value : α → �
     exact signed_split (mark (mark source value p) value q) value (Finset.mem_filter.mp hq).2.1
   linarith only [h₁, h₂, h₃]
 
-end Goldbach174602.Buchstab
+end Goldbach1745928.Buchstab

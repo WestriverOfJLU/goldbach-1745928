@@ -5,7 +5,7 @@ import Mathlib.Data.Real.Basic
 open Finset Polynomial
 open scoped Classical
 
-namespace Goldbach174602.CorrectionGeometry
+namespace Goldbach1745928.CorrectionGeometry
 
 /-- A band polynomial with one monomial for each allowed grid index. -/
 noncomputable def bandPolynomial (S : Finset ℕ) : ℝ[X] :=
@@ -57,4 +57,4 @@ theorem band_product_with_last_coefficient {ι : Type*} [Fintype ι]
   simp only [Finset.mul_sum, Polynomial.finsetSum_coeff, Polynomial.monomial_mul_monomial,
     Polynomial.coeff_monomial, Finset.sum_product, assignmentDegree, assignmentReciprocals]
 
-end Goldbach174602.CorrectionGeometry
+end Goldbach1745928.CorrectionGeometry

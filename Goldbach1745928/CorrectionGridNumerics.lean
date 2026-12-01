@@ -1,10 +1,10 @@
-import Goldbach174602.BalancedDigits
-import Goldbach174602.EulerianVolumeArithmetic
-import Goldbach174602.Weight
+import Goldbach1745928.BalancedDigits
+import Goldbach1745928.EulerianVolumeArithmetic
+import Goldbach1745928.Weight
 import Mathlib.Data.Rat.Defs
 import Mathlib.Algebra.BigOperators.Fin
 
-namespace Goldbach174602.CorrectionGeometry
+namespace Goldbach1745928.CorrectionGeometry
 
 open DirectedConvolution
 
@@ -142,4 +142,4 @@ def correctionGridTotal : Option ℚ := do
   let state ← correctionGridFold correctionGridCases (0, [])
   return state.1
 
-end Goldbach174602.CorrectionGeometry
+end Goldbach1745928.CorrectionGeometry

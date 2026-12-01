@@ -5,7 +5,7 @@ import Mathlib.Tactic
 
 open Finset Filter
 
-namespace Goldbach174602.BelowHalfDistribution
+namespace Goldbach1745928.BelowHalfDistribution
 
 open MathlibNt.SieveTheory
 open MathlibNt.SieveTheory.BombieriVinogradov
@@ -140,4 +140,4 @@ theorem signed_window_below_half {ε A : ℝ} (hε : 0 < ε) (hεmax : ε < 1 / 
       rw [Real.rpow_add hlp, Real.rpow_ofNat]
       field_simp [hlp.ne', (Real.rpow_pos_of_pos hlp A).ne']
 
-end Goldbach174602.BelowHalfDistribution
+end Goldbach1745928.BelowHalfDistribution

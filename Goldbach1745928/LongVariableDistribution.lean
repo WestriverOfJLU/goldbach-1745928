@@ -1,10 +1,10 @@
-import Goldbach174602.TwoIntervalCounting
-import Goldbach174602.RectangleSummation
+import Goldbach1745928.TwoIntervalCounting
+import Goldbach1745928.RectangleSummation
 
 open Finset
 open scoped Classical
 
-namespace Goldbach174602.FourierCompletion
+namespace Goldbach1745928.FourierCompletion
 
 /-- The congruence-minus-coprime-mean summand for two integer variables. -/
 noncomputable def pairError (q a x y : ℕ) : ℝ :=
@@ -130,4 +130,4 @@ theorem weighted_long_modulus_sum {ε : ℝ} (hε : 0 < ε) :
       rw [show (D : ℝ) * (C * (D : ℝ) ^ (1 / 2 + ε) * w L * v M) =
         C * ((D : ℝ) * (D : ℝ) ^ (1 / 2 + ε)) * w L * v M by ring, he]
 
-end Goldbach174602.FourierCompletion
+end Goldbach1745928.FourierCompletion

@@ -1,9 +1,9 @@
-import Goldbach174602.ExactBandPolynomial
-import Goldbach174602.ExactGridNumerics
+import Goldbach1745928.ExactBandPolynomial
+import Goldbach1745928.ExactGridNumerics
 
 open Polynomial
 
-namespace Goldbach174602.CorrectionGeometry.ExactGrid
+namespace Goldbach1745928.CorrectionGeometry.ExactGrid
 
 open DirectedConvolution
 
@@ -57,4 +57,4 @@ theorem packedTruncatedProduct_coeff {slots : List ℕ} {prec i : ℕ}
   rw [unpackExact_eq, packedTruncatedProduct_eval prec hs, unpackDigit_mod _ _ _ _ hi,
     unpack_evaluated_polynomial _ hmass]
 
-end Goldbach174602.CorrectionGeometry.ExactGrid
+end Goldbach1745928.CorrectionGeometry.ExactGrid

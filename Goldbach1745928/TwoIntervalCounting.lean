@@ -1,9 +1,9 @@
-import Goldbach174602.TwoCompletedIntervals
+import Goldbach1745928.TwoCompletedIntervals
 
 open Finset
 open scoped Classical
 
-namespace Goldbach174602.FourierCompletion
+namespace Goldbach1745928.FourierCompletion
 
 private theorem unit_row_eq {q : ℕ} (a u : (ZMod q)ˣ) (v : ZMod q) :
     (u : ZMod q) * v = (a : ZMod q) ↔ v = (↑(a * u⁻¹) : ZMod q) := by
@@ -93,4 +93,4 @@ theorem intervalDiscrepancy_eq_count {q : ℕ} [NeZero q] (a : (ZMod q)ˣ)
   simp only [← Nat.cast_mul, ← Nat.cast_sum]
   rw [pairs_counted_by_units, units_marginal_count, units_marginal_count]
 
-end Goldbach174602.FourierCompletion
+end Goldbach1745928.FourierCompletion

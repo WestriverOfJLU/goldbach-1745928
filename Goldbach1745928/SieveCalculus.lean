@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 open Filter
 open scoped Topology
 
-namespace Goldbach174602.SieveCalculus
+namespace Goldbach1745928.SieveCalculus
 
 /-- The scaling rule in V6 (B). It applies to either normalized sieve
 profile when paired with the other profile in its differential equation. -/
@@ -70,4 +70,4 @@ theorem profile_difference_tail (D : ℝ → ℝ) {s₀ s : ℝ}
   have hh := ha (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr hs) hs
   nlinarith only [hh]
 
-end Goldbach174602.SieveCalculus
+end Goldbach1745928.SieveCalculus

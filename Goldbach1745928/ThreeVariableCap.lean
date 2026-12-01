@@ -1,9 +1,9 @@
-import Goldbach174602.ModulusFactorization
+import Goldbach1745928.ModulusFactorization
 import Mathlib.Data.Multiset.AddSub
 import Mathlib.Algebra.Order.Group.Multiset
 import Mathlib.Tactic.Abel
 
-namespace Goldbach174602.ModulusFactorization
+namespace Goldbach1745928.ModulusFactorization
 
 /-- The exponent-level three-bin argument of Lichtman Lemma 6.4. The
 leading factors are put into the indicated initial bins. The remaining
@@ -153,4 +153,4 @@ theorem threeW_factorization {α : Type*} (weight : α → ℝ) (all rest : List
   · linarith
   · linarith
 
-end Goldbach174602.ModulusFactorization
+end Goldbach1745928.ModulusFactorization

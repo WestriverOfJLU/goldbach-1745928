@@ -4,7 +4,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
-namespace Goldbach174602.SieveEndpointBounds
+namespace Goldbach1745928.SieveEndpointBounds
 
 private theorem log_lt_of_four_terms {x y : ℝ} (hx : 0 < x) (hy : 0 ≤ y)
     (h : x < ∑ i ∈ Finset.range 4, y ^ i / i.factorial) :
@@ -62,4 +62,4 @@ theorem derivative_grade_bounds (Q : ℝ → ℝ)
   · intro s hs
     exact hb₄.trans (hmono ⟨le_trans (by norm_num) hs.1, hs.2⟩ (by constructor <;> norm_num) hs.2)
 
-end Goldbach174602.SieveEndpointBounds
+end Goldbach1745928.SieveEndpointBounds

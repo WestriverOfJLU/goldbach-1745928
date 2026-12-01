@@ -1,10 +1,10 @@
-import Goldbach174602.GridCover
-import Goldbach174602.GridPolynomialMass
+import Goldbach1745928.GridCover
+import Goldbach1745928.GridPolynomialMass
 
 open Finset Set MeasureTheory
 open scoped ENNReal Classical
 
-namespace Goldbach174602.CorrectionGeometry
+namespace Goldbach1745928.CorrectionGeometry
 
 def bandRegion {d : ℕ} (M : ℕ) (lo hi : Fin d → ℕ) (loLast hiLast : ℕ) :
     Set (Fin d → ℝ) :=
@@ -91,4 +91,4 @@ theorem bandRegion_integral_le {d M : ℕ} (hM : 0 < M)
   exact Finset.sum_le_sum fun a ha =>
     reciprocal_gridCell_integral_le a.1 hM (hpos a ha).1 (hpos a ha).2
 
-end Goldbach174602.CorrectionGeometry
+end Goldbach1745928.CorrectionGeometry

@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 
 open Finset
 
-namespace Goldbach174602.LabelledConvolution
+namespace Goldbach1745928.LabelledConvolution
 
 /-- Each labelled choice contributes one at its integer group product.
 Equal product values retain their multiplicities. -/
@@ -93,4 +93,4 @@ theorem group_coefficient_le_factorial {box : Finset (List ℕ)} {q R : ℕ}
   · rw [Finset.not_nonempty_iff_eq_empty.mp h, Finset.card_empty]
     exact Nat.zero_le _
 
-end Goldbach174602.LabelledConvolution
+end Goldbach1745928.LabelledConvolution

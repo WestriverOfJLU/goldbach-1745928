@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
-namespace Goldbach174602.ModulusFactorization
+namespace Goldbach1745928.ModulusFactorization
 
 noncomputable def theta : ℝ := 7 / 32
 
@@ -217,4 +217,4 @@ theorem selected_factorization {α : Type*} (weight : α → ℝ)
     all_goals simp only [List.map_nil, List.sum_nil, mul_zero, add_zero]
     all_goals dsimp only [D, B, theta] at *; linarith
 
-end Goldbach174602.ModulusFactorization
+end Goldbach1745928.ModulusFactorization

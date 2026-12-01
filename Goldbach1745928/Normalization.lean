@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 open Filter
 open scoped Topology
 
-namespace Goldbach174602
+namespace Goldbach1745928
 
 noncomputable def primeDefect (p : ℕ) : ℝ :=
   if p.Prime ∧ 2 < p then 1 / ((p : ℝ) - 1) ^ 2 else 0
@@ -105,4 +105,4 @@ theorem H_tendsto_atTop : Tendsto H atTop atTop := by
     simpa only [Function.comp_def, inv_div] using hinv.const_mul_atTop universalFactor_pos
   exact tendsto_atTop_mono' _ (Eventually.of_forall normalized_base_le) hscale
 
-end Goldbach174602
+end Goldbach1745928

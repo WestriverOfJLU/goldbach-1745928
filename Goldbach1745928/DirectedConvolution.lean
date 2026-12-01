@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 
 open Finset
 
-namespace Goldbach174602.DirectedConvolution
+namespace Goldbach1745928.DirectedConvolution
 
 /-- The upward rounding of one nonnegative integer coefficient. -/
 def ceilDiv (n q : ℕ) : ℕ := (n + q - 1) / q
@@ -107,4 +107,4 @@ theorem reciprocal_cell_upper {ι : Type*} (S : Finset ι) (x : ι → ℝ)
   · intro i hi
     simpa only [one_div_div] using one_div_le_one_div_of_le (hlo i hi) (hx i hi)
 
-end Goldbach174602.DirectedConvolution
+end Goldbach1745928.DirectedConvolution

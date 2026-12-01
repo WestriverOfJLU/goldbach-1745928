@@ -5,7 +5,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
-namespace Goldbach174602
+namespace Goldbach1745928
 
 /-- The excluded semiprime inequalities on the face `tᵣ + t_q = 1`. -/
 theorem excluded_exponents_iff {b t : ℝ} (hb : 0 < b) :
@@ -54,4 +54,4 @@ theorem excluded_semiprime_mass {b : ℝ} (hb : 0 < b) (hb₁ : b ≤ 1) :
   rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, sub_self]
   ring
 
-end Goldbach174602
+end Goldbach1745928

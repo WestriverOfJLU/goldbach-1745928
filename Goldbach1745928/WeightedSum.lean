@@ -1,11 +1,11 @@
-import Goldbach174602.Weight
-import Goldbach174602.Counting
+import Goldbach1745928.Weight
+import Goldbach1745928.Counting
 import Mathlib.Data.Nat.Squarefree
 import Mathlib.Tactic.FinCases
 
 open Finset
 
-namespace Goldbach174602
+namespace Goldbach1745928
 
 /-- Classes A, B, C, D*, E* of V6 §6, numbered from zero. This is used only
 for factors at or above the roughness cutoff. -/
@@ -99,4 +99,4 @@ theorem weightedSum_sub_correctionSum_le (N : ℕ) :
       rw [← Finset.sum_filter]
       simp [chenPrimes, mul_comm]
 
-end Goldbach174602
+end Goldbach1745928

@@ -1,11 +1,11 @@
-import Goldbach174602.Certificate
+import Goldbach1745928.Certificate
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Nat.Factors
 import Mathlib.Data.Finset.Prod
 
 open Finset
 
-namespace Goldbach174602
+namespace Goldbach1745928
 
 /-- The factor count includes multiplicities, so a prime square has rank two. -/
 def omegaCount (m : ℕ) : ℕ := m.primeFactorsList.length
@@ -167,4 +167,4 @@ theorem exponent_as_nat_powers (r q : ℕ) :
     show (37301 : ℝ) = ((37301 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, Real.rpow_natCast]
   exact_mod_cast (Iff.rfl : (r ^ 50000 ≤ q ^ 37301) ↔ (r ^ 50000 ≤ q ^ 37301))
 
-end Goldbach174602
+end Goldbach1745928

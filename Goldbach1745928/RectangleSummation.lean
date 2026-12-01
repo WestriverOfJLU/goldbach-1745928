@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 
 open Finset
 
-namespace Goldbach174602.RectangleSummation
+namespace Goldbach1745928.RectangleSummation
 
 /-- Finite summation by parts with a freely chosen exterior right endpoint. -/
 theorem summation_by_parts (w v : ℕ → ℝ) (n : ℕ) :
@@ -83,4 +83,4 @@ theorem weighted_rectangle_abs_le (e : ℕ → ℕ → ℝ) (w v : ℕ → ℝ) 
     _ ≤ 2 * (2 * C * v m) * w n := weighted_prefix_abs_le w f n hcap hw hw₀ hf
     _ = _ := by ring
 
-end Goldbach174602.RectangleSummation
+end Goldbach1745928.RectangleSummation

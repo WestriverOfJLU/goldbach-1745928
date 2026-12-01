@@ -1,9 +1,9 @@
-import Goldbach174602.ModulusFactorization
+import Goldbach1745928.ModulusFactorization
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 open Finset
 
-namespace Goldbach174602.ModulusFactorization
+namespace Goldbach1745928.ModulusFactorization
 
 /-- A residual Rosser support tests alternate cubic prefixes.
 The Boolean argument says whether the first remaining index is tested. -/
@@ -46,9 +46,9 @@ theorem squareTests_append {α : Type*} (weight : α → ℝ) (cap : ℝ) (marks
     refine ⟨hx, ih (cap - weight x) hxs ?_⟩
     simpa only [List.map_cons, List.sum_cons, sub_sub] using hres
 
-end Goldbach174602.ModulusFactorization
+end Goldbach1745928.ModulusFactorization
 
-namespace Goldbach174602.Restoration
+namespace Goldbach1745928.Restoration
 
 /-- The sign-aware change made when restoring the small-prime sieve. -/
 noncomputable def upperTerm (weight lower upper : ℝ) : ℝ :=
@@ -77,4 +77,4 @@ theorem restored_sum_bounds {α : Type*} (s : Finset α) (weight lower actual up
   exact ⟨sum_le_sum fun x hx => (restored_term_bounds (hl x hx) (hu x hx)).1,
     sum_le_sum fun x hx => (restored_term_bounds (hl x hx) (hu x hx)).2⟩
 
-end Goldbach174602.Restoration
+end Goldbach1745928.Restoration

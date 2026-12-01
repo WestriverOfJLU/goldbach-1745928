@@ -1,9 +1,9 @@
-import Goldbach174602.HeathBrown
+import Goldbach1745928.HeathBrown
 
 open Finset
 open scoped ArithmeticFunction ArithmeticFunction.zeta Classical
 
-namespace Goldbach174602.HeathBrown
+namespace Goldbach1745928.HeathBrown
 
 open ArithmeticFunction
 
@@ -93,4 +93,4 @@ theorem order_three_on_rough_support {Y n : ℕ} (hn : n < (Y + 1) ^ 3) (z : ℝ
   · simpa [h] using order_three hn
   · simp [h]
 
-end Goldbach174602.HeathBrown
+end Goldbach1745928.HeathBrown

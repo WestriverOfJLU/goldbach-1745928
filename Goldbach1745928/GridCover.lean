@@ -1,8 +1,8 @@
-import Goldbach174602.GridCellIntegral
+import Goldbach1745928.GridCellIntegral
 
 open Finset Set MeasureTheory
 
-namespace Goldbach174602.CorrectionGeometry
+namespace Goldbach1745928.CorrectionGeometry
 
 /-- A half-open real grid interval gives precisely an integer band
 index. In particular no spurious right endpoint is inserted. -/
@@ -74,4 +74,4 @@ theorem degenerate_grid_subset_singleton {d M last : ℕ} (hM : 0 < M) (a : Fin 
   apply (eq_div_iff hM'.ne').mpr
   exact sub_eq_zero.mp (le_antisymm hcoord (hy i))
 
-end Goldbach174602.CorrectionGeometry
+end Goldbach1745928.CorrectionGeometry

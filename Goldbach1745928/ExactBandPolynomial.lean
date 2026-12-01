@@ -1,9 +1,9 @@
-import Goldbach174602.CorrectionGridNumerics
-import Goldbach174602.GridPolynomialMass
+import Goldbach1745928.CorrectionGridNumerics
+import Goldbach1745928.GridPolynomialMass
 
 open Finset Polynomial
 
-namespace Goldbach174602.CorrectionGeometry.ExactGrid
+namespace Goldbach1745928.CorrectionGeometry.ExactGrid
 
 open DirectedConvolution
 
@@ -96,4 +96,4 @@ theorem realBand_shift (g : ℕ) :
   unfold realBand
   simp only [mul_sum, Polynomial.monomial_mul_monomial, one_mul]
 
-end Goldbach174602.CorrectionGeometry.ExactGrid
+end Goldbach1745928.CorrectionGeometry.ExactGrid

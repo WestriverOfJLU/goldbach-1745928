@@ -1,8 +1,8 @@
-import Goldbach174602.ExactGridRegion
+import Goldbach1745928.ExactGridRegion
 
 open Finset MeasureTheory
 
-namespace Goldbach174602.CorrectionGeometry.ExactGrid
+namespace Goldbach1745928.CorrectionGeometry.ExactGrid
 
 theorem composition_has_length_and_sum {rank width : ℕ} {v : List ℕ}
     (hv : v ∈ compositions rank width) : v.length = width ∧ v.sum = rank := by
@@ -158,4 +158,4 @@ theorem correctionGridCases_nodup : correctionGridCases.Nodup := by
     have he := (Prod.mk.inj hy).1
     omega
 
-end Goldbach174602.CorrectionGeometry.ExactGrid
+end Goldbach1745928.CorrectionGeometry.ExactGrid

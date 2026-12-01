@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 open Finset
 open scoped ArithmeticFunction ArithmeticFunction.zeta ArithmeticFunction.Moebius
 
-namespace Goldbach174602.HeathBrown
+namespace Goldbach1745928.HeathBrown
 
 open ArithmeticFunction
 
@@ -114,4 +114,4 @@ theorem order_three_on_interval {X : ℝ} (hX : 0 ≤ X) {n : ℕ} (hn : (n : �
   apply order_three
   exact_mod_cast hn.trans_lt hh
 
-end Goldbach174602.HeathBrown
+end Goldbach1745928.HeathBrown

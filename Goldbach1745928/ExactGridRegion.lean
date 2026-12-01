@@ -1,10 +1,10 @@
-import Goldbach174602.ExactGridPacking
-import Goldbach174602.CorrectionPolynomialBound
+import Goldbach1745928.ExactGridPacking
+import Goldbach1745928.CorrectionPolynomialBound
 
 open Finset Polynomial MeasureTheory
 open scoped Classical
 
-namespace Goldbach174602.CorrectionGeometry.ExactGrid
+namespace Goldbach1745928.CorrectionGeometry.ExactGrid
 
 open DirectedConvolution
 
@@ -141,4 +141,4 @@ theorem regionMass_le_grid {d : ℕ} (hd : 0 < d) (hmax : d ≤ 10)
       _ = _ := rearrange_slice_bound _ _ _ _ _
   · simp only [if_neg h, Nat.cast_zero, mul_zero, le_refl]
 
-end Goldbach174602.CorrectionGeometry.ExactGrid
+end Goldbach1745928.CorrectionGeometry.ExactGrid

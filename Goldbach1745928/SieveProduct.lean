@@ -1,11 +1,11 @@
-import Goldbach174602.LocalDensity
-import Goldbach174602.Normalization
+import Goldbach1745928.LocalDensity
+import Goldbach1745928.Normalization
 import AnalyticNumberTheory.Mertens.Theorems
 
 open Finset Filter Real
 open scoped Topology
 
-namespace Goldbach174602.PrimeReciprocalMass
+namespace Goldbach1745928.PrimeReciprocalMass
 
 open AnalyticNumberTheory.Mertens
 
@@ -72,4 +72,4 @@ theorem log_mul_prime_product_tendsto :
       _ = _ := by field_simp [hl.ne']
   simpa [c] using hd.add (tendsto_const_nhds (x := c))
 
-end Goldbach174602.PrimeReciprocalMass
+end Goldbach1745928.PrimeReciprocalMass

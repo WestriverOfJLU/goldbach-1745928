@@ -1,12 +1,12 @@
-import Goldbach174602.SimplexVolume
-import Goldbach174602.EulerianVolumeArithmetic
+import Goldbach1745928.SimplexVolume
+import Goldbach1745928.EulerianVolumeArithmetic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Data.Finset.Powerset
 
 open Finset Set MeasureTheory
 open scoped ENNReal Classical
 
-namespace Goldbach174602.CorrectionGeometry
+namespace Goldbach1745928.CorrectionGeometry
 
 def cubeCumulative (n : ℕ) (j : ℕ) : Set (Fin n → ℝ) :=
   positiveSimplex n (j : ℝ) ∩ {x | ∀ i, x i < 1}
@@ -155,4 +155,4 @@ theorem cubeCumulative_volume_real {n : ℕ} (hn : 0 < n) (j : ℕ) :
   rw [← powersetCard_eq_filter, sum_const, nsmul_eq_mul, card_powersetCard, card_univ, Fintype.card_fin]
   ring
 
-end Goldbach174602.CorrectionGeometry
+end Goldbach1745928.CorrectionGeometry

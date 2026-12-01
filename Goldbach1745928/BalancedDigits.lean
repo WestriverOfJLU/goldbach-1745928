@@ -1,6 +1,6 @@
-import Goldbach174602.PackedConvolution
+import Goldbach1745928.PackedConvolution
 
-namespace Goldbach174602.DirectedConvolution
+namespace Goldbach1745928.DirectedConvolution
 
 /-- Divide-and-conquer packing bounds the total copying of large
 integer prefixes during the fixed-grid computation. -/
@@ -91,4 +91,4 @@ theorem unpackBalanced_eq (base fuel n x : ℕ) :
     rw [List.getElem?_eq_none (by simpa only [unpackBalanced_length] using hle),
       List.getElem?_eq_none (by simpa only [unpackPrefix_length] using hle)]
 
-end Goldbach174602.DirectedConvolution
+end Goldbach1745928.DirectedConvolution

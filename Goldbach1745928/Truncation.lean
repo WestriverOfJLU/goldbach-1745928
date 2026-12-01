@@ -1,5 +1,5 @@
-import Goldbach174602.LabelledConvolution
-import Goldbach174602.Normalization
+import Goldbach1745928.LabelledConvolution
+import Goldbach1745928.Normalization
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic.FieldSimp
@@ -7,9 +7,9 @@ import Mathlib.Tactic.FieldSimp
 open Filter Finset
 open scoped Topology
 
-namespace Goldbach174602.Truncation
+namespace Goldbach1745928.Truncation
 
-open Goldbach174602.LabelledConvolution
+open Goldbach1745928.LabelledConvolution
 
 /-- The number of labelled tuples with small products, including tuples
 with repeated primes. The factorial bound is on the actual product fibers. -/
@@ -81,4 +81,4 @@ theorem truncated_tuples_normalized_tendsto_zero
     simpa only [div_eq_mul_inv, one_mul, mul_assoc, mul_comm, mul_left_comm] using
       mul_le_mul_of_nonneg_left (cutoff_div_H_le hN hl hk) (Nat.cast_nonneg R.factorial)
 
-end Goldbach174602.Truncation
+end Goldbach1745928.Truncation

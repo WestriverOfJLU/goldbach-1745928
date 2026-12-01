@@ -4,7 +4,7 @@ Research materials for Jianzhao Wang’s preprint *The (1+1.745928) Bound in Gol
 
 [English V7 PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) · [English V7 TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) · [V7 numerical supplement](numerics/Goldbach_1745928_V7_EN_Numerical_Supplement.zip)
 
-> **Lean status.** The main library builds and proves the reduction from three analytic estimates to the two quantitative bounds and the existence statement. The final theorems still take [AnalyticBounds](Goldbach174602/Reduction.lean) as a hypothesis. A full unconditional Lean proof of the manuscript is open.
+> **Lean status.** The V7 library proves the reduction from three analytic estimates to the two quantitative bounds and the existence statement. The V7 theorems still take [RefinedAnalyticBounds](Goldbach1745928/RefinedBound.lean) as a hypothesis. A full unconditional Lean proof of the manuscript is open.
 
 ## Paper
 
@@ -19,7 +19,7 @@ Each manuscript release has its own folder, so the change in the bound is visibl
 | V6 | 2026-11-27 | 0.74602 | \(3/5000\) | [PDF](paper/v6_174602/Goldbach_174602_V6_EN.pdf) · [TeX](paper/v6_174602/Goldbach_174602_V6_EN.tex) |
 | V7 (current) | 2026-12-01 | 0.745928 | \(1/400000\) | [PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) · [TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) |
 
-V7 lowers the factor exponent from \(1.74602\) to \(1.745928\) and the restricted count from \(3/5000\) to \(1/400000\), using the same directed numerical certificates. Earlier internal drafts (V1–V5) are not archived here.
+V7 lowers the factor exponent from \(0.74602\) to \(0.745928\) and the restricted count coefficient from \(3/5000\) to \(1/400000\), using the same directed numerical certificates. Earlier internal drafts (V1–V5) are not archived here.
 
 ## Tighter exponent from the V6 certificates
 
@@ -27,12 +27,12 @@ The [refinement note](paper/notes/tighter-exponent.md) gives the directed margin
 
 ```sh
 python numerics/supplement/verify_refined.py
-lake --wfail build +Goldbach174602.RefinedBound
+lake --wfail build +Goldbach1745928.RefinedBound
 ```
 
-Lean checks both scalar margins and derives the corresponding counting consequences under [RefinedAnalyticBounds](Goldbach174602/RefinedBound.lean).
+Lean checks both scalar margins and derives the corresponding counting consequences under [RefinedAnalyticBounds](Goldbach1745928/RefinedBound.lean).
 
-The [exact grid certificate](Goldbach174602/ExactGridCertificate.lean) also proves the geometric bound `J < 0.473556412`. It gives factor exponent `0.745923` with a normalized restricted count above `3/500000` using the V6 actual-count estimates.
+The [exact grid certificate](Goldbach1745928/ExactGridCertificate.lean) also proves the geometric bound `J < 0.473556412`. It gives factor exponent `0.745923` with a normalized restricted count above `3/500000` using the actual-count estimates.
 
 ## Numerical reproduction
 
@@ -58,20 +58,20 @@ Install Lean through [elan](https://github.com/leanprover/elan). The versions of
 ```sh
 lake exe cache get
 lake --wfail build
-lake env lean Audit.lean
 ```
 
-The main library includes the counting identities and weight inequalities, the finite sieve and convolution reductions, parts of the prime distribution estimates, and the rational endgame. The build above was verified with Lean 4.33.0-rc1 on Windows using the pinned dependency versions.
+The default `Goldbach1745928` library includes the counting identities and weight inequalities, the finite sieve and convolution reductions, parts of the prime distribution estimates, and the rational endgame. [CorrectionCounting](Goldbach1745928/CorrectionCounting.lean) partitions the actual high-rank correction by the five factor bands. The build was checked with Lean 4.33.0-rc1 on Windows using the pinned dependencies.
 
 The following additional target checks the simplex integration domains and the exact coefficient packing. It links the V6 correction integral to its directed rational upper bound. Recomputing the integer convolution in the kernel uses more memory than the main build.
 
 ```sh
-lake --wfail build +Goldbach174602.ExactGridCertificate
+lake --wfail build +Goldbach1745928.ExactGridCertificate
+lake env lean Goldbach1745928/Audit.lean
 ```
 
-The remaining work includes distribution transfer above the square-root barrier and the asymptotic estimates linking the actual prime counts to the signed sieve contribution, the correction integral, and the excluded semiprime mass.
+The certificate combines the per-occupation asymptotic upper bounds with the geometric integral to give the V7 correction estimate. The per-occupation bounds, distribution transfer above the square-root barrier, signed sieve lower bound, and excluded semiprime upper bound remain to be proved.
 
-The `Goldbach1745928/` directory is a working copy seeded from `Goldbach174602/` for the next revision. It is not yet part of the Lake build; the commands above still build `Goldbach174602`.
+The historical V6 library remains available under `Goldbach174602/` and can be built with `lake --wfail build Goldbach174602`.
 
 ## Cite and reuse
 

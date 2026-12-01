@@ -1,11 +1,11 @@
-import Goldbach174602.CompletedKernelEstimates
-import Goldbach174602.IntervalFourierBounds
+import Goldbach1745928.CompletedKernelEstimates
+import Goldbach1745928.IntervalFourierBounds
 import MathlibNt.AnalyticNumberTheory.LargeSieve.DirectConductorWeight
 
 open Finset
 open scoped Classical
 
-namespace Goldbach174602.FourierCompletion
+namespace Goldbach1745928.FourierCompletion
 
 open MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvry
 
@@ -170,4 +170,4 @@ theorem intervalDiscrepancy_sqroot_bound {ε : ℝ} (hε : 0 < ε) :
         mul_assoc (8 * D ^ 5), ← Real.rpow_add hq]
       rw [add_comm ε]
 
-end Goldbach174602.FourierCompletion
+end Goldbach1745928.FourierCompletion

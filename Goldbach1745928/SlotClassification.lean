@@ -6,7 +6,7 @@ import Mathlib.Tactic.NormNum
 open Finset Filter Real
 open scoped Classical
 
-namespace Goldbach174602.HeathBrown
+namespace Goldbach1745928.HeathBrown
 
 noncomputable def longSlots {ι : Type*} (slots : Finset ι) (u : ι → ℝ) (δ : ℝ) : Finset ι :=
   slots.filter (fun i => 1 / 3 + δ / 4 < u i)
@@ -81,4 +81,4 @@ theorem sublinear_pays_log_saving {β : ℝ} (hβ : β < 1) (A B : ℝ) :
     _ ≤ x ^ β * x ^ (1 - β) := mul_le_mul_of_nonneg_left hx (rpow_nonneg hx₀.le _)
     _ = x := by rw [← rpow_add hx₀, show β + (1 - β) = 1 by ring, rpow_one]
 
-end Goldbach174602.HeathBrown
+end Goldbach1745928.HeathBrown

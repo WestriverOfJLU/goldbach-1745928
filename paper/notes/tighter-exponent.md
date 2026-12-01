@@ -38,10 +38,10 @@ The verifier uses the unchanged V6 transcripts. The argument uses the V6 analyti
 
 ## Further tightening by exact convolution
 
-The [Lean certificate](../../Goldbach174602/ExactGridCertificate.lean) checks the geometric correction again on the same mesh. It multiplies the upward-rounded band coefficients over the integers and divides by the full power of the scale after multiplication. The kernel verifies the upper bound `J < 0.473556412` for the simplex integrals in V6 §6. The occupation list covers every case of ranks 3 through 11 exactly once.
+The [Lean certificate](../../Goldbach1745928/ExactGridCertificate.lean) checks the geometric correction again on the same mesh. It multiplies the upward-rounded band coefficients over the integers and divides by the full power of the scale after multiplication. The kernel verifies the upper bound `J < 0.473556412` for the simplex integrals in V6 §6. The occupation list covers every case of ranks 3 through 11 exactly once.
 
 With this upper bound and the same directed endpoints for L and K, the factor exponent `0.745923` gives a strict lower limit for the normalized restricted count above `3/500000`. Lean checks the logarithm bound and the counting deduction under the three V6 estimates for the actual prime counts. In particular, the correction estimate is used in the form `limsup ≤ K J` with the geometric J certified here.
 
 ```sh
-lake --wfail build +Goldbach174602.ExactGridCertificate
+lake --wfail build +Goldbach1745928.ExactGridCertificate
 ```

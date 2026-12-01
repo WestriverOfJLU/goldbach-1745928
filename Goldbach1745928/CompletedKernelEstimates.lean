@@ -1,9 +1,9 @@
-import Goldbach174602.FourierCompletion
+import Goldbach1745928.FourierCompletion
 
 open Finset
 open scoped Classical
 
-namespace Goldbach174602.FourierCompletion
+namespace Goldbach1745928.FourierCompletion
 
 open MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvry
 
@@ -159,4 +159,4 @@ theorem completed_discrepancy_norm_le {q : ℕ} [NeZero q] (a : (ZMod q)ˣ)
       simp only [← mul_sum]
       rw [← sum_mul, ← mul_sum]
 
-end Goldbach174602.FourierCompletion
+end Goldbach1745928.FourierCompletion

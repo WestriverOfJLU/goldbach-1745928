@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 open Filter Real
 open scoped Topology
 
-namespace Goldbach174602.PrimeReciprocalMass
+namespace Goldbach1745928.PrimeReciprocalMass
 
 open AnalyticNumberTheory.Mertens
 
@@ -45,4 +45,4 @@ theorem exponent_interval_tendsto_nat {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
       primeReciprocalSum ⌊(N : ℝ) ^ a⌋₊) atTop (𝓝 (log (b / a))) :=
   (exponent_interval_tendsto ha hb).comp tendsto_natCast_atTop_atTop
 
-end Goldbach174602.PrimeReciprocalMass
+end Goldbach1745928.PrimeReciprocalMass

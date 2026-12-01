@@ -1,9 +1,9 @@
-import Goldbach174602.WeightedSum
-import Goldbach174602.Normalization
+import Goldbach1745928.WeightedSum
+import Goldbach1745928.Normalization
 import Mathlib.Data.EReal.Basic
 import Mathlib.Order.LiminfLimsup
 
-namespace Goldbach174602
+namespace Goldbach1745928
 
 open Filter
 
@@ -187,4 +187,4 @@ theorem representation_real_of_analyticBounds (h : AnalyticBounds) :
   obtain ⟨p, r, q, hp, hr, hq, hsum, hpow⟩ := hN N hge he
   exact ⟨p, r, q, hp, hr, hq, hsum, (exponent_as_nat_powers r q).mpr hpow⟩
 
-end Goldbach174602
+end Goldbach1745928

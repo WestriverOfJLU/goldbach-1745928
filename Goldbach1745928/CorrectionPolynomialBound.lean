@@ -1,9 +1,9 @@
-import Goldbach174602.BandCorrectionIntegral
+import Goldbach1745928.BandCorrectionIntegral
 
 open Finset Set MeasureTheory Polynomial
 open scoped ENNReal Classical
 
-namespace Goldbach174602.CorrectionGeometry
+namespace Goldbach1745928.CorrectionGeometry
 
 /-- Product of the band polynomials in the same order as the labelled
 grid coordinates, including the dependent coordinate. -/
@@ -112,4 +112,4 @@ theorem bandIntegral_le_exactPolynomial {d M : ℕ} (hd : 0 < d) (hmax : d ≤ 1
       · have h' : assignmentDegree ab ≠ M - ell := by omega
         simp only [if_neg h, if_neg h', mul_zero]
 
-end Goldbach174602.CorrectionGeometry
+end Goldbach1745928.CorrectionGeometry

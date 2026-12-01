@@ -1,7 +1,7 @@
-import Goldbach174602.ExactGridOccupations
+import Goldbach1745928.ExactGridOccupations
 import Mathlib.Data.Rat.Cast.CharZero
 
-namespace Goldbach174602.CorrectionGeometry.ExactGrid
+namespace Goldbach1745928.CorrectionGeometry.ExactGrid
 
 open DirectedConvolution
 
@@ -103,4 +103,4 @@ theorem exactGridTotal_sound {r : ℚ} (h : exactGridTotal = some r) :
     correctionIntegral ≤ (r : ℝ) := by
   simpa [correctionIntegral] using correctionGridFold_sound correctionGridCases_valid h
 
-end Goldbach174602.CorrectionGeometry.ExactGrid
+end Goldbach1745928.CorrectionGeometry.ExactGrid

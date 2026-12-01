@@ -1,11 +1,11 @@
-import Goldbach174602.ExactGridSoundness
-import Goldbach174602.ExactGridArithmetic
-import Goldbach174602.ExactGridManuscript
-import Goldbach174602.RefinedBound
+import Goldbach1745928.ExactGridSoundness
+import Goldbach1745928.ExactGridArithmetic
+import Goldbach1745928.ExactGridManuscript
+import Goldbach1745928.CorrectionCounting
 
 open MeasureTheory
 
-namespace Goldbach174602.CorrectionGeometry.ExactGrid
+namespace Goldbach1745928.CorrectionGeometry.ExactGrid
 
 /-- The geometric high-rank correction in V6 is strictly below 0.473556412. -/
 theorem correctionIntegral_lt_tighter : correctionIntegral < 473556412 / 1000000000 := by
@@ -43,11 +43,23 @@ theorem manuscriptCorrection_lt_tighter :
     rw [occupationRegionMass_eq_manuscript (by omega) hv]
   exact he ▸ correctionIntegral_lt_tighter
 
-end Goldbach174602.CorrectionGeometry.ExactGrid
+end Goldbach1745928.CorrectionGeometry.ExactGrid
 
-namespace Goldbach174602
+namespace Goldbach1745928
 
-open Filter CorrectionGeometry.ExactGrid
+open Filter CorrectionGeometry CorrectionGeometry.ExactGrid
+
+/-- The per-occupation prime-product bounds suffice for the high-rank
+correction estimate in the V7 theorem. -/
+theorem refinedCorrectionUpper_of_occupations
+    (h : ∀ c ∈ correctionGridCases, AsymptoticUpper (correctionOccupationNormalized c)
+      (refinedK * occupationRegionMass c.1 c.2 / (occupationFactorials c.2 : ℝ))) :
+    AsymptoticUpper correctionNormalized (refinedK * refinedJ) := by
+  have hK : 0 ≤ refinedK := by norm_num [refinedK]
+  have hbound := mul_le_mul_of_nonneg_left correctionIntegral_lt_refinedJ.le hK
+  intro ε hε
+  obtain ⟨n, hn⟩ := correctionUpper_of_occupations h ε hε
+  exact ⟨n, fun N hN he => (hn N hN he).trans (add_le_add_left hbound _)⟩
 
 noncomputable def exactGridExponent : ℝ := 745923 / 1000000
 
@@ -76,4 +88,4 @@ theorem liminf_of_exactGrid_analyticBounds
     (by norm_num [exactGridExponent]) hL hJ hB).2
   exact asymptoticLower_lt_liminf h exactGrid_restricted_margin
 
-end Goldbach174602
+end Goldbach1745928

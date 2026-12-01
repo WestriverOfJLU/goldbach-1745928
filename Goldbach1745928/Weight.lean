@@ -3,7 +3,7 @@ import Mathlib.Data.Finset.Prod
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Ring
 
-namespace Goldbach174602
+namespace Goldbach1745928
 
 /-- V6 §5. The arguments count the factors in the first four disjoint classes
 `[α, β)`, `[β, d₀)`, `[d₀, σ)`, and `[σ, τ)`. The fifth class only affects rank. -/
@@ -57,4 +57,4 @@ theorem chenWeight_sub_correction_le (a b c d rank : ℕ) (h : a + b + c + d ≤
     simp only [correction, if_pos h₃, if_neg hr, sub_nonpos]
     exact le_max_left _ _
 
-end Goldbach174602
+end Goldbach1745928

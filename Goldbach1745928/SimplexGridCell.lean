@@ -1,11 +1,11 @@
-import Goldbach174602.CubeSliceVolume
+import Goldbach1745928.CubeSliceVolume
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
 open Finset Set MeasureTheory
 open scoped ENNReal Pointwise
 
-namespace Goldbach174602.CorrectionGeometry
+namespace Goldbach1745928.CorrectionGeometry
 
 /-- Grid cell on the normalized simplex. The last coordinate is
 dependent and equals one minus the sum of the independent coordinates. -/
@@ -89,4 +89,4 @@ theorem simplexGridCell_volume_real {d M last j : ℕ} (hd : 0 < d) (hdmax : d �
     ENNReal.toReal_mul, ENNReal.toReal_ofReal (pow_nonneg (inv_nonneg.mpr hM'.le) _)]
   exact congrArg (fun x : ℝ => ((M : ℝ)⁻¹) ^ d * x) (cubeSlice_volume_real hd hdmax hj)
 
-end Goldbach174602.CorrectionGeometry
+end Goldbach1745928.CorrectionGeometry

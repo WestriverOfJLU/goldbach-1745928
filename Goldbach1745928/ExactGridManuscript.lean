@@ -1,8 +1,8 @@
-import Goldbach174602.ExactGridOccupations
+import Goldbach1745928.ExactGridOccupations
 
 open Finset MeasureTheory Set
 
-namespace Goldbach174602.CorrectionGeometry.ExactGrid
+namespace Goldbach1745928.CorrectionGeometry.ExactGrid
 
 theorem bandEndpoints {g : ℕ} (hg : g < 5) :
     ((lo g : ℝ) / mesh, (hi g : ℝ) / mesh) =
@@ -79,4 +79,4 @@ theorem occupationRegionMass_eq_manuscript {rank : ℕ} {v : List ℕ}
   unfold occupationRegionMass regionMass
   rw [manuscriptRegion_eq_grid (by omega) _ (occupationSlot_valid (by omega) hv)]
 
-end Goldbach174602.CorrectionGeometry.ExactGrid
+end Goldbach1745928.CorrectionGeometry.ExactGrid

@@ -2,11 +2,11 @@ import Mathlib.Data.Nat.Digits.Lemmas
 import Mathlib.Algebra.Polynomial.OfFn
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Tactic
-import Goldbach174602.DirectedConvolution
+import Goldbach1745928.DirectedConvolution
 
 open Finset Polynomial
 
-namespace Goldbach174602.DirectedConvolution
+namespace Goldbach1745928.DirectedConvolution
 
 /-- Little-endian packing into a single natural number. -/
 def pack {n : ℕ} (base : ℕ) (a : Fin n → ℕ) : ℕ := Nat.ofDigits base (List.ofFn a)
@@ -165,4 +165,4 @@ theorem packed_prefix_get_convolution {n m base count i : ℕ} (hn : 0 < n) (hm 
     Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
   simp only [ofFn_coeff_eq_zeroPad, convolution]
 
-end Goldbach174602.DirectedConvolution
+end Goldbach1745928.DirectedConvolution

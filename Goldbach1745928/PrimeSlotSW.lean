@@ -1,10 +1,10 @@
-import Goldbach174602.RoughConvolution
+import Goldbach1745928.RoughConvolution
 import MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuFouvryPrimeSWUniform
 
 open Finset Filter
 open scoped Topology
 
-namespace Goldbach174602.HeathBrown
+namespace Goldbach1745928.HeathBrown
 
 open MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvry
 
@@ -72,4 +72,4 @@ theorem lichtmanCutoff_lt_medium {δ : ℝ} (hδ : 0 < δ) :
   exact (div_lt_iff₀ (pow_pos (by linarith : 0 < l) _)).mpr (by
     simpa only [mul_comm] using hpay)
 
-end Goldbach174602.HeathBrown
+end Goldbach1745928.HeathBrown

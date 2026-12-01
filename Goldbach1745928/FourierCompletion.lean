@@ -3,7 +3,7 @@ import MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvryCompleteWeil
 open Finset
 open MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvry
 
-namespace Goldbach174602.FourierCompletion
+namespace Goldbach1745928.FourierCompletion
 
 /-- The complete Weil envelope consumed by V6's two-interval completion.
 Multiplying the second frequency by a primitive residue preserves its
@@ -114,4 +114,4 @@ theorem completed_discrepancy {q : ℕ} [NeZero q] (a : (ZMod q)ˣ) (f g : ZMod 
   rw [← sum_sub_distrib]
   exact sum_congr rfl fun k _ => by ring
 
-end Goldbach174602.FourierCompletion
+end Goldbach1745928.FourierCompletion

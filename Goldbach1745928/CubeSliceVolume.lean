@@ -1,9 +1,9 @@
-import Goldbach174602.CubeVolume
+import Goldbach1745928.CubeVolume
 
 open Finset Set MeasureTheory
 open scoped ENNReal
 
-namespace Goldbach174602.CorrectionGeometry
+namespace Goldbach1745928.CorrectionGeometry
 
 theorem measurable_cubeCumulative (n j : ℕ) : MeasurableSet (cubeCumulative n j) := by
   unfold cubeCumulative
@@ -55,4 +55,4 @@ theorem cubeSlice_volume_real {n j : ℕ} (hn : 0 < n) (hmax : n ≤ 10) (hj : j
         (cubeCumulativeNumerator n j : ℝ) / (n.factorial : ℝ) := by linarith only [hsplit]
     _ = _ := by rw [← sub_div, hnum]
 
-end Goldbach174602.CorrectionGeometry
+end Goldbach1745928.CorrectionGeometry

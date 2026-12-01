@@ -1,4 +1,4 @@
-import Goldbach174602.PrimeReciprocalMass
+import Goldbach1745928.PrimeReciprocalMass
 import Mathlib.Analysis.PSeries
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Tactic
@@ -6,7 +6,7 @@ import Mathlib.Tactic
 open Filter Finset
 open scoped Topology
 
-namespace Goldbach174602.PrimeReciprocalMass
+namespace Goldbach1745928.PrimeReciprocalMass
 
 /-- The local density in V6 §2, on individual primes. -/
 noncomputable def localDensity (N p : ℕ) : ℝ :=
@@ -156,4 +156,4 @@ theorem reciprocal_interval_mass_le {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     _ ≤ b / a - 1 := Real.log_le_sub_one_of_pos (div_pos (ha.trans_le hab) ha)
     _ = _ := by field_simp [ha.ne']
 
-end Goldbach174602.PrimeReciprocalMass
+end Goldbach1745928.PrimeReciprocalMass

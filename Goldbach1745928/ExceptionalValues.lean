@@ -5,7 +5,7 @@ import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 open Finset
 open scoped Classical
 
-namespace Goldbach174602.ExceptionalValues
+namespace Goldbach1745928.ExceptionalValues
 
 open MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvry
 
@@ -181,4 +181,4 @@ theorem exceptional_signed_sq_le {r s : ℕ} {a : ℤ} {x D : ℝ}
     _ ≤ 2 * (|S| ^ 2 + |T| ^ 2) := by nlinarith only [sq_nonneg (|S| - |T|)]
     _ ≤ _ := by nlinarith only [hS, hT]
 
-end Goldbach174602.ExceptionalValues
+end Goldbach1745928.ExceptionalValues

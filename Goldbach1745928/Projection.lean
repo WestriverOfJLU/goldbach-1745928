@@ -4,7 +4,7 @@ import Mathlib.Algebra.Ring.Commute
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
-namespace Goldbach174602
+namespace Goldbach1745928
 
 namespace Projection
 
@@ -189,4 +189,4 @@ theorem cubic_pointwise_bounds (D : ℝ) (n : ℕ) (primes : List ℕ) :
 
 end Projection
 
-end Goldbach174602
+end Goldbach1745928

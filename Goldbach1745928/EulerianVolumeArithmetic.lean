@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 
 open Finset
 
-namespace Goldbach174602.CorrectionGeometry
+namespace Goldbach1745928.CorrectionGeometry
 
 /-- The descent-number recurrence used in the supplementary verifier. -/
 def eulerian : ℕ → ℕ → ℕ
@@ -35,4 +35,4 @@ theorem cube_slice_numerator {n j : ℕ} (hn : 0 < n) (hmax : n ≤ 10) (hj : j 
   cube_slice_numerator_table ⟨n, Nat.lt_succ_of_le hmax⟩
     ⟨j, hj.trans (Nat.lt_succ_of_le hmax)⟩ hn hj
 
-end Goldbach174602.CorrectionGeometry
+end Goldbach1745928.CorrectionGeometry

@@ -1,6 +1,6 @@
-import Goldbach174602.Reduction
+import Goldbach1745928.Reduction
 
-namespace Goldbach174602
+namespace Goldbach1745928
 
 open Filter
 
@@ -103,4 +103,4 @@ theorem representation_of_refinedAnalyticBounds (h : RefinedAnalyticBounds refin
   exact representation_of_positive_restricted ⟨n, fun N hN he =>
     (sub_pos.mpr refined_restricted_margin).trans_le (hn N hN he)⟩
 
-end Goldbach174602
+end Goldbach1745928

@@ -1,6 +1,6 @@
-import Goldbach174602.CorrectionGridNumerics
+import Goldbach1745928.CorrectionGridNumerics
 
-namespace Goldbach174602.CorrectionGeometry.ExactGrid
+namespace Goldbach1745928.CorrectionGeometry.ExactGrid
 
 open DirectedConvolution
 
@@ -52,4 +52,4 @@ def exactGridTotal : Option ℚ :=
     let term ← exactGridTerm data.1 data.2
     return value + term) 0
 
-end Goldbach174602.CorrectionGeometry.ExactGrid
+end Goldbach1745928.CorrectionGeometry.ExactGrid

@@ -1,9 +1,9 @@
-import Goldbach174602.Buchstab
-import Goldbach174602.WeightedSum
+import Goldbach1745928.Buchstab
+import Goldbach1745928.WeightedSum
 
 open Finset
 
-namespace Goldbach174602
+namespace Goldbach1745928
 
 /-- The allowed primes in the range relevant to any remainder m ≤ N. -/
 def allowedPrimes (N : ℕ) : Finset ℕ :=
@@ -60,4 +60,4 @@ theorem survives_iff_factor_rough {N p : ℕ} (hN : Even N) (hp : p ∈ primeInp
     have hmem := (Nat.mem_primeFactorsList_iff_dvd hm hqp).mpr hqd
     exact (not_lt_of_ge (h q hmem)) hqz
 
-end Goldbach174602
+end Goldbach1745928

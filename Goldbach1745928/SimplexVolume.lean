@@ -6,7 +6,7 @@ import Mathlib.Tactic
 open Filter Finset Set MeasureTheory
 open scoped ENNReal Topology
 
-namespace Goldbach174602.CorrectionGeometry
+namespace Goldbach1745928.CorrectionGeometry
 
 /-- The nonnegative coordinate simplex; the upper face is included. -/
 def positiveSimplex (n : ℕ) (r : ℝ) : Set (Fin n → ℝ) :=
@@ -93,4 +93,4 @@ theorem volume_positiveSimplex (n : ℕ) (r : ℝ) (hr : 0 ≤ r) :
         push_cast
         rw [div_div]
 
-end Goldbach174602.CorrectionGeometry
+end Goldbach1745928.CorrectionGeometry

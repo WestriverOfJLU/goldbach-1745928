@@ -1,6 +1,6 @@
-import Goldbach174602.ExactGridNumerics
+import Goldbach1745928.ExactGridNumerics
 
-namespace Goldbach174602.CorrectionGeometry.ExactGrid
+namespace Goldbach1745928.CorrectionGeometry.ExactGrid
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
@@ -20,4 +20,4 @@ theorem exactGridTotal_checked :
     simp only [Option.map_some, Option.getD_some, decide_eq_true_eq] at h ⊢
     exact h.trans (by norm_num)
 
-end Goldbach174602.CorrectionGeometry.ExactGrid
+end Goldbach1745928.CorrectionGeometry.ExactGrid

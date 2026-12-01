@@ -1,10 +1,10 @@
-import Goldbach174602.FourierCompletion
+import Goldbach1745928.FourierCompletion
 import Mathlib.NumberTheory.Harmonic.Bounds
 
 open Finset
 open scoped Classical
 
-namespace Goldbach174602.FourierCompletion
+namespace Goldbach1745928.FourierCompletion
 
 open MathlibNt.AnalyticNumberTheory.LargeSieve.LiLiuPrereqFouvry
 
@@ -118,4 +118,4 @@ theorem intervalFourier_gcd_L1 {q : ℕ} [NeZero q] (A : ℤ) (L : ℕ) :
         _ = _ := by field_simp [hdR.ne']
     _ = _ := by simp only [sum_const, nsmul_eq_mul]; ring
 
-end Goldbach174602.FourierCompletion
+end Goldbach1745928.FourierCompletion

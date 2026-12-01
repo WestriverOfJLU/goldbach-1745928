@@ -3,6 +3,7 @@ import Goldbach1745928.RoughSquareRemoval
 import Goldbach1745928.ExcludedTruncation
 import Goldbach1745928.OneLongVariable
 import Goldbach1745928.OccupationMultiplicity
+import Goldbach1745928.PhysicalDistribution
 
 #print axioms Goldbach1745928.liminf_of_refinedAnalyticBounds
 #print axioms Goldbach1745928.representation_of_refinedAnalyticBounds
@@ -19,3 +20,4 @@ import Goldbach1745928.OccupationMultiplicity
 #print axioms Goldbach1745928.OneLongVariable.weighted_interval_abs_le
 #print axioms Goldbach1745928.labelledCorrectionFactors_card
 #print axioms Goldbach1745928.correctionUpper_of_labelled_counts
+#print axioms Goldbach1745928.ModulusFactorization.physicalDistribution_of_logBounds

@@ -77,6 +77,8 @@ The certificate combines the per-occupation asymptotic upper bounds with the geo
 
 [OccupationMultiplicity](Goldbach1745928/OccupationMultiplicity.lean) proves the exact factorial multiplicity of the fixed band allocation in §6 and transfers bounds on labelled factor lists to the high-rank correction.
 
+[PhysicalDistribution](Goldbach1745928/PhysicalDistribution.lean) converts the logarithmic inequalities of §3.1 to the four bounds on the actual residue and scales required by Lichtman's distribution estimate.
+
 The historical V6 library remains available under `Goldbach174602/` and can be built with `lake --wfail build Goldbach174602`.
 
 ## Cite and reuse

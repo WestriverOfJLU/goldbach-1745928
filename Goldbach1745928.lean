@@ -26,3 +26,4 @@ import Goldbach1745928.RoughSquareRemoval
 import Goldbach1745928.ExcludedTruncation
 import Goldbach1745928.OneLongVariable
 import Goldbach1745928.OccupationMultiplicity
+import Goldbach1745928.PhysicalDistribution

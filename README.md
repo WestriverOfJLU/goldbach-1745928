@@ -71,6 +71,8 @@ lake --wfail build +Goldbach174602.ExactGridCertificate
 
 The remaining work includes distribution transfer above the square-root barrier and the asymptotic estimates linking the actual prime counts to the signed sieve contribution, the correction integral, and the excluded semiprime mass.
 
+The `Goldbach1745928/` directory is a working copy seeded from `Goldbach174602/` for the next revision. It is not yet part of the Lake build; the commands above still build `Goldbach174602`.
+
 ## Cite and reuse
 
 Cite [10.5281/zenodo.24705497](https://doi.org/10.5281/zenodo.24705497) for the English V7 and its numerical supplement. The [V6 DOI](https://doi.org/10.5281/zenodo.24676275) identifies the previous manuscript.

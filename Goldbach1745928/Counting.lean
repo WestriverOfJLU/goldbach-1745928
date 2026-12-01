@@ -115,6 +115,17 @@ noncomputable def excludedTriples (b : ℝ) (N : ℕ) : Finset (ℕ × ℕ × �
   exact ((range N) ×ˢ ((range N) ×ˢ (range N))).filter (fun (p, r, q) =>
     p.Prime ∧ r.Prime ∧ q.Prime ∧ p + r * q = N ∧ (q : ℝ) ^ b < (r : ℝ) ∧ r ≤ q)
 
+theorem excludedTriples_inj_product (b : ℝ) (N : ℕ) :
+    (excludedTriples b N : Set (ℕ × ℕ × ℕ)).InjOn (fun x => x.2.1 * x.2.2) := by
+  rintro ⟨p, r, q⟩ hx ⟨p', r', q'⟩ hy he
+  simp only [excludedTriples, mem_coe, mem_filter, mem_product, mem_range] at hx hy
+  obtain ⟨_, _, hr, hq, hN, _, hrq⟩ := hx
+  obtain ⟨_, _, hr', hq', hN', _, hrq'⟩ := hy
+  obtain ⟨rfl, rfl⟩ := ordered_pair_unique hr hq hr' hq' hrq hrq' he
+  have hp : p = p' := by omega
+  subst p'
+  rfl
+
 theorem excludedTriples_card (b : ℝ) (N : ℕ) :
     (excludedTriples b N).card = (excludedPrimes b N).card := by
   classical

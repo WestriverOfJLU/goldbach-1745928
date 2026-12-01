@@ -71,6 +71,8 @@ lake env lean Goldbach1745928/Audit.lean
 
 The certificate combines the per-occupation asymptotic upper bounds with the geometric integral to give the V7 correction estimate. [MarkedCounts](Goldbach1745928/MarkedCounts.lean) proves the signed expansion of the weight and reduces its lower bound to the directed estimates for the eleven counts. [RoughSquareRemoval](Goldbach1745928/RoughSquareRemoval.lean) proves that removing repeated prime factors and the remainder one changes these normalized counts by a quantity tending to zero. The individual sieve estimates, per-occupation upper bounds, distribution transfer above the square-root barrier, and excluded semiprime upper bound remain open in Lean.
 
+[ExcludedTruncation](Goldbach1745928/ExcludedTruncation.lean) proves that the small-product excluded semiprimes contribute `o(H_N)` and that both factors of every remaining excluded semiprime eventually exceed the fixed roughness cutoff used in §6.
+
 The historical V6 library remains available under `Goldbach174602/` and can be built with `lake --wfail build Goldbach174602`.
 
 ## Cite and reuse

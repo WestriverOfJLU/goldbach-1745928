@@ -1,15 +1,14 @@
-Numerical supplement for Goldbach_174602_V6_EN
+Numerical supplement for Goldbach_1745928_V7_EN
 
-The supplement directory contains seven certificate generators, their
-transcripts, and the final verifier. To check the stored rational
-endpoints and both representation-count bounds, run
+V7 uses the original seven certificate generators and transcripts. To check
+its revised endpoints, both count bounds and the bracket for the cutoff,
+run the following command with Python 3 from the extracted folder.
+
+    python supplement/verify_refined.py
+
+The historical verify.py checks the V6 comparison. To regenerate all seven
+transcripts with Python and NumPy from a POSIX shell or Git Bash, run
 
     cd supplement
-    python verify.py
-
-To regenerate the transcripts from a POSIX shell or Git Bash, run
-
     bash run_all.sh
-
-The recomputation uses Python and NumPy. This package was checked with
-Python 3.13.1 and NumPy 2.4.3.
+    python verify_refined.py

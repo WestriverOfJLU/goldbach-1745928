@@ -2,13 +2,24 @@
 
 Research materials for Jianzhao Wang’s preprint *The (1+1.745928) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight*. [V7 is archived on Zenodo](https://doi.org/10.5281/zenodo.24705497) and updates the exponent using the original directed numerical certificates.
 
-[English V7 PDF](paper/Goldbach_1745928_V7_EN.pdf) · [English V7 TeX](paper/Goldbach_1745928_V7_EN.tex) · [V7 numerical supplement](numerics/Goldbach_1745928_V7_EN_Numerical_Supplement.zip)
+[English V7 PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) · [English V7 TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) · [V7 numerical supplement](numerics/Goldbach_1745928_V7_EN_Numerical_Supplement.zip)
 
 > **Lean status.** The main library builds and proves the reduction from three analytic estimates to the two quantitative bounds and the existence statement. The final theorems still take [AnalyticBounds](Goldbach174602/Reduction.lean) as a hypothesis. A full unconditional Lean proof of the manuscript is open.
 
 ## Paper
 
-The [English V6 PDF](paper/Goldbach_174602_V6_EN.pdf) and [TeX](paper/Goldbach_174602_V6_EN.tex) remain available. The [Chinese companion](paper/zh/Goldbach_174602_CN.pdf) is an earlier reader’s version, with its own [TeX source](paper/zh/Goldbach_174602_CN.tex). The TeX sources use XeLaTeX with Chinese fonts.
+The [English V6 PDF](paper/v6_174602/Goldbach_174602_V6_EN.pdf) and [TeX](paper/v6_174602/Goldbach_174602_V6_EN.tex) remain available. The [Chinese companion](paper/zh/Goldbach_174602_CN.pdf) is an earlier reader’s version, with its own [TeX source](paper/zh/Goldbach_174602_CN.tex). The TeX sources use XeLaTeX with Chinese fonts.
+
+## Version history
+
+Each manuscript release has its own folder, so the change in the bound is visible in the repository tree.
+
+| Version | Date | Factor exponent \(b\) | Restricted count | Manuscript |
+| --- | --- | ---: | ---: | --- |
+| V6 | 2026-11-27 | 0.74602 | \(3/5000\) | [PDF](paper/v6_174602/Goldbach_174602_V6_EN.pdf) · [TeX](paper/v6_174602/Goldbach_174602_V6_EN.tex) |
+| V7 (current) | 2026-12-01 | 0.745928 | \(1/400000\) | [PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) · [TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) |
+
+V7 lowers the factor exponent from \(1.74602\) to \(1.745928\) and the restricted count from \(3/5000\) to \(1/400000\), using the same directed numerical certificates. Earlier internal drafts (V1–V5) are not archived here.
 
 ## Tighter exponent from the V6 certificates
 

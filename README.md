@@ -1,14 +1,14 @@
-# The (1+1.74602) Bound in Goldbach’s Problem
+# The (1+1.745928) Bound in Goldbach’s Problem
 
-Research materials for Jianzhao Wang’s preprint *The (1+1.74602) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight*. The [archived V6 preprint and numerical supplement](https://doi.org/10.5281/zenodo.24676275) are available on Zenodo.
+Research materials for Jianzhao Wang’s preprint *The (1+1.745928) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight*. V7 updates the exponent using the original directed numerical certificates.
 
-[English V6 PDF](paper/Goldbach_174602_V6_EN.pdf) · [English V6 TeX](paper/Goldbach_174602_V6_EN.tex) · [Numerical supplement](numerics/README.txt)
+[English V7 PDF](paper/Goldbach_1745928_V7_EN.pdf) · [English V7 TeX](paper/Goldbach_1745928_V7_EN.tex) · [V7 numerical supplement](numerics/Goldbach_1745928_V7_EN_Numerical_Supplement.zip)
 
 > **Lean status.** The main library builds and proves the reduction from three analytic estimates to the two quantitative bounds and the existence statement. The final theorems still take [AnalyticBounds](Goldbach174602/Reduction.lean) as a hypothesis. A full unconditional Lean proof of the manuscript is open.
 
 ## Paper
 
-The English PDF and TeX are the original V6 files. The [Chinese companion](paper/zh/Goldbach_174602_CN.pdf) is an earlier reader’s version, with its own [TeX source](paper/zh/Goldbach_174602_CN.tex). Use the English V6 for citations to the proof. The original TeX sources use XeLaTeX with Chinese fonts.
+The [English V6 PDF](paper/Goldbach_174602_V6_EN.pdf) and [TeX](paper/Goldbach_174602_V6_EN.tex) remain available. The [Chinese companion](paper/zh/Goldbach_174602_CN.pdf) is an earlier reader’s version, with its own [TeX source](paper/zh/Goldbach_174602_CN.tex). The TeX sources use XeLaTeX with Chinese fonts.
 
 ## Tighter exponent from the V6 certificates
 

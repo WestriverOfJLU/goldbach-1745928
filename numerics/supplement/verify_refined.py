@@ -1,16 +1,16 @@
-"""Check the V6 endpoint refinements with exact rational arithmetic."""
+"""Check the V7 bounds from the original rational transcripts."""
 
 from fractions import Fraction as F
 
 from verify import require, rows
 
 
-def log_upper(b):
-    """Upper bound for log(1/b) by the positive atanh series."""
+def log_bounds(b):
+    """Enclose log(1/b) by the positive atanh series and its tail."""
     z = (1 - b) / (1 + b)
     n = 8
     partial = 2 * sum(z ** (2 * j + 1) / (2 * j + 1) for j in range(n))
-    return partial + 2 * z ** (2 * n + 1) / ((2 * n + 1) * (1 - z * z))
+    return partial, partial + 2 * z ** (2 * n + 1) / ((2 * n + 1) * (1 - z * z))
 
 
 def verify_refinement():
@@ -36,9 +36,14 @@ def verify_refinement():
     require(ordinary > F("1.98819"), "ordinary coefficient")
     print(f"PASS: ordinary coefficient > 1.98819 ({float(ordinary):.16g})")
     for b, count in [(F("0.745928"), F(1, 400000)), (F("0.745994"), F(3, 5000))]:
-        restricted = ordinary - upper_k * log_upper(b)
+        restricted = ordinary - upper_k * log_bounds(b)[1]
         require(count < restricted, f"restricted coefficient at b={b}")
         print(f"PASS: at b={float(b)}, restricted coefficient > {count} ({float(restricted):.16g})")
+
+    cutoff_lo, cutoff_hi = F("0.745927704"), F("0.745927705")
+    require(signed < k_endpoint * (j_endpoint + log_bounds(cutoff_lo)[0]), "cutoff lower endpoint")
+    require(k_endpoint * (j_endpoint + log_bounds(cutoff_hi)[1]) < signed, "cutoff upper endpoint")
+    print("PASS: original certificate cutoff lies in (0.745927704, 0.745927705)")
 
 
 if __name__ == "__main__":

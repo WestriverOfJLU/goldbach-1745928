@@ -1,6 +1,6 @@
 # The (1+1.745928) Bound in Goldbach’s Problem
 
-Research materials for Jianzhao Wang’s preprint *The (1+1.745928) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight*. V7 updates the exponent using the original directed numerical certificates.
+Research materials for Jianzhao Wang’s preprint *The (1+1.745928) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight*. [V7 is archived on Zenodo](https://doi.org/10.5281/zenodo.24705497) and updates the exponent using the original directed numerical certificates.
 
 [English V7 PDF](paper/Goldbach_1745928_V7_EN.pdf) · [English V7 TeX](paper/Goldbach_1745928_V7_EN.tex) · [V7 numerical supplement](numerics/Goldbach_1745928_V7_EN_Numerical_Supplement.zip)
 
@@ -62,6 +62,6 @@ The remaining work includes distribution transfer above the square-root barrier 
 
 ## Cite and reuse
 
-Cite the [version-specific Zenodo DOI](https://doi.org/10.5281/zenodo.24676275) for the original English V6 and numerical supplement.
+Cite [10.5281/zenodo.24705497](https://doi.org/10.5281/zenodo.24705497) for the English V7 and its numerical supplement. The [V6 DOI](https://doi.org/10.5281/zenodo.24676275) identifies the previous manuscript.
 
 The Lean sources and repository documentation are released under [Apache-2.0](LICENSE). The manuscript files in `paper/` and numerical materials in `numerics/` are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The pinned upstream dependencies retain their own licenses.

@@ -69,7 +69,7 @@ lake --wfail build +Goldbach1745928.ExactGridCertificate
 lake env lean Goldbach1745928/Audit.lean
 ```
 
-The certificate combines the per-occupation asymptotic upper bounds with the geometric integral to give the V7 correction estimate. The per-occupation bounds, distribution transfer above the square-root barrier, signed sieve lower bound, and excluded semiprime upper bound remain to be proved.
+The certificate combines the per-occupation asymptotic upper bounds with the geometric integral to give the V7 correction estimate. [MarkedCounts](Goldbach1745928/MarkedCounts.lean) proves the signed expansion of the weight and reduces its lower bound to the directed estimates for the eleven counts. [RoughSquareRemoval](Goldbach1745928/RoughSquareRemoval.lean) proves that removing repeated prime factors and the remainder one changes these normalized counts by a quantity tending to zero. The individual sieve estimates, per-occupation upper bounds, distribution transfer above the square-root barrier, and excluded semiprime upper bound remain open in Lean.
 
 The historical V6 library remains available under `Goldbach174602/` and can be built with `lake --wfail build Goldbach174602`.
 

@@ -1,14 +1,14 @@
 # The (1+1.745928) Bound in Goldbach’s Problem
 
-Research materials for the preprint *The (1+1.745928) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight* by Jianzhao Wang and Taoyu Zhu. V8 is the current manuscript and is [archived on Zenodo](https://doi.org/10.5281/zenodo.24737727).
+Research materials for the preprint *The (1+1.745928) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight* by Jianzhao Wang, Taoyu Zhu, and Xidan Song. V9.2 is the current manuscript. [Zenodo's V8 archive](https://doi.org/10.5281/zenodo.24737727) contains the numerical supplement used by V9.2.
 
-[English V8 PDF](paper/v8_1745928/Goldbach_1745928_V8_EN.pdf) · [English V8 TeX](paper/v8_1745928/Goldbach_1745928_V8_EN.tex) · [V8 numerical supplement](numerics/Goldbach_1745928_V8_EN_Numerical_Supplement.zip)
+[English V9.2 PDF](paper/v9.2_1745928/Goldbach_1745928_V9.2_EN.pdf) · [English V9.2 TeX](paper/v9.2_1745928/Goldbach_1745928_V9.2_EN.tex) · [V8 numerical supplement](numerics/Goldbach_1745928_V8_EN_Numerical_Supplement.zip)
 
 > **Lean status.** The current library proves the reduction from three analytic estimates to the two quantitative bounds and the existence statement. The main theorems still take [RefinedAnalyticBounds](Goldbach1745928/RefinedBound.lean) as a hypothesis. A full unconditional Lean proof of the manuscript is open.
 
 ## Paper
 
-The [V7 PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) and [TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) remain available, as do the [V6 PDF](paper/v6_174602/Goldbach_174602_V6_EN.pdf) and [TeX](paper/v6_174602/Goldbach_174602_V6_EN.tex). The [Chinese companion](paper/zh/Goldbach_174602_CN.pdf) is an earlier reader’s version, with its own [TeX source](paper/zh/Goldbach_174602_CN.tex). The TeX sources use XeLaTeX with Chinese fonts.
+The [V8 PDF](paper/v8_1745928/Goldbach_1745928_V8_EN.pdf) and [TeX](paper/v8_1745928/Goldbach_1745928_V8_EN.tex) remain available. The [V7 PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) and [TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) remain available, as do the [V6 PDF](paper/v6_174602/Goldbach_174602_V6_EN.pdf) and [TeX](paper/v6_174602/Goldbach_174602_V6_EN.tex). The [Chinese companion](paper/zh/Goldbach_174602_CN.pdf) is an earlier reader’s version, with its own [TeX source](paper/zh/Goldbach_174602_CN.tex). The manuscript TeX sources use XeLaTeX.
 
 ## Version history
 
@@ -18,9 +18,10 @@ Each manuscript release has its own folder, so the change in the bound is visibl
 | --- | --- | ---: | ---: | ---: | --- |
 | V6 | 2026-11-27 | 1.98805 | 0.74602 | \(3/5000\) | [PDF](paper/v6_174602/Goldbach_174602_V6_EN.pdf) · [TeX](paper/v6_174602/Goldbach_174602_V6_EN.tex) |
 | V7 | 2026-12-01 | 1.98805 | 0.745928 | \(1/400000\) | [PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) · [TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) |
-| V8 (current) | 2026-12-02 | 1.98819 | 0.745928 | \(1/400000\) | [PDF](paper/v8_1745928/Goldbach_1745928_V8_EN.pdf) · [TeX](paper/v8_1745928/Goldbach_1745928_V8_EN.tex) |
+| V8 | 2026-12-02 | 1.98819 | 0.745928 | \(1/400000\) | [PDF](paper/v8_1745928/Goldbach_1745928_V8_EN.pdf) · [TeX](paper/v8_1745928/Goldbach_1745928_V8_EN.tex) |
+| V9.2 (current) | 2026-12-02 | 1.98819 | 0.745928 | \(1/400000\) | [PDF](paper/v9.2_1745928/Goldbach_1745928_V9.2_EN.pdf) · [TeX](paper/v9.2_1745928/Goldbach_1745928_V9.2_EN.tex) |
 
-V7 lowered the factor exponent from \(0.74602\) to \(0.745928\) and the restricted count from \(3/5000\) to \(1/400000\). V8 raises the ordinary Chen count from \(1.98805\) to \(1.98819\) with the refined directed endpoints, keeping the same factor exponent and restricted count; its numerical supplement packages the same scripts and transcripts as V7. Earlier internal drafts (V1–V5) are not archived here.
+V7 lowered the factor exponent from \(0.74602\) to \(0.745928\) and the restricted count from \(3/5000\) to \(1/400000\). V8 raises the ordinary Chen count from \(1.98805\) to \(1.98819\) with the refined directed endpoints, keeping the same factor exponent and restricted count; its numerical supplement packages the same scripts and transcripts as V7. V9.2 revises the author and contact information, references, and presentation. It retains the V8 numerical bounds and supplement. Earlier internal drafts (V1–V5) are not archived here.
 
 ## Tighter exponent from the V6 certificates
 

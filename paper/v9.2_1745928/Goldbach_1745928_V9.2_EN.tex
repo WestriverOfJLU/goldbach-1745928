@@ -1,0 +1,744 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=155mm,textheight=234mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\numberwithin{equation}{section}
+\newcommand{\fcal}{\mathfrak{f}}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\usepackage{microtype,booktabs,longtable,array,calc,etoolbox,enumitem,needspace}
+\usepackage{xcolor}
+\definecolor{dedication}{HTML}{765B21}
+\usepackage[unicode,hidelinks,hypertexnames=false]{hyperref}
+\newcommand{\bibdoi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\pagestyle{plain}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{3em}
+\setlength{\hfuzz}{2pt}
+\hypersetup{pdftitle={The (1 + 1.745928) Bound in Goldbach's Problem via a Quadratic Refinement of Chen's Weight},pdfauthor={Jianzhao Wang, Taoyu Zhu, Xidan Song}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{The \mbox{\((1+1.745928)\)} Bound in Goldbach's Problem\\via a Quadratic Refinement of Chen's Weight\\[7pt]
+  {\small\itshape\color{dedication}
+  Dedicated to the 60th Anniversary of Chen's Theorem (1966--2026): Mathematics for the Millions.}}
+\author{%
+  Jianzhao Wang\textsuperscript{1}\qquad Taoyu Zhu\textsuperscript{2}\qquad Xidan Song\textsuperscript{3,*}\\[6pt]
+  \large Contributors from the Goldbach Open Conjecture Platform\\
+  \large and the Zhihu AI4S Community\\[2pt]
+  \small\url{https://www.goldbach.tech/}\\[6pt]
+  \small\textsuperscript{1}School of Integrated Circuits, University of Chinese Academy of Sciences,\\
+  \small Beijing 100049, China\\[3pt]
+  \small\textsuperscript{2}Biomedical Pioneering Innovation Center (BIOPIC), Peking University,\\
+  \small Beijing 100871, China\\[3pt]
+  \small\textsuperscript{3}Wuhan University, Wuhan 430072, China\\[4pt]
+  \small\textsuperscript{1}\,\href{mailto:wangjianzhao24@mails.ucas.ac.cn}{\nolinkurl{wangjianzhao24@mails.ucas.ac.cn}}
+  \qquad\textsuperscript{3}\,\href{mailto:liuqingdamafen@whu.edu.cn}{\nolinkurl{liuqingdamafen@whu.edu.cn}}\\[3pt]
+  \small\textsuperscript{*}Corresponding author
+  \qquad ORCID \href{https://orcid.org/0000-0003-2612-6296}{\nolinkurl{0000-0003-2612-6296}}%
+}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+For every sufficiently large even integer \(N\), at least \(1.98819H_N\) primes \(p<N\) leave a remainder \(N-p\ge2\) with at most two prime factors counted with multiplicity. At least \((1/400000)H_N\) prime summands admit \(N=p+rq\), with \(q\) prime, \(r=1\) or prime, and \(r\le q^{0.745928}\). Here \(H_N=C(N)N/(\log N)^2\) with the Chen singular factor \(C(N)\). The weight adds \(\binom{v_2}{2}\), where \(v_2\) counts prime factors with exponents \(\log_N\ell\) in \([31/200,25/128)\). Directed rational bounds give \(L>5.20025515\) for the signed sieve contribution and \(J<0.473563690\) for the correction mass, computed by an Eulerian-number convolution. A four-mark Buchstab expansion gives a prime-product upper coefficient \(K=6.78273257\). The two count bounds follow from \(L-KJ\) and \(L-K(J+\log(1/b))\) at \(b=0.745928\).
+The main theorem is formally verified in Lean 4 relative to well-established mathematical results.
+\end{abstract}
+\noindent\textbf{Keywords.} Goldbach problem; Chen's theorem; Weighted sieve; Buchstab identity; Well-factorable coefficients.\\
+\textbf{2020 Mathematics Subject Classification.} 11N35, 11N36, 11P32.
+
+\section{Introduction}
+Chen announced in 1966 that every sufficiently large even integer is the sum of a prime and an integer with at most two prime factors, counted with multiplicity \cite{chen1966}. His full proof appeared in 1973 \cite{chen}. In the normalization \(H_N\) defined in Section~\ref{statement-notation-and-reduction}, Wu's refinements of Chen's double sieve gave lower-bound coefficients of \(0.836\) and \(0.899\) \cite{wu2004,wu2008}.
+
+We use the relative-factor formulation of Jiamin Li and Jianya Liu \cite[Section~1.1]{li-liu}. For \(1\le a\le2\), their Proposition \((1+a)\) requires every sufficiently large even integer \(N\) to admit \(N=p+rq\) with \(p,q\) prime, \(r=1\) or prime, and \(r\le q^{a-1}\). Li and Liu proved \((1+1.9)\) unconditionally \cite[Theorem~1.1]{li-liu}.
+
+For suitably factorable weights and a fixed residue class, Bombieri, Friedlander and Iwaniec reached a level of distribution of \(4/7\), and Maynard extended the range to \(3/5\) for triply well-factorable weights \cite{bfi,maynard2}. Lichtman's distribution estimates \cite[Propositions~5.2 and~6.1]{lichtman} allow sieve levels beyond \(1/2\) in the relevant marked counts. We combine these estimates with a quadratic refinement of Chen's weight and a four-mark product upper bound to treat both counting problems.
+
+\Needspace{7\baselineskip}
+\begin{theorem}\label{thm:main}
+Let \(b=93241/125000=0.745928\) and use \(D_{1,2}(N)\), \(D_b(N)\) and \(H_N\) as defined in Section~\ref{statement-notation-and-reduction}. Then
+\begin{equation}\label{eq:main-bounds}
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_{1,2}(N)}{H_N}>1.98819,
+ \qquad
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_b(N)}{H_N}>\frac{1}{400000}.
+\end{equation}
+In particular, every sufficiently large even \(N\) has a representation \(N=p+rq\) with \(p,q\) prime, \(r=1\) or prime, and \(r\le q^{0.745928}\).
+\end{theorem}
+
+\Needspace{5\baselineskip}
+The weight adds the quadratic term \(\binom{v_2}{2}\), where \(v_2\) counts prime factors in the exponent interval \([31/200,25/128)\). This rewards unordered pairs in that interval and contributes to both the marked lower-bound terms and the correction for remainders with at least three prime factors. Grouping the latter by their numbers of prime factors in five intervals makes the correction a finite sum of simplex integrals.
+
+The first-excluded-prefix identity \eqref{eq:first-excluded-prefix} controls the projected density, and labelled boxes realize the modulus coefficients as threefold convolutions. In the product upper bound, a Buchstab expansion gives the fourth-mark saving. The same product estimate bounds the high-rank correction and the excluded semiprimes.
+
+To enclose the correction integrals, we convolve interval-wise reciprocal weights and use the Eulerian numbers for exact grid-slice volumes. This construction and the directed enclosures for the sieve functions reduce the numerical comparison to finite rational inequalities. The supplementary scripts reproduce the bounds for both counts.
+
+\section{Statement, notation and reduction}\label{statement-notation-and-reduction}
+
+Throughout, put \(b=93241/125000\) and let \(N\) range over even positive integers. Define
+
+\begin{equation}\label{eq:normalization}
+C(N)=\prod_{\ell>2}\left(1-\frac1{(\ell-1)^2}\right)\prod_{\ell\mid N,\ell>2}\frac{\ell-1}{\ell-2},\quad H_N=C(N)N/(\log N)^2.
+\end{equation}
+
+Both products are over primes \(\ell\). Write \(\Omega(m)\) for the number of prime factors of \(m\), counted with multiplicity. Let \(D_{1,2}(N)\) count primes \(p<N\) with \(N-p\ge2\) and \(\Omega(N-p)\le2\). Let \(D_b(N)\) count primes \(p<N\) with \(N-p=rq\), where \(q\) is prime, \(r=1\) or prime, and \(r\le q^b\). Let \(B_b(N)\) count prime triples \((p,r,q)\) with \(p+rq=N\) and \(q^b<r\le q\).
+
+\begin{proposition}[Counting reduction]\label{prop:reduction}
+Suppose the signed contribution of the \(S_j\)-terms in equation~\eqref{eq:weighted-chen-reduction} of Section~\ref{positive-terms-of-a-modified-chen-weight}, including the factor \(1/7\), is at least \((L+o(1))H_N\), and the correction subtracted in \eqref{eq:weighted-chen-reduction} is at most \((KJ+o(1))H_N\). If \(B_b(N)\le(K\log(1/b)+o(1))H_N\), then
+\begin{equation}\label{eq:counting-reduction}
+ \begin{aligned}
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_{1,2}(N)}{H_N}&\ge L-KJ,\\
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_b(N)}{H_N}&\ge L-KJ-K\log(1/b).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+A prime remainder has a unique representation with \(r=1\), and a semiprime remainder has a unique ordered factor pair \(r\le q\), including \(r=q\). The excluded semiprimes are therefore counted once in \(B_b(N)\), giving \(D_b(N)=D_{1,2}(N)-B_b(N)\). The first inequality in \eqref{eq:counting-reduction} follows from \eqref{eq:weighted-chen-reduction}. For the second, subtract the bound for \(B_b(N)\) before taking the lower limit.
+\end{proof}
+
+In the proof, Section~\ref{distribution-transfer-for-actual-marked-coefficients} transfers the ordinary linear sieve bounds to marked counts. Section~\ref{four-mark-upper-bound-for-positive-prime-products} gives the upper-bound coefficient \(K\) for prime complements \(N-m\) of prime products \(m\), and Section~\ref{positive-terms-of-a-modified-chen-weight} obtains \(L\) from the weighted sum. Section~\ref{geometric-mass-and-correction} computes the geometric mass \(J\) of the weighted correction from remainders with at least three prime factors and the mass \(\log(1/b)\) of the excluded semiprimes. Multiplying those masses by \(K\) gives the two costs in Proposition~\ref{prop:reduction}. Section~\ref{numerical-certificate-methodology-and-final-comparison} certifies the numerical bounds used in the final comparison.
+
+Use the allowed prime set \(\mathcal P_N=\{\ell>2:\ell\text{ prime},\ell\nmid N\}\), and \(g_N(\ell)=1/(\ell-1)\) there, zero on other primes, extended multiplicatively on squarefree integers. Write \(P_N(z)=\prod_{\ell\in\mathcal P_N,\ell<z}\ell\) and \(V_N(z)=\prod_{\ell<z}(1-g_N(\ell))\). Uniformly for exponents \(t\) in a compact subset of \((0,\infty)\), Mertens' theorem gives \begin{equation}\label{eq:sieve-product-asymptotic}
+V_N(N^t)=(1+o(1))\frac{2e^{-\gamma}C(N)}{t\log N}.
+\end{equation} Indeed the ratio to \(2C(N)\prod_{\ell<N^t}(1-1/\ell)\) differs from 1 by \(O((N^t)^{-1}(1+\log N/\log N^t))\), by the convergent Euler-product tail and the prime divisors of \(N\) above the cutoff. The dimension-one product inequality with fixed constant follows by comparing \(g_N\) to \(g_0(\ell)=1/(\ell-1)\) for \(\ell>2\). It also holds after setting \(g_N=0\) on any subset of primes. Note \(C(N)\gg1\).
+
+The normalized linear sieve functions are \(\mathcal F=F/(2e^\gamma)\), \(\fcal=f/(2e^\gamma)\). We use \(s\mathcal F(s)=1\) for \(1\le s\le3\), \(\fcal(s)=0\) for \(s\le2\), \((s\mathcal F)'=\fcal(s-1)\) for \(s>3\), \((s\fcal)'=\mathcal F(s-1)\) for \(s>2\). \(\mathcal F\) decreases to 1 and \(\fcal\) increases to 1, with errors \(O(e^{-s})\). The cubic Rosser weights are defined in \cite[Section~6.1]{lichtman}. We apply the one-sided density bounds of the Rosser--Iwaniec sieve \cite{iwaniec,friedlander-iwaniec}.
+
+\section{One-sided distribution transfer for marked sieves}\label{distribution-transfer-for-actual-marked-coefficients}
+
+The distribution levels for the marked sieve are obtained from \cite[Propositions~5.2 and~6.1 and Lemma~6.3]{lichtman}.
+
+\subsection{Distribution input and choice of parameters}\label{transfer-parameters}
+
+To distinguish the integer in the Goldbach problem from the first bilinear scale in \cite{lichtman}, write the former as $N$ and the latter as $U$. Let $UV\asymp x$ and let $Q_1,Q_2,Q_3\ge1$ denote the dyadic modulus scales. We use Proposition~5.2 of \cite{lichtman} with the Kim--Sarnak bound $\theta=7/32$ \cite[Appendix~2]{kim}, in the convention $\lambda=1/4+t^2$ with $2|\operatorname{Im}t|\le\theta$ for exceptional forms. The size conditions are
+\begin{equation}\label{eq:distribution-input}
+\begin{aligned}
+ Q_1&<Ux^{-\epsilon}, & U^2Q_2Q_3^2&<x^{1-8\epsilon},\\
+ |a|^\theta UQ_1Q_2^5Q_3^2&<x^{2-15\epsilon}, &
+ U^{1+2\theta}Q_1Q_2^{5-2\theta}Q_3^{2+2\theta}&<x^{2-15\epsilon}.
+\end{aligned}
+\end{equation}
+Here $0<|a|<x^{1+\epsilon}$, and the first sequence $\alpha_u$ is supported on $u$ with $P^-(u)>z_0=x^{1/(\log\log x)^3}$. We write $P^-(u)$ for the least prime factor, with $P^-(1)=+\infty$. In addition to boundedness of the two sequence coefficients and the three modulus coefficients, the latter being supported on integers coprime to $a$, the first sequence must satisfy Definition~2.1 of \cite{lichtman}. In our notation this means that for every $A>1$, every $d,q\ge1$ and every $(c,q)=1$,
+\begin{equation}\label{eq:aux-sw}
+\left|\sum_{\substack{u\sim U\\u\equiv c\ (q)\\(u,d)=1}}\alpha_u-
+\frac{1}{\varphi(q)}\sum_{\substack{u\sim U\\(u,dq)=1}}\alpha_u\right|
+\ll_A U\tau(d)^{O(1)}(\log U)^{-A}.
+\end{equation}
+The conclusion, for any fixed $A>0$, is a bound $O_A(x\log^{-A}x)$ for the sum of the signed progression discrepancies over the three independently weighted modulus factors. We apply it with $a=N$, with all scale inequalities strict. Coefficients bounded by a fixed constant or a fixed power of $\log x$ are normalized before application, and the exponent $A$ is increased to absorb this normalization.
+
+Fix a compact exponent domain, its rank, the original prime lower exponent $\kappa>0$, the lower cutoff bound $h>0$ and a desired density tolerance $\eta>0$. When an application has a singular endpoint, $h$ is fixed first and sent to zero only after the compact-domain result has been established. Remove thin strips around the finitely many nontrivial affine walls of the chosen cap and its support conditions. Choose the strip width $\zeta$ and a physical level deficit $\lambda$ small enough to attain the required limiting density on the remaining pieces. Fix a positive common margin $\lambda_0$ for the support conditions on these pieces, including the margin below $3/5$ that keeps the enlarged support within $N^{3/5}$. For upper estimates use admissible fallback bounds on the removed strips. Choose
+\begin{equation}\label{eq:hierarchy}
+\begin{aligned}
+ 0<\delta&\ll\min(\lambda_0,\kappa,10^{-5}),&
+ 0<a_R-1&\ll\delta,\\
+ 0<\epsilon&\ll\delta,&
+ 0<\epsilon_0&\ll\epsilon,\\
+ 0<\xi&\ll\min(h,\epsilon_0).&&
+\end{aligned}
+\end{equation}
+The relation $a_R-1\ll\delta$ is used only for the cap perturbation; $N<x^{1+\epsilon}$ follows independently from the product scale. After fixing $\xi$, set $R=\lceil 0.6/\xi\rceil+1$. Choose the coarse mesh width $\omega$ so that $R\omega\ll\epsilon_0$ and so that its boundary error is within the density tolerance. All of these quantities are fixed before $N$ tends to infinity. The logarithmic exponent used for fine product boxes and the logarithmic accuracy in distribution estimates are then chosen to absorb the finite number of factors and the polylogarithmic number of subdivisions.
+
+
+\subsection{Modulus factorization}\label{modulus-factorization}
+
+Let \(x\) be a product scale, \(N/(\log N)^B\ll x\ll N\), and let \(U=x^u\) be a possible first bilinear scale, \(x^{3\delta}\le U\le x^{1/3+\delta/4}\). Set \(\theta=7/32\), \(A_0=Ux^{-\delta}\), and \(a_R>1\) fixed close to 1. Then \(x^\delta\le A_0\le x^{1/3-\delta/2}\), and for sufficiently large \(N\), \(N<x^{a_R}\).
+
+Proposition~6.1 of \cite{lichtman} supplies a factorization \(d=abc\) for an ordered modulus \(d=\ell_1\cdots\ell_j\) satisfying every complete-square test \(\ell_1\cdots\ell_{i-1}\ell_i^2<x^{T-2\delta}\), with \(1/2\le T\le\vartheta_{a_R}(t_1)\), or its three-variable alternative when \(t_1\le\mu_{a_R}\). Here \(t_i=\log_x\ell_i\). Its inequalities are \begin{equation}\label{eq:factorization-bounds}
+\begin{aligned}a&\le A_0,& A_0^2bc^2&\le x^{1-3\delta},\\ x^{a_R\theta}A_0ab^5c^2&\le x^{2-3\delta},& (A_0c/b)^{2\theta}A_0ab^5c^2&\le x^{2-2\delta}.\end{aligned}
+\end{equation}
+
+\begin{lemma}[Stability of the modulus inequalities]\label{lem:slack}
+Suppose a factorization satisfies the four bounds of Proposition~6.1 in the notation above. In passing from $(A_0,a,b,c)$ to $(U,Q_1,Q_2,Q_3)$, the available exponent margins before enlarging the support are at least
+\begin{equation}
+\delta,\quad \delta,\quad 2\delta,\quad (1-2\theta)\delta.
+\end{equation}
+If the logarithmic exponents of the three groups increase by at most $R\omega$ and an additional factor of exponent at most $\epsilon_0$ is appended to the third group, all inequalities in \eqref{eq:distribution-input} remain valid for sufficiently small parameters in \eqref{eq:hierarchy}.
+\end{lemma}
+\begin{proof}
+Since $U=A_0x^\delta$, the first inequality has margin $\delta$. In the second, substitution increases the exponent by $2\delta$ and leaves $\delta$. In the third the increase is $\delta$, and $N^\theta\le x^{a_R\theta}$. In the fourth the increase is $(1+2\theta)\delta$. Thus the remaining margin is $(1-2\theta)\delta=9\delta/16$. In logarithmic coordinates the coefficient sums of the modulus exponents in the four inequalities are respectively $1,3,8,8$. The additional third-factor exponent enters with coefficient at most $2+2\theta$. The change in any exponent is therefore at most $8R\omega+(2+2\theta)\epsilon_0+O(\log\log x/\log x)$, where the last term allows for dyadic endpoints and the comparison $\log x=\log N+O(\log\log N)$. Choose this quantity smaller than half the least margin, and take $15\epsilon$ smaller than the remaining margin. This proves the assertion.
+\end{proof}
+
+At \(a_R=1\) denote the one-variable cap by \begin{equation}\label{eq:one-mark-cap}
+v(t)=\min((1+t)/2,(32-34t)/39,57/64-3t/2),\qquad \mu=25/128.
+\end{equation} Define \(\psi(A,B)=A1_{A\ge B}\), \begin{equation}
+w(x,y,z)=\psi(\min((66-34z)/107,153/256-3z/8,1-2y),(1+x)/2),
+\end{equation} and Lichtman's three-variable cap \cite[Eq.~(6.4)]{lichtman} \begin{equation}\label{eq:three-mark-cap}
+\begin{aligned}V(x,y,z)=\max\{&v(x),v(y),v(x+y),v(x+y+z),\\ &w(x,y,z),w(x,z,y),\\ &\psi(v(x+z),x+2y+z),\psi(v(y+z),2x+y+z)\}.\end{aligned}
+\end{equation} These caps are used as limiting exponents. In applying the proposition choose the physical level slightly smaller. To justify this, take the finitely many compact pieces bounded away from the activation walls of the \(\psi\) branches and from \(t_1=\mu\), use the affine formulas with \(a_R\downarrow1\), and then lower each cap by a fixed small positive amount. The excluded strips tend to zero measure; use \(v(t_1)\) or a valid below-half cap on fallback regions. All coordinates of an explicitly marked prefix will be bounded below by a fixed positive exponent. Residual coarse primes below are handled by the same full-support argument. In the three-variable inheritance formulas used later, a branch with no positive activation margin may be dropped and a fixed positive strip removed before taking limits. If an inherited maximum equals \(v(t_1)\), no three-variable branch is needed. The full-square conditions are checked with strict slack before applying the proposition.
+
+
+\begin{lemma}[Affine walls and limiting caps]\label{lem:cap-walls}
+On a fixed compact domain with exponents at least $h$, the regions of the limiting cap formulas and of the explicit marked square tests have finitely many affine walls. Outside strips of width $\zeta>0$ about their nontrivial walls, the active branches with positive margin persist for $a_R-1$ sufficiently small. Physical levels can be chosen below the limiting levels by an arbitrarily small positive amount wherever the strict support conditions hold.
+\end{lemma}
+\begin{proof}
+For the one-variable cap the only $a_R$-dependent entry of the minimum is $1-(a_R\theta+3t)/2$; its difference from the limiting entry is at most $\theta(a_R-1)/2$. The balance point changes by at most $\theta(a_R-1)/4$. In the function $w$, the corresponding moving entry is $(5-a_R\theta-3t_3)/8$, with difference at most $\theta(a_R-1)/8$. The other candidates are obtained by evaluating the same one-variable function at affine sums of coordinates. Partition into the finitely many regions on which all minima and maxima use fixed entries. On each, every activation comparison, square inequality and ordering inequality is affine. Constant equalities are treated as identities, not as walls with positive thickness. Nonconstant comparisons on the compact complement of the strips have a positive minimum absolute margin. Shrinking $a_R-1$ and then lowering the physical level by a quantity smaller than this margin preserves all the required strict comparisons. A branch which is only available at an equality is not inferred to persist; one uses the fallback or the other admissible branch there. For the upper estimates a fallback is part of the hypotheses of the transfer lemma below. The reciprocal-measure cost of the strips is estimated in Lemma~\ref{lem:boundary-strip}.
+\end{proof}
+
+For a selected subset \(I\) of a fixed marked prefix, put \(b_I=\prod_{i\in I}\ell_i\), \(s_I=\sum_{i\in I}t_i\). A physical level below \(v(s_I)\) is also available, provided the full-square tests and \begin{equation}
+s_I+\sum_{i<j,\,i\notin I}t_i+2t_j<T\quad(j\notin I)
+\end{equation} hold for the marked prefix, and the usual square tests hold after the prefix. In fact the residual inequalities are precisely the continuation of these complement tests. With \(D=x^{T-2\delta}\), the strict cap guarantees the critical interval of Lemma 6.3 for \(b_I\). If \(D/(A_0b_I)\ge1\), distribute the complementary primes in decreasing order into capacities \(A_0\) and \(D/(A_0b_I)\): at each insertion of a prime \(q\), the product of the two remaining capacities is at least \(q^2\). At least one accepts \(q\). Lemma 6.3 applies. If \(D/(A_0b_I)<1\), instead distribute all primes into \(A_0,D/A_0\) using the full-square tests. Take \(c=1\), \(b'<b_I\). The bounds \(A_0^2b'\le A_0D\), \(A_0ab'^5\le D^2b_I^3\), \((A_0/b')^{2\theta}A_0ab'^5\le D^{2+2\theta}b_I^{3-4\theta}\), and the upper endpoint of the critical interval give \eqref{eq:factorization-bounds} (with strict slack; \(T<3/5\)). This also proves the selected fourth-prefix case without requiring a new distribution theorem.
+
+
+For completeness, the critical interval in Lemma~6.3 of \cite{lichtman} is
+\begin{equation}
+ 2T-1\le s_I\le \min\left(\frac{1-(1+\theta)T}{3/2-2\theta},\frac{2-2T-a_R\theta}{3}\right).
+\end{equation}
+These three constraints are exactly the inequalities $T\le\vartheta_{a_R}(s_I)$. For the two-bin construction, write the remaining logarithmic capacities as $c_1,c_2$. At each step the complement-square test ensures $c_1+c_2>2t_j$ (after reducing the physical level by the required slack); at least one of the two capacities exceeds $t_j$. This proves the greedy allocation by induction, including the residual slots after the prescribed prefix. If the second bin is initially unavailable, the same argument on the full list uses its full-square tests. In that case $b'<b_I$ and $A_0D\le x^{1/3+T-\delta/2-2\delta}$, giving the second scale bound since $T<3/5$. The other bounds follow from the upper endpoint of the critical interval, with the powers $D^2$ and $D^{2+2\theta}$ supplying respectively $4\delta$ and $(4+4\theta)\delta$ of slack. These arguments use actual factorizations of the representative modulus; the conversion to a convolution identity is a separate step.
+
+For product upper sieves used below, all coarse primes are at most \(N^\rho\), \(\rho=19/96\). If a coarse modulus has at most two factors, no three-slot result is needed. In the \(x\)-exponents, write \(t_2\le t_1\le\rho+o(1)\), permitting a missing prime of exponent zero. When \(t_2\le u-\delta\) choose \((a,b,c)=(\ell_2,\ell_1,1)\); otherwise choose \((1,\ell_1,\ell_2)\), using \(u<t_2+\delta\). Direct substitution in Proposition 5.2 yields positive margins, since in the first case \(2u+t_1\le2/3+\rho+O(\delta)<1\), and in the second \(2u+t_1+2t_2\le5\rho+O(\delta)<1\); the last two exponents are bounded by \(\theta+1/3+6\rho, (1+2\theta)/3+(6-2\theta)\rho\) in the first case and \(\theta+8\rho,(8+2\theta)\rho\) in the second, plus \(O(\delta)\), all less than 2. The zero-factor case is trivial. For original single-prime counts, low-rank coarse moduli occurring in the positive-term strategy instead have exponent bounded strictly below 1/2 (largest possible sums: \(\sigma+\beta\), \(2\mu\), \(\tau+\alpha\), or \(2\beta\)); apply the Bombieri--Vinogradov theorem \cite{bombieri}. The same theorem applies directly to the marked terms designated for the below-half prime-sequence estimate.
+
+\subsection{Realizing the coefficients}\label{realizing-the-coefficients}
+
+Let \(m(\boldsymbol p)=p_1\cdots p_k\) and let \(\mathcal C\) be the Cartesian family of prime tuples cut out by independent intervals \(I_i\subset[P_i,2P_i]\), with \(P_i\ge N^\kappa\) for fixed \(\kappa>0\), \(k\le11\), and \(x\asymp\prod_i P_i\). The original product box for the Goldbach count is
+\begin{equation}\label{eq:original-product-box}
+ \mathcal B=\{\boldsymbol p\in\mathcal C:m(\boldsymbol p)<N\}.
+\end{equation}
+For each family \(\mathcal E\) of tuples write
+\begin{equation}
+ X(\mathcal E)=|\mathcal E|,\qquad X_d(\mathcal E)=\#\{\boldsymbol p\in\mathcal E:(m(\boldsymbol p),d)=1\},
+\end{equation}
+\begin{equation}\label{eq:product-box-discrepancy}
+ \Delta_{\mathcal E}(d)=\sum_{\boldsymbol p\in\mathcal E}1_{m(\boldsymbol p)\equiv N\ (d)}
+   -\frac{X_d(\mathcal E)}{\varphi(d)}.
+\end{equation}
+In the estimates on Cartesian boxes we use \(\mathcal E=\mathcal C\) and abbreviate these quantities by \(X,X_d,\Delta\). For a clipped box we use inner and outer Cartesian covers, as described after Lemma~\ref{lem:marked-transfer}.
+
+A marked count fixes \(r\) distinct decreasing sieve primes \(\ell_1,\ldots,\ell_r\in\mathcal P_N\), requires their product to divide \(n=N-\prod p_i\), and sifts primes below \(N^z\), where \(z\le\log_N\ell_r\). Integrate over fixed compact piecewise-affine domains of the marked exponents, with every exponent and cutoff bounded below by \(h>0\). On each use a limiting total cap \(T<3/5\) admissible as in Section~\ref{modulus-factorization}. Residual parameter \((T-\sum t_i)/z\) must exceed 1 for an upper bound, 2 for a nonzero lower bound. A zero lower bound needs no distribution theorem. Assume the explicit mark squares \(\sum_{i<j}t_i+2t_j<T\), unless using below-half BV. Residual Rosser upper weights obey cube tests at odd rank, lower at even rank and first square; hence the complete-square tests hold for all appended primes. These tests give the required support for the full marked modulus.
+
+
+The assertion about the square support can be checked directly. At a tested index the cubic condition implies the square condition. At the following untested index the square product is at most the preceding cubic product, since the primes are decreasing. In the lower support the first index is handled by the first square condition, which holds automatically if the residual parameter exceeds 2. Thus every residual index has the required square bound; multiplication by the explicit marked product gives the full test at that index. A strictly smaller physical level provides the margin for replacing $N$-exponents by $x$-exponents. Apply these tests to each ordinary Rosser polynomial in the Buchstab expansion.
+
+\subsection{Projection of ordinary Rosser weights}\label{sec:rosser-projection}
+\begin{lemma}[First excluded prefix and rough projection]\label{lem:projection}
+Let \(0<w<z\) and \(s=\log D/\log z\) for the cubic Rosser supports at level \(D\). Deleting the primes below \(w\) and multiplying the resulting density by \(V(w)\) decreases the upper density for \(s>1\) and increases the lower density for \(s>2\), in the weak sense. The restricted divisor sums remain pointwise sieve bounds.
+\end{lemma}
+\begin{proof} Let \(\mathcal P\) be a finite set of primes below \(z\), with \(0\le g(p)<1\), extended multiplicatively to squarefree products. Write \(V(t)=\prod_{p\in\mathcal P,\ p<t}(1-g(p))\). A squarefree subset is represented by its decreasing prime list. The ordinary upper Rosser support consists of lists satisfying the odd-rank cube tests; the ordinary lower support consists of lists satisfying the even-rank cube tests and the first square test. At lower parameter \(s=\log D/\log z>2\), the first square test is automatic. Both supports are prefix-closed. The first excluded prefix has odd rank in the upper case, even rank in the lower case. Denote the set of first excluded prefixes by \(\mathcal E^\pm\).
+
+Write \(\mathcal T^\pm\) for the two supports and \(M^\pm\) for their densities. The exact density identity is \begin{equation}
+\sum_{d\in\mathcal T^\pm}\mu(d)g(d)
+=V(z)\pm\sum_{e\in\mathcal E^\pm}g(e)V(P^-(e)).\label{eq:first-excluded-prefix}
+\end{equation} Indeed the excluded lists partition by their unique first excluded prefix. For each such prefix the sum over arbitrary suffixes is \(\mu(e)g(e)V(P^-(e))\). Subtract these sums from the full inclusion-exclusion product; the parity gives the displayed signs.
+
+Let \(w<z\). Restrict the same tests and level to primes at least \(w\); write the corresponding density \(M_w^\pm\). A first excluded prefix in the restricted tree is precisely an original first excluded prefix all of whose primes are at least \(w\). By the identical suffix calculation, \begin{equation}
+V(w)M_w^\pm=V(z)\pm\sum_{e\in\mathcal E^\pm,\ P^-(e)\ge w}g(e)V(P^-(e)).\label{eq:restricted-prefix-density}
+\end{equation} All the summands following the sign are nonnegative. Consequently \begin{equation}
+V(w)M_w^+\le M^+,\qquad V(w)M_w^-\ge M^-.\label{eq:projection-comparison}
+\end{equation} The original upper and lower divisor sums are pointwise upper and lower bounds for the sieve indicator (the same first-excluded-prefix argument with \(g(p)=1_{p\mid n}\)); the restriction preserves this property. The density bounds for the \emph{full} ordinary Rosser weights give \(M^+\le V(z)(F(s)+o(1))\), \(M^-\ge V(z)(f(s)-o(1))\). For \(s\le2\) use the zero lower bound.
+
+\end{proof}
+
+For the present \(g_N(p)=1/(p-1)\) on \(p>2,p\nmid N\), the dimension-one inequality is uniform: the quotient of products on \([u,v)\) is bounded by the quotient for the full density on odd primes, which by Mertens and the absolutely convergent correction product is at most \((1+O(1/\log u))\log v/\log u\). The usual ordinary sieve error is therefore uniform as \(N\to\infty\) with all cutoff exponents fixed and positive. Upper parameters between 1 and 3 also follow by using the upper weights at cutoff \(D^{1/3}\) when \(z>D^{1/3}\); the weights coincide, and Mertens gives \(F(s)=2e^\gamma/s\).
+
+\subsection{Labelled convolution and boundary strips}\label{sec:labelled-convolution}
+\begin{lemma}[Boundary-strip estimate]\label{lem:boundary-strip}
+Let $m\le R$ and $\mathcal D\subset[\xi,0.6]^m$ be described by finitely many affine inequalities (and finite Boolean combinations thereof). Partition the coordinate intervals into cells of width at most $\omega$. The union of cells that meet both $\mathcal D$ and its complement is contained, apart from constant identity constraints, in a finite union of strips of thickness $O(R\omega)$ in the affine defining functions. Its Lebesgue measure and reciprocal measure are $O_{\mathcal D,R}(\omega)$ and $O_{\mathcal D,R,\xi}(\omega)$ respectively. The reciprocal mass of the corresponding prime tuples is at most $O_{\mathcal D,R,\xi}(\omega)+o(1)$ for fixed $\omega,\xi$.
+\end{lemma}
+\begin{proof}
+Consider a single nonconstant affine function $L(\boldsymbol t)=\sum_{i=1}^m a_it_i-c$. Its variation in a cell is at most $\omega\sum_i|a_i|$. If the cell crosses its zero set then every point in the cell satisfies $|L(\boldsymbol t)|\le\omega\sum_i|a_i|$. Fix an index $j$ for which $|a_j|=\max_i|a_i|>0$. For fixed remaining coordinates the admissible $t_j$ interval has length at most $2\omega\sum_i|a_i|/|a_j|\le2R\omega$. Integration over the remaining coordinates gives the volume bound. Multiplication by $\prod_i t_i^{-1}\le\xi^{-m}$ gives the reciprocal-measure bound. The same proof applies to a fixed strip width $\zeta$ in place of the cell-induced width. Sorting comparisons and all affine branch tests form a finite list once $R$ is fixed. On fixed positive exponent intervals, Mertens' theorem gives weak convergence of the reciprocal prime measures to $dt/t$; the boundary of each strip has Lebesgue measure zero. Replacing $1/p$ by $g_N(p)$ and deleting primes dividing $N$ changes the mass by $o(1)$, since $\sum_{p\ge N^\xi}p^{-2}=o(1)$ and there are at most $1/\xi$ prime divisors of $N$ of this size. Taking finite products and summing over the strips proves the claim.
+\end{proof}
+
+\begin{lemma}[Box realization]\label{lem:box-realization}
+For fixed positive cutoffs and strict level margins in the factorization cases of Section~\ref{modulus-factorization}, the coarse upper and lower polynomials admit the signed labelled-box approximations described below. Each retained box has an actual threefold convolution, with bounded coefficients, satisfying the scale conditions of Proposition~5.2 after attaching the small-prime factor. The difference in the ideal density caused by the box boundary is $O_{h,\xi}(\omega)C(N)/\log N+o(C(N)/\log N)$ after this attachment.
+\end{lemma}
+\begin{proof} Fix a compact marked exponent domain with all explicit marks and residual cutoff exponents at least \(h>0\), and choose a physical level with a fixed strict margin under its limiting cap. Use zero on nonpositive lower-sieve branches. A marked term has \(r\) prescribed distinct decreasing primes; its residual Rosser term has \(j\) decreasing primes below the cutoff. The mark and residual slots are disjoint since the residual primes lie below the last marked prime. The full complete-square tests follow from the explicit mark tests and the ordinary residual support. For the below-half terms on a prime sequence the tests are unnecessary.
+
+Use the parameters of \eqref{eq:hierarchy}; put \(w=N^\xi\). Apply the ordinary sieve only to residual primes at least \(w\). The number of coarse slots is bounded by \(R=\lceil 0.6/\xi\rceil+1\), independently of \(N\).
+
+To make the coefficient construction explicit, label the \(r\) mark slots and \(j\) residual slots separately. Sort within each group to test membership in the desired domain and support. Each admissible distinct tuple is counted exactly \(r!j!\) times. Thus the divisor coefficient of the coarse sum equals the sum over these labelled admissible tuples with coefficient \((-1)^j/(r!j!)\). Partition every slot into fixed exponent cells of width at most \(\omega\). For an upper bound, retain an outer cover of the positive-coefficient domain and an inner cover of the negative-coefficient domain; reverse the choices for a lower bound. These are pointwise inequalities on distinct tuples. The tests are finite unions of affine inequalities after sorting; the discrepancy lies within a fixed multiple of \(R\omega\) of their nontrivial boundary hyperplanes. Identity constraints are kept exactly.
+
+In each retained labelled box choose one admissible representative and factor its ordered modulus by Section~\ref{modulus-factorization}. If no admissible prime tuple exists, omit the box. Assign each labelled slot permanently to the group of its representative. Enlarging to the whole box changes each group exponent by at most \(R\omega\). Taking \(\omega\) sufficiently small preserves the strict four inequalities. When temporary repetitions are permitted, the coefficient of this box is exactly \begin{equation}
+\begin{gathered}\rho_{\mathcal C}(d)=\frac{(-1)^j}{r!j!}(\gamma_1*\gamma_2*\gamma_3)(d),\\ \gamma_i(q)=\#\{(\ell_v)_{v\in I_i}:\ \ell_v\text{ lies in its assigned cell},\ \prod_{v\in I_i}\ell_v=q\}.\end{gathered}\label{eq:labelled-convolution}
+\end{equation} The coefficients are bounded by \(R!\). They are supported on integers coprime to \(N\). The grouping may depend on the first bilinear scale. The coefficient on the left of \eqref{eq:labelled-convolution} counts tuples from the same box and is independent of that grouping.
+
+To verify \eqref{eq:labelled-convolution} at the coefficient level, fix an integer $d$. Each triple $q_1q_2q_3=d$ in the convolution, together with a tuple counted by each $\gamma_i(q_i)$, specifies a unique labelled tuple in the original Cartesian box. Conversely the product within each group of a labelled tuple defines exactly one such triple. There are at most $R!$ labelled assignments of its prime multiset to the slots, so every coefficient is bounded independently of $N$. For a fixed bilinear scale the group assignment is fixed before evaluating that box. Lemma~\ref{lem:slack} guarantees that the resulting product scales remain admissible even after the small-prime attachment.
+
+Compare inner and outer boxes on distinct tuples. In the distribution estimate use the Cartesian convolution, then remove the repeated tuples. For a coarse boundary box, its absolute density before attachment is bounded by its reciprocal tuple mass times a fixed coefficient bound; the small-prime densities are $O(V_N(w))$ for the fixed parameters. Lemma~\ref{lem:boundary-strip} consequently gives the asserted density error.\end{proof}
+
+\subsection{Small-prime restoration and repeated factors}\label{sec:small-prime-restoration}
+\begin{lemma}[Restoration error]\label{lem:restoration}
+With the parameters chosen as in \eqref{eq:hierarchy}, the small-prime restoration and temporary repetition errors have the bounds displayed below. In particular the restored signed polynomials give pointwise upper and lower bounds for the marked sifted count, and their ideal densities differ from the projected densities by at most
+\begin{equation}
+ \left(O_h(\xi^{-2}e^{-\epsilon_0/\xi})+O_{h,\xi}(\omega)+o(1)\right)C(N)/\log N.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(L_0(n)\le 1_{(n,P_N(w))=1}\le U_0(n)\) be the ordinary lower and upper small-prime polynomials at level \(N^{\epsilon_0}\). Multiply positive coarse terms by \(U_0\) and negative terms by \(L_0\) for an upper bound, and reverse these for a lower bound. This preserves the pointwise inequalities. Attach the small-prime coefficient to \(\gamma_3\) in \eqref{eq:labelled-convolution}. The prime supports are disjoint, so this convolution remains bounded. The change in its exponent is at most \(\epsilon_0\); the strict slack permits it. Dyadic splitting of each group incurs only a fixed power of \(\log N\).
+
+For the small-prime density, write $M_0^\pm=\sum_d\lambda_0^\pm(d)g_N(d)$. Since the small-prime weights straddle the indicator, $M_0^-\le V_N(w)\le M_0^+$. The ordinary linear sieve gives $|M_0^\pm-V_N(w)|\le V_N(w)(O(e^{-\epsilon_0/\xi})+o(1))$ at the fixed parameter $\epsilon_0/\xi>2$. The marked coarse mass is bounded absolutely by a fixed marked reciprocal mass times the product $\prod_{w\le p<N^{0.6}}(1+g_N(p))\ll\xi^{-1}$. Multiplying by $V_N(w)\ll C(N)/(\xi\log N)$ yields the first error in the lemma. The second follows from Lemmas~\ref{lem:boundary-strip} and~\ref{lem:box-realization}, with all powers of $\xi^{-1}$ absorbed into its constant.
+
+Temporary repeated coarse primes may be deleted after distribution. Any such term has $\ell^2\mid d$ for $\ell\ge N^\xi$. With $Q\le N^{0.6}$, bounded coefficients and bounded tuple multiplicity, their total progression contribution is at most
+\begin{equation}
+ \sum_{\ell\ge N^\xi}\sum_{\substack{d\le Q\\\ell^2\mid d}}(N/d+1)
+ \ll N^{1-\xi}\log N+QN^{-\xi}.
+\end{equation}
+For this estimate write $d=\ell^2 k$ and sum $\sum_{k\le Q/\ell^2}(N/(\ell^2k)+1)\ll (N\log(2Q)+Q)/\ell^2$. Summing over integers $\ell\ge N^\xi$ is already sufficient. For the mean, $\varphi(\ell^2k)\ge\varphi(\ell^2)\varphi(k)$ and $\sum_{k\le Q}1/\varphi(k)\ll\log(2Q)$ yield $\sum_{d\le Q,\,\ell^2\mid d}1/\varphi(d)\ll\log(2Q)/\ell^2$. These bounds are uniform even if the modulus contains additional repeated factors, and both errors remain negligible after summing over polylogarithmically many boxes.
+
+Let \(\rho^+\) and \(\rho^-\) denote the coefficients of the upper and lower polynomials obtained by this construction, after deleting repeated coarse primes. They are supported on squarefree moduli coprime to \(N\). For a coefficient \(\rho\) write \(S_\rho(\mathcal E)=\sum_{\boldsymbol p\in\mathcal E}\sum_{d\mid N-m(\boldsymbol p)}\rho(d)\). On any family \(\mathcal E\) the corresponding marked sifted count satisfies
+\begin{equation}\label{eq:pointwise-sieve-bounds}
+ S_{\rho^-}(\mathcal E)\le S_{\mathrm{mark}}(\mathcal E)\le S_{\rho^+}(\mathcal E).
+\end{equation}
+For fixed \(h\) and strict level margins, choose \(\xi\) small relative to \(\epsilon_0\) and then \(\omega\) small relative to \(\xi\). After \(N\to\infty\), the two bounds above for density errors can thus be made arbitrarily small in units \(C(N)/\log N\). The projection inequalities \eqref{eq:projection-comparison} compare the densities \(V_N(w)M_w^\pm\) with the corresponding full ordinary Rosser densities.
+
+\end{proof}
+
+\subsection{Distribution on product boxes}\label{distribution-on-product-boxes}
+
+Here we justify the use of Proposition 5.2 with these actual coefficients. If the original rank is at least three, take the smallest prime scale as \(U\). Then \(N^\kappa\ll U\ll x^{1/3}\); the prime coefficient is 1-bounded, rough and satisfies the auxiliary Siegel--Walfisz estimate \eqref{eq:aux-sw}, by the usual SW theorem and removal of prime divisors of the auxiliary integer. The other coefficient counts products of the remaining primes, bounded by 10!. Thus Proposition 5.2 applies directly.
+
+For rank one and two we give details, since the theorem cannot be applied directly to two prime scales both near \(x^{1/2}\).
+
+\subsection{Exceptional sets and logarithmic subdivisions}
+\begin{lemma}[Exceptional product values]\label{lem:exceptional-values}
+Let $Q\le N^{3/5}$ and $x\gg N/(\log N)^B$. Write $\tau_j$ for the $j$-fold divisor function. Suppose $|a(n)|\ll\tau_k(n)(\log x)^C$ is supported on $\mathcal E\subset[1,C_0N]$ with $|\mathcal E|\ll x\log^{-M}x$, and $|\rho(d)|\ll\tau_l(d)$ for $d\le Q$. For every $A>0$, if $M$ is sufficiently large, the corresponding signed progression error is $O_A(x\log^{-A}x)$.
+\end{lemma}
+\begin{proof}
+For $n\ne N$,
+\begin{equation}
+ \sum_{d\mid |N-n|}|\rho(d)|\ll\tau_{l+1}(|N-n|).
+\end{equation}
+By Cauchy--Schwarz the sum over exceptional values is bounded, apart from the factor $(\log x)^C$, by
+\begin{equation}
+ |\mathcal E|^{1/2}\left(\sum_{n\le C_0N,\ n\ne N}
+ \tau_k(n)^2\tau_{l+1}(|N-n|)^2\right)^{1/2}.
+\end{equation}
+A second Cauchy--Schwarz and the fixed-order divisor fourth moments bound the parenthesized sum by $O(N\log^{C_1}N)$ for a fixed $C_1$. Since $N/x\ll\log^B N$, this gives $O(x\log^{C+C_1/2+B/2-M/2}x)$. For the mean term, omit the shifted divisor factor and use $\sum_{d\le Q}\tau_l(d)/\varphi(d)\ll\log^{C_2}N$. For the possible exceptional integer $n=N$, summing over all moduli costs at most $QN^{o(1)}$. Increasing $M$ gives the lemma. The same argument on the whole interval shows that an extra factor $\log^{-D}x$ in the coefficient gives arbitrary logarithmic accuracy when $D$ is large enough.
+
+For a divisor-bounded second bilinear coefficient, truncating at $(\log x)^T$ discards $O(V\log^{-M}x)$ values by fixed-order divisor moments with $T$ sufficiently large. The set of affected products has size $O(x\log^{-M}x)$, and its coefficients satisfy the same divisor bounds. The lemma therefore also justifies this truncation.
+\end{proof}
+
+\begin{lemma}[Low-rank reduction to rectangular sums]\label{lem:rectangularization}
+For rank one or two, the signed distribution sums reduce, with an error $O_A(x\log^{-A}x)$, to polylogarithmically many rectangular sums over at most twelve slots, with coefficients $1$, $\mu$ or $\log$, restricted to rough integers. The number of rectangles and the logarithmic normalization losses depend only on fixed parameters.
+\end{lemma}
+\begin{proof}
+Replace each original prime indicator by \(\Lambda(n)/\log n\), restricted to rough \(n\), with threshold \(z_0=x^{1/(\log\log x)^3}\). Nonprime prime powers in scale \(P\) number \(O(P^{1/2}\log P)\), and the exceptional products are \(O(xN^{-\kappa/2}\log N)\); the preceding estimate justifies the replacement in the signed distribution sum. At each original scale \(P\), use the order-three case of Heath--Brown's identity \cite[Lemma~1]{heathbrown}, in the finite-sum form of \cite[Lemma~3.3]{lichtman}
+\begin{equation}
+ \Lambda(n)=\sum_{j=1}^{3}(-1)^{j-1}\binom3j
+ \sum_{\substack{m_1\cdots m_jn_1\cdots n_j=n\\m_i\le (2P)^{1/3}}}
+ \mu(m_1)\cdots\mu(m_j)\log n_1,
+\end{equation}
+for \(n\le 2P\). Each term has at most six integer slots, with coefficients \(\mu\), \(1\), or \(\log\). Since \(n\) is \(z_0\)-rough, all its factors in the identity can be restricted to be \(z_0\)-rough, with 1 allowed. In the interval subdivision below, \((2P)^{1/3}\) is imposed as an endpoint for each Möbius slot. Set $\upsilon=(\log x)^{-D}$ and use intervals with successive ratio $1+\upsilon$; each slot takes $O((\log x)^{D+1})$ cells. An original product of at most six slots varies within a cell by a multiplicative factor at most $(1+\upsilon)^6$. Hence a crossing of an endpoint of $I_i$ confines the original product to an interval of length $O(\upsilon P_i)$ about that endpoint. The number of complete integer products in the union of all such boundary cells is bounded by
+\begin{equation}
+ \sum_i O\left((\upsilon P_i+1)\prod_{j\ne i} P_j\right)
+ =O(x(\upsilon+N^{-\kappa})).
+\end{equation}
+This is a bound on the union of exceptional values, not an error multiplied by the number of cells. At a fixed product value the total coefficient is bounded by a fixed divisor function times a fixed power of $\log x$. Lemma~\ref{lem:exceptional-values} thus justifies deleting the crossing cells. The same lemma applies to the nonprime prime powers. On an interior cell, replacing an original factor $1/\log n$ by its value at any one product in that cell changes it by $O(\upsilon/(\log x)^2)$, because $n\ge N^\kappa$. The whole-interval variant of the lemma controls this replacement. On the retained rectangles, every original interval constraint is satisfied throughout the cell and the roughness restrictions are imposed on the individual slots.
+\end{proof}
+
+\subsection{Auxiliary Siegel--Walfisz estimates}
+\begin{lemma}[Rough medium slots]\label{lem:rough-sw}
+Let $x^{3\delta}\le U\le x^{1/3+\delta/4}$ and let $I\subset[U,2U]$ be an interval. The sequence $1_I(n)1_{P^-(n)>z_0}a(n)$, for $a(n)=1,\mu(n)$, satisfies \eqref{eq:aux-sw}. The sequence with $a(n)=\log n$ satisfies it after dividing by $\log(2U)$.
+\end{lemma}
+\begin{proof}
+It suffices to treat $a(n)=1,\mu(n)$, since partial summation on subintervals then proves the normalized logarithmic case. Fix the required accuracy $A$ in \eqref{eq:aux-sw}. For $q>(\log U)^B$ with $B$ sufficiently large in terms of $A$, the bounds $O(U/q+1)$ for the progression and $O(U/\varphi(q))$ for the mean suffice, using $\varphi(q)\gg q^{1/2}$. Hence assume $q\le(\log U)^B$.
+
+Set $H=2\lfloor(\log\log x)^2\rfloor$ and let $P(z_0)$ be the product of all primes at most $z_0$, with the endpoint convention imposing $P^-(n)>z_0$. Write $\omega(e)$ for the number of distinct prime factors of $e$. The upper Brun polynomial satisfies
+\begin{equation}
+ \begin{aligned}
+ U_0(n)&=\sum_{\substack{e\mid n,\ e\mid P(z_0)\\\omega(e)\le H}}\mu(e),\\
+ 0\le U_0(n)-1_{P^-(n)>z_0}
+ &\le\sum_{\substack{e\mid n,\ e\mid P(z_0)\\\omega(e)=H+1}}1.
+ \end{aligned}
+\end{equation}
+Writing $S=\sum_{p\le z_0}1/p\ll\log\log x$ and $y=z_0^{H+1}=x^{o(1)}$, we have for every fixed $A'>0$
+\begin{equation}
+ \frac{S^{H+1}}{(H+1)!}
+ \le\left(\frac{\mathrm e S}{H+1}\right)^{H+1}\ll_{A'}(\log x)^{-A'}.
+\end{equation}
+The error in replacing roughness by $U_0$ is thus $O_{A'}(U\log^{-A'}x+y)$, both in the progression and in its coprime mean, since the additional restrictions only reduce the absolute sum.
+
+For each term of the polynomial, write $n=ev$ and $I_e=\{v:ev\in I\}$. Only $(e,dq)=1$ contributes to either side of \eqref{eq:aux-sw}. For $a(n)=1$, count the integers $v\in I_e$ that are coprime to $d$ and lie in the residue class $c\bar e$ modulo $q$. Compare this count with the number of integers in $I_e$ coprime to $dq$, divided by $\varphi(q)$. Expand $(v,d)=1$ by inclusion--exclusion on both sides, retaining $(v,q)=1$ in the mean. A divisor $b\mid d$ sharing a prime with $q$ contributes zero to both sides. For the remaining divisors, setting $v=bt$ gives the same main term on each side, namely the length of $I$ divided by $ebq$. The error per divisor is $O(1+\tau(q)/\varphi(q))$, hence the difference is $O(\tau(d)(1+\tau(q)/\varphi(q)))$. Summing over at most $y$ values of $e$ leaves a power saving because $U\ge x^{3\delta}$.
+
+For the M\"obius case use $\mu(ev)=\mu(e)\mu(v)1_{(v,e)=1}$ and put $D'=de$. The restricted M\"obius identity is
+\begin{equation}
+ \mu(v)1_{(v,D')=1}=\sum_{ab=v}\mu(a)1_{p\mid b\Rightarrow p\mid D'}.
+\end{equation}
+It follows by comparing the local Euler factors at each prime. Apply this identity to the same restricted sequence in both sums, retaining the extra condition $(v,q)=1$ on the mean. Since the residue is primitive, this gives, apart from the factor $\mu(e)$, a sum over $D'$-smooth integers $b$ with $(b,q)=1$ of
+\begin{equation}
+ \sum_{\substack{a\in I_{eb}\\a\equiv c\overline{eb}\ (q)}}\mu(a)
+ -\frac1{\varphi(q)}\sum_{\substack{a\in I_{eb}\\(a,q)=1}}\mu(a).
+\end{equation}
+Here $I_{eb}=\{a:eba\in I\}$. In particular the mean is over precisely the reduced residue classes of the same M\"obius sequence, so the auxiliary coprimality and the coprimality to $q$ have both been accounted for.
+
+The terms $b>U^{1/4}$, in either sum, are bounded absolutely by
+\begin{equation}
+ \frac Ue\sum_{\substack{b>U^{1/4}\\p\mid b\Rightarrow p\mid D'}}\frac1b
+ \ll \frac Ue U^{-1/8}\tau(D')^{C_3},
+\end{equation}
+since $b\le2U/e$ for nonempty intervals, and the Euler product at exponent $1/2$ is bounded by $\tau(D')^{C_3}$. For $b\le U^{1/4}$ the interval scale $U/(eb)$ is at least $U^{1/2}$ for large $x$. The ordinary Siegel--Walfisz bound for $\mu$ in reduced residue classes, uniformly for moduli bounded by fixed logarithmic powers of this scale, bounds the displayed discrepancy by $O_{A',B}(U/(eb)\log^{-A'}U)$. Indeed the coprime mean is the average over those reduced residue classes, to which the same ordinary estimate applies. Summation over $b$ costs at most $\prod_{p\mid D'}(1-1/p)^{-1}\ll\tau(D')^{C_4}$.
+
+Finally the weighted sum over $e$ loses at most
+\begin{equation}
+ \sum_{e\mid P(z_0)}\frac{\tau(e)^{C_3+C_4}}e
+ \le\prod_{p\le z_0}(1+2^{C_3+C_4}/p)\ll(\log x)^{O(1)}.
+\end{equation}
+Since $\tau(de)\le\tau(d)\tau(e)$ and $\log U\asymp_\delta\log x$ in the medium-slot range, choosing $A'$ sufficiently large proves \eqref{eq:aux-sw}, uniformly in $d$ and the interval endpoints. Partial summation proves the assertion for the normalized logarithmic coefficient.
+\end{proof}
+
+Whenever a medium slot exists, Lemma~\ref{lem:rough-sw} supplies the required auxiliary estimate. After truncating the second coefficient as in Lemma~\ref{lem:exceptional-values}, normalize both sequences and the three convolution factors to be 1-bounded, paying fixed or polylogarithmic factors. Apply Proposition~5.2 with the actual factors of Lemma~\ref{lem:box-realization}, restored as in Lemma~\ref{lem:restoration} and the margins of Lemma~\ref{lem:slack}. This gives the desired signed error with arbitrary logarithmic accuracy.
+
+\subsection{Long-variable completion}\label{long-completion}
+\begin{lemma}[Two completed intervals]\label{lem:completed-intervals}
+For independent integer intervals $I,J$ and $(a,d)=1$, the discrepancy
+\begin{equation}
+ \sum_{u\in I,v\in J}\left(1_{uv\equiv a\ (d)}-\frac{1_{(uv,d)=1}}{\varphi(d)}\right)
+\end{equation}
+is $O(d^{1/2}\tau(d)^C\log^C(2d))$ with an absolute constant $C$. With one or both logarithmic weights, the same estimate holds with additional powers of the logarithms of the interval endpoints.
+\end{lemma}
+\begin{proof}
+Write $e_d(t)=\exp(2\pi it/d)$ and $\widehat I(j)=\sum_{u\in I} e_d(-ju)$, and similarly for $J$. Fourier inversion on $\mathbb Z/d\mathbb Z$ gives, with $S(m,n;d)=\sum_{v\bmod d}^{*}e_d(mv+n\bar v)$ and $c_d(j)=\sum_{v\bmod d}^{*}e_d(jv)$, the exact expression
+\begin{equation}
+ \frac1{d^2}\sum_{j,k\bmod d}\widehat I(j)\widehat J(k)
+ \left(S(j,ak;d)-\frac{c_d(j)c_d(k)}{\varphi(d)}\right).
+\end{equation}
+The $j=0$ axis vanishes since $S(0,ak;d)=c_d(k)$ and $c_d(0)=\varphi(d)$; the $k=0$ axis vanishes by the corresponding identity $S(j,0;d)=c_d(j)$. This includes the common origin. For $e\mid d$ the geometric-sum estimate for the interval transform gives
+\begin{equation}
+ \sum_{\substack{j\ne0\ (d)\\e\mid j}}|\widehat I(j)|\ll(d/e)\log(2d).
+\end{equation}
+It holds also for long intervals containing full periods, since full periods contribute only at zero frequency. By the Weil bound the nonzero Kloosterman part is bounded by
+\begin{equation}
+\begin{aligned}
+ &\frac{\tau(d)\sqrt d}{d^2}
+ \sum_{e\mid d}e^{1/2}
+ \sum_{\substack{j\ne0\ (d)\\e\mid j}}|\widehat I(j)|
+ \sum_{\substack{k\ne0\ (d)\\e\mid k}}|\widehat J(k)|\\
+ &\hspace{10mm}\ll \tau(d)\sqrt d\log^2(2d)\sum_{e\mid d}e^{-3/2}.
+\end{aligned}
+\end{equation}
+Here the gcd factor from Weil's bound is dominated by the indicated sum over common divisors, because $(a,d)=1$. For the Ramanujan term, $|c_d(j)|\le\sum_{e\mid(j,d)}e$ gives
+\begin{equation}
+ \sum_{j\ne0\ (d)} |\widehat I(j)c_d(j)|\ll d\tau(d)\log(2d).
+\end{equation}
+The product of the two corresponding estimates, divided by $d^2\varphi(d)$, is more than sufficient. This proves the unweighted bound, and partial summation gives the weighted version. The case $d=1$ has zero discrepancy.
+\end{proof}
+
+\begin{lemma}[Absence of a medium slot]\label{lem:no-medium-slot}
+For the rectangular sums of Lemma~\ref{lem:rectangularization} with no slot of scale in $[x^{3\delta},x^{1/3+\delta/4}]$, the signed modulus error is $O_A(x\log^{-A}x)$ for bounded coefficients supported on $(d,N)=1$ and $d\le Q\le N^{3/5}$.
+\end{lemma}
+\begin{proof}
+All short slots have scale below \(x^{3\delta}\). Their product \(M\ll x^{36\delta+o(1)}\), since there are at most 12 slots. The remaining slots have scale greater than \(x^{1/3+\delta/4}\), are ordinary 1 or log slots (Möbius slots are at most \(x^{1/3+o(1)}\)), and there are at most two and at least one. Expand roughness on the long slots via the upper Brun polynomial of Lemma~\ref{lem:rough-sw}. Its error is supported on an exceptional set of complete products of size \(O_A(x\log^{-A}x)\), because each long scale is a positive power and the factorial bound applies; the polynomial is divisor-bounded. The exceptional-set estimate handles the error without multiplying signed lower polynomials.
+
+The one-long-variable estimate follows from counting a single congruence class in an interval with error $O(1)$ and using inclusion-exclusion for the coprime mean, with error at most $\tau(d)/\varphi(d)$. The logarithmic weight, when present, costs at most a logarithmic factor by partial summation; the same applies to the log weights in the two-variable estimate. For two long variables, Lemma~\ref{lem:completed-intervals} applies after fixing the short slots and the roughness-expansion divisors. The number of short-slot tuples is $O(Mx^{o(1)})$, and at most $y$ or $y^2$ divisors occur. If the fixed product is not coprime to $d$ both terms vanish; otherwise it can be inverted modulo $d$. Summing over $d\le Q$ gives $O(MyQx^{o(1)})$ and $O(My^2Q^{3/2}x^{o(1)})$, respectively, since fixed divisor powers and logarithms are $x^{o(1)}$. Inserting $M\ll x^{36\delta+o(1)}$ and $Q\le x^{3/5+o(1)}$ yields exponents $3/5+36\delta+o(1)$ and $9/10+36\delta+o(1)$, both strictly below 1. The roughness-expansion exceptional sets cost arbitrary logarithmic saving by Lemma~\ref{lem:exceptional-values}.
+\end{proof}
+
+\subsection{Combination of the distribution estimates}
+For designated classical below-half terms on the original prime sequence, ordinary Bombieri--Vinogradov controls the bounded sieve coefficients directly. For the convolution construction, sum the signed estimates over the retained exponent boxes and their dyadic pieces, then remove repeated coarse primes. With the auxiliary parameters fixed and \(A\) arbitrary, the resulting estimate for each of the two bounding coefficients is
+\begin{equation}\label{eq:signed-distribution-estimate}
+ S_{\rho^\pm}(\mathcal C)=\sum_d\rho^\pm(d)\frac{X_d(\mathcal C)}{\varphi(d)}
+ +O_A(x\log^{-A}x)
+ +O\bigl(N^{1-\xi}\log N+QN^{-\xi}\bigr),
+ \qquad Q\le N^{3/5}.
+\end{equation}
+The constants may depend on the fixed construction parameters. The pointwise inequalities and one-sided density comparison transfer these bounds to the original marked count.
+
+For precision about the sum over product boxes, let their number be $O((\log N)^C)$, with fixed $C$. At every fixed choice of construction parameters the implied coefficient bound is independent of $N$. The number of coarse labelled cells depends on $R$ and $\omega$ only; the dyadic splitting contributes at most a fixed power of $\log N$. Choose the logarithmic accuracy in Proposition~5.2 and in Lemma~\ref{lem:exceptional-values} larger than $C+3$ plus the total of these fixed logarithmic losses. The sum of the analytic errors over the original boxes is then $o(N/\log^2 N)$; the repetition errors have a fixed power saving because $\xi$ is fixed. Both are $o(H_N)$ since $C(N)\gg1$. The below-half terms require no factorization condition, but their physical level must be bounded away from $1/2$ before applying Bombieri--Vinogradov. The ordinary sum of absolute discrepancies suffices for the bounded sieve coefficients used in these below-half terms.
+
+\subsection{The resulting marked bound}\label{the-resulting-marked-bound}
+
+\begin{lemma}[Marked sieve transfer]\label{lem:marked-transfer}
+Take a Cartesian prime tuple box \(\mathcal C\) as in Section~\ref{realizing-the-coefficients}, at scale \(N/(\log N)^B\ll x\ll N\). Let \(\mathcal D\) be a compact piecewise-affine domain of \(r\) marked exponents \(t_1>\cdots>t_r\). Let \(z=z(\boldsymbol t)\) be a fixed piecewise-affine residual cutoff exponent, constant at an unmarked root. The marked exponents and \(z\) are at least \(h>0\). For \(r>0\) require \(z\le t_r\).
+
+On each compact piece away from the activation walls, the piecewise-affine cap \(T<3/5\) must admit physical levels arbitrarily close to \(T\) from below that satisfy the factorization and marked square conditions of Sections~\ref{modulus-factorization} and~\ref{realizing-the-coefficients} with strict margins. The designated below-half terms on the original prime sequence may use Bombieri--Vinogradov. For an upper bound across activation walls, assume a valid fallback level on the excluded strips.
+
+Write \(s=(T-\sum_i t_i)/z\). On an upper-bound domain require \(s>1\). On a lower-bound domain use zero where \(s\le2\). The normalized coefficients in the two directions are
+\begin{equation}
+ I^+=4\int_{\mathcal D}\frac{\mathcal F(s)}{z\prod_i t_i}\,d\boldsymbol t,
+ \qquad
+ I^-=4\int_{\mathcal D}\frac{\fcal(s)}{z\prod_i t_i}\,d\boldsymbol t ,
+ \label{eq:marked-density}
+\end{equation}
+using the integral for the desired direction. For an unmarked root they are \(4\mathcal F(T/z)/z\) and \(4\fcal(T/z)/z\).
+
+For every \(\eta>0\), the upper bound is \((I^++\eta+o(1))C(N)X/\log N\) and the lower bound is \((I^--\eta-o(1))C(N)X/\log N\), each with an additive error whose absolute values sum to \(o(H_N)\) over any polylogarithmic collection of such boxes. The \(o(1)\) is uniform in the boxes for the fixed domain and parameters.
+\end{lemma}
+
+\begin{proof}
+Replace the exact coprime mean by \(X/\varphi(d)\) in the signed estimates for the bounding polynomials. For the squarefree coefficients this costs
+\begin{equation}
+ \sum_d\frac{|\rho^\pm(d)|}{\varphi(d)}|X-X_d|
+ \ll X\,N^{-\kappa}\log N.
+\end{equation}
+Indeed, sum first over original tuples and each of their primes \(p\ge N^\kappa\), and use \(\sum_{p\mid d,d\le Q}1/\varphi(d)\ll (\log Q)/(p-1)\). The coefficients are bounded with all construction parameters fixed. The signed progression errors, the repeated-prime errors, and the mean replacement errors sum to \(o(H_N)\) after choosing \(A\) sufficiently large. Here \(x\ll N\), the number of boxes is polylogarithmic, and \(X\ll N\) by bounded tuple multiplicity.
+
+For each marked tuple, the ordinary sieve bound and \eqref{eq:projection-comparison} bound the projected density above by \(V_N(N^z)(F(s_{\mathrm{phys}})+o(1))\) or below by \(V_N(N^z)(f(s_{\mathrm{phys}})-o(1))\), where \(s_{\mathrm{phys}}\) uses the physical level. Multiply by \(\prod_i g_N(\ell_i)\) and sum over the marks. The main-density errors of Lemmas~\ref{lem:box-realization} and~\ref{lem:restoration} are, in units \(C(N)/\log N\),
+\begin{equation}
+ O_h\!\bigl(\xi^{-2}e^{-\epsilon_0/\xi}\bigr)
+ +O_{h,\xi}(\omega)+o(1).
+\end{equation}
+With the physical level margins fixed, choose \(\delta\), then \(\epsilon_0\), then \(\xi\), then \(\omega\) as in the construction. Choose \(\xi\) and then \(\omega\) sufficiently small for the desired density tolerance. The conversion from \(\log_x\) to \(\log_N\) changes the exponents by \(o(1)\) uniformly, since \(\log x=\log N+O(\log\log N)\). Strict margins absorb this change.
+
+On fixed positive exponent intervals, Mertens' theorem gives the limiting reciprocal prime measure \(dt/t\) for each marked slot. Primes dividing \(N\) with exponent at least \(h\) contribute reciprocal mass \(O_h(N^{-h})\). The factor \(4\) follows from \(V_N(N^z)\sim 2e^{-\gamma}C(N)/(z\log N)\) and the normalization of \(F,f\). On compact strict pieces, continuity allows the physical caps to approach \(T\). The strips removed at activation walls tend to zero reciprocal mass. On these strips the upper sieve parameters are at least \(1\), and the integrands remain bounded because \(z\) and the marked exponents are at least \(h\). Use zero on excluded lower strips and the valid fallback levels on upper strips. The level margins, strip widths and density errors can be chosen within the tolerance \(\eta\) before taking \(N\to\infty\). In Section~\ref{four-mark-upper-bound-for-positive-prime-products} the further limit \(h\downarrow0\) follows from the tail estimate there. Apply the pointwise bounds for \(S_{\mathrm{mark}}(\mathcal C)\).
+\end{proof}
+
+\paragraph{The product boundary.}
+Partition the original prime intervals into disjoint half-open intervals of endpoint ratio at most \(1+\upsilon\), with \(0<\upsilon<1/10\) fixed. Take the inner cover consisting of Cartesian boxes wholly below \(m=N\), and the outer cover consisting of boxes meeting \(m<N\). A box in their difference lies in
+\begin{equation}\label{eq:product-boundary-shell}
+ N(1+\upsilon)^{-k}\le m\le N(1+\upsilon)^k .
+\end{equation}
+The shell \eqref{eq:product-boundary-shell} contains \(O_{\kappa,k}(\upsilon N/\log N)+o_{\kappa,k,\upsilon}(N/\log N)\) tuples. Indeed, for each product \(P\) of the first \(k-1\) primes, the last prime lies in an interval of length \(O_k(\upsilon N/P)\) with endpoints comparable to \(N/P\). If the interval meets the last prime range then \(N/P\gg N^\kappa\). The prime number theorem, uniformly for these endpoints, gives the same estimate for the number of choices after division by \(\log N\). Summing uses \(\sum_{N^\kappa\le p\ll N}1/p\ll_\kappa1\) in each of the first \(k-1\) slots.
+
+The sieve indicators on a Cartesian box can be evaluated at \(N-m\) using divisibility in \(\mathbb Z\). The pointwise Rosser inequalities extend to these arguments. At \(m=N\), the total contribution to either bounding polynomial is \(O(Q)\), since the number of labelled tuples of a fixed product and the coefficients are bounded. This is \(o(H_N)\). For each of the other boundary boxes, apply the upper estimate of Lemma~\ref{lem:marked-transfer}, using its upper fallback when needed. For a lower count one retains the inner cover. Within each Cartesian estimate the progression sum, its coprime mean and both bounding polynomials use that same Cartesian family. The marked count on the family \eqref{eq:original-product-box} lies between the corresponding counts on the two covers. For fixed \(\upsilon\) the number of boxes is polylogarithmic in \(N\), and the upper contribution of the difference of the covers is \(O_{h,\kappa,k}(\upsilon H_N)+o(H_N)\) on fixed positive cutoff domains. Let \(N\to\infty\) first and then \(\upsilon\downarrow0\).
+
+For the applications below, discard products \(m\le N/(\log N)^B\) with \(B>3\). Their total mass is \(o(H_N)\) by bounded tuple multiplicity. On the original prime sequence discard the same small range and the \(O(\log N)\) prime divisors of \(N\). Each original integer admits only a bounded number of marked tuples since the marked exponents are at least \(h\).
+
+
+
+\section{Four-mark upper bound for positive prime products}\label{four-mark-upper-bound-for-positive-prime-products}
+
+Put \(\rho=19/96\), \(\mu=25/128\), \(\Theta=299/500\). Define \begin{equation}
+T_3(t_1,t_2,t_3)=\begin{cases}V(t_1,t_2,t_3),&t_1\le\mu,\\v(t_1),&t_1>\mu.\end{cases}
+\end{equation}
+
+\Needspace{13\baselineskip}
+\begin{proposition}\label{prop:upper}
+Let \(X\) count the tuples in a product box as in Section~\ref{distribution-transfer-for-actual-marked-coefficients}, with products \(m<N\). The number of these tuples for which \(N-m\) is prime is at most
+\[
+(K+o(1))\frac{C(N)X}{\log N}+\varepsilon_{\mathrm{box}}(N),
+\qquad K=6.78273257,
+\]
+where the absolute errors \(\lvert\varepsilon_{\mathrm{box}}(N)\rvert\) sum to \(o(H_N)\) over a polylogarithmic collection of boxes. The same coefficient bounds the nonnegative weighted product families of Section~\ref{geometric-mass-and-correction}.
+\end{proposition}
+\begin{proof} For a product box, the upper bound for the number of prime values of \(N-m\) comes from sifting to \(N^\rho\) (first take \(\rho'<\rho\) and then let \(\rho'\uparrow\rho\)). The contribution of positive primes smaller than this cutoff is \(O(N^\rho)\) times the bounded tuple multiplicity. For fixed \(h>0\), three applications of Buchstab's identity \cite{buchstab} give \begin{equation}
+S(\rho')=S(h)-\sum_{h\le t_1<\rho'}S_{\ell_1}(h)+\sum_{h\le t_2<t_1<\rho'}S_{\ell_1\ell_2}(h)-\sum_{h\le t_3<t_2<t_1<\rho'}S_{\ell_1\ell_2\ell_3}(t_3).
+\end{equation} Cutoffs in this notation are logarithmic exponents. Use an upper at the unmarked \(h\) with total level 0.49 (for sufficiently small \(h\), all its coarse prime exponents are below \(h\), so \(v(t_1)\ge 1/2\); apply Proposition 6.1 at level \(1/2\) to its rank-at-least-three support, which lies strictly below that level), lower at the one-mark \(h\) with cap \(v(t_1)\), upper at the two-mark \(h\) with the same cap, and lower at the three-mark cutoff \(t_3\) with cap \(T_3\) or zero if its residual parameter is at most 2. Here \(v(t_1)\ge3t_1\) on \((0,\rho]\) and \(v(t_1)-2t_1\ge\rho\). Thus the first two mark squares hold strictly on \(t_1<\rho\), the third square whenever the three-mark lower is positive, and all remaining squares follow from the ordinary residual Rosser tests. The bounds \eqref{eq:marked-density} apply, including the low ranks dealt with in Section~\ref{distribution-transfer-for-actual-marked-coefficients}.
+
+For fixed residual cap \(R\) the differential equations imply the exact identities \begin{equation}
+\frac{d}{du}\frac{\mathcal F(R/u)}u=-\frac{\fcal(R/u-1)}{u^2}\ (R/u>1),\qquad
+\frac{d}{du}\frac{\fcal(R/u)}u=-\frac{\mathcal F(R/u-1)}{u^2}\ (R/u>2).
+\label{eq:buchstab-differential}
+\end{equation} Evaluate the corresponding numerical expansion at the reference cap \(\Theta\). Since \(\Theta>3\rho\), \eqref{eq:buchstab-differential} applies to the reference expansions through two marks, and their combination is exactly \(4\mathcal F(\Theta/\rho')/\rho'\). At each of the first three small-cutoff terms actual and reference residual exponents are bounded below uniformly by a positive constant. Their density differences tend to zero as \(h\downarrow0\), since \(\mathcal F,\fcal=1+O(e^{-s})\); the factors \(h^{-1}\log^2(\rho/h)\) are harmless. The remaining comparison yields \begin{equation}
+U_* = \frac4\rho\mathcal F(\Theta/\rho)+4\int_{0<t_3<t_2<t_1<\rho}\frac{\fcal((\Theta-P_3)/t_3)-\fcal((T_3-P_3)/t_3)}{t_1t_2t_3^2}\,d\boldsymbol t,
+\label{eq:four-mark-base}
+\end{equation} where \(P_j=t_1+\cdots+t_j\) denotes a partial sum of exponents, distinct from the sieve counts \(S_j\). This is an upper bound, not the density of an assumed exactly evaluated adaptive sieve tree.
+
+Next improve the negative three-mark term. Wherever \(T_3>P_2+3t_3\), expand this term by Buchstab from \(t_3\) down to \(h\), using a lower at the small cutoff and uppers for its fourth children. The default fourth level is \(T_3\), which is legal because \(P_3+2t_4\le P_2+3t_3<T_3\). All remaining squares follow from their residual upper weights. Formula \eqref{eq:buchstab-differential} restores precisely the original lower density at the default level. On the disjoint four-coordinate boxes selected by \texttt{four\_endpoint.py} (mesh 1000), the first three coordinates have upper endpoint \(\le\mu\), \(T_3\) has a strict lower enclosure above \(P_2+3t_3\), and a subset containing slot 4 gives a constant lower endpoint of \(v(s_I)\) strictly above the upper enclosure of \(T_3\), satisfying every complement square. The actual fourth cap may be taken arbitrarily close to this endpoint from below; Section~\ref{modulus-factorization} supplies factorization. All full-square tests are inherited as shown above. On all other fourth children keep the default level; on three-mark regions with zero lower density keep the zero lower bound. The improvement is the integral over the union \(\mathcal C_4\) of the selected boxes of \begin{equation}
+G_4=4\int_{\mathcal C_4}\frac{\mathcal F((T_3-P_4)/t_4)-\mathcal F((T_4-P_4)/t_4)}{t_1t_2t_3t_4^2}\,d\boldsymbol t.
+\label{eq:fourth-mark-gain}
+\end{equation} Evaluating \eqref{eq:buchstab-differential} at the default level in this expansion gives the difference in \eqref{eq:fourth-mark-gain}.
+
+All selected boxes have strictly positive cutoff; take \(h\) smaller than the smallest one. On the positive lower domain one may restrict to a compact subdomain with strict slack, keeping the unexpanded lower on its complement, and then tend to the full domain. The tail of \eqref{eq:four-mark-base} is integrable: with \(D(s)=\mathcal F(s)-\fcal(s)\), \(D'\le-2D/s\) for \(s\ge3\), so \(D(s)\le100D(10)/s^2\) for \(s\ge10\). Since \(T_3-P_2\ge\rho\), the part with \(t_3<h_1=1/100\) is bounded by \begin{equation}
+\frac{200D(10)h_1}{(\rho-h_1)^2}\left(\log^2(\rho/h_1)+2\log(\rho/h_1)+2\right).
+\end{equation} The directed sieve-function tables of Section~\ref{numerical-certificate-methodology-and-final-comparison} give \(D(10)\le 607699/10^{14}=6.07699\times10^{-9}\) in \texttt{base.py}, by subtracting the lower endpoint for \(\fcal(10)\) from the upper endpoint for \(\mathcal F(10)\). The tail estimate also justifies the outer limit \(\rho'\uparrow\rho\). The numerical certificates give \begin{equation}
+U_*\le\frac{287597313627080056845369}{42220962575000000000000},\qquad G_4\ge\frac{14492987501}{500000000000}.
+\end{equation} Their difference is \(<6.78273257=:K\). The positive gap to $K$ absorbs the approximation errors, which can be chosen arbitrarily small in Section~\ref{distribution-transfer-for-actual-marked-coefficients}. Therefore every product box as in Section~\ref{distribution-transfer-for-actual-marked-coefficients} satisfies the prime-remainder upper bound with coefficient \(K\), up to the summed negligible errors. The same holds for the finite-rank product regions of Section~\ref{geometric-mass-and-correction}, by the geometric transfer there.\end{proof}
+
+\section{A modified Chen weight and its signed sum}\label{positive-terms-of-a-modified-chen-weight}
+
+Fix the exact exponents \begin{equation}
+\alpha=9/100,\quad\beta=31/200,\quad d_0=25/128,\quad\sigma=29/125,\quad\tau=29/100.
+\end{equation} On the squarefree \(N^\alpha\)-rough integers \(m=N-p\ge2\), let \(r,d,s,t\) be the numbers of prime factors below \(N^\beta,N^{d_0},N^\sigma,N^\tau\), respectively. Write \begin{equation}\label{eq:chen-weight}
+W=6+1_{r=0}-2t-d-s+r(d+s-r-1)+\binom{d-r}{2},\qquad E=1_{\Omega(m)\ge3}\max(W,0).
+\end{equation} Outside this family put \(W=E=0\). \begin{lemma}\label{lem:weight} The weight satisfies \(W-E\le 7\mathbf1_{\Omega(m)\le2}\).\end{lemma}
+\begin{proof} For \(\Omega\ge3\), \(W-E\le0\). For \(\Omega\le2\), check \(r=0,1,2\): when \(r=0\) the extra binomial is zero except when both factors are in \([\beta,d_0)\), in which case \(W=0\); otherwise \(W\le7\). For \(r=1\), \(W=4-2t\le2\), and \(r=2\) gives 0. Thus \(W-E\le7\cdot1_{\Omega\le2}\) pointwise.\end{proof} All ranks are at most 11 and weights bounded. Square factors above \(N^\alpha\) cost \(O(N^{1-\alpha})\), and prime divisors of \(N\) as original primes cost \(O(\log N)\). The possible value \(m=1\) costs \(O(1)\).
+
+For a squarefree rough integer, let \(A,B,C,D_*,E_*\) denote the five disjoint prime-exponent classes in Section~\ref{geometric-mass-and-correction}, and let \(v_1,\ldots,v_5\) denote their occupation counts. Then \(r=v_1\), \(d=v_1+v_2\), \(s=v_1+v_2+v_3\) and \(t=v_1+v_2+v_3+v_4\). In particular the added term \(\binom{d-r}{2}\) is exactly the number of unordered pairs in class \(B\). The quadratic term is therefore included in both the marked positive contribution and the high-rank correction.
+
+On \(\mathcal A=\{N-p:p<N, p\text{ prime},p\nmid N\}\), define unmarked \(S_1,S_2\) at cutoffs \(\alpha,\beta\), respectively; all other terms are at cutoff \(\alpha\). Define single marked \(S_3,S_4,S_5,S_6,S_7\) by exponent ranges \([\alpha,d_0),[d_0,1/4),[1/4,57/224),[57/224,\tau),[d_0,\sigma)\). Define pair terms \(S_8,S_9,S_{10},S_{BB}\) on \(A\times A,B\times A,C\times A,B\times B\) respectively, where \(A=[\alpha,\beta),B=[\beta,d_0),C=[d_0,\sigma)\); equal-interval pairs are strictly ordered and counted once. More explicitly, for a prime tuple \(\boldsymbol\ell\) of the prescribed type, let \begin{equation}
+S(\mathcal A_{\boldsymbol\ell},N^z)=\#\{m\in\mathcal A:(m,P_N(N^z))=1,\ \prod_i\ell_i\mid m\}.
+\end{equation} Each marked \(S_j\) is the sum of this expression over the specified tuple class at \(z=\alpha\), with the empty tuple for the unmarked terms and \(z=\beta\) for \(S_2\). Repeated prime factors can be excluded at cost \(o(H_N)\), since the weight and the number of admissible marks per integer are bounded. Expanding \(r(d+s-r-1)=r(r-1)+2r(d-r)+r(s-d)\) and \(-2t-d-s=-4d-2(t-d)-(s-d)\) gives \begin{equation}
+\begin{aligned}D_{1,2}(N)\ge\frac17\bigl(&6S_1+S_2-4S_3-2S_4-2S_5-2S_6-S_7\\ &+2S_8+2S_9+S_{10}+S_{BB}\bigr)\\ &-\tfrac17\sum_p E(N-p)+o(H_N).\end{aligned}
+\label{eq:weighted-chen-reduction}
+\end{equation}
+
+We now give the one-sided integral bounds for the terms in \eqref{eq:weighted-chen-reduction}. The levels are the limiting ones from Section~\ref{distribution-transfer-for-actual-marked-coefficients}. Since \(|\mathcal A|\sim N/\log N\), the bounds are expressed in units of \(H_N\).
+
+\textbf{Unmarked terms.} Put \(h=1/500,T_0=0.49\). For \(t_1\le\beta\), use \begin{equation}
+\begin{aligned}T_1(t_1)&=\max(v(t_1),w(t_1,t_1,t_1)),\\ T_2&=\max(T_1(t_1),v(t_2),v(t_1+t_2),w(t_1,t_2,t_2)),\\ T_3&=V(t_1,t_2,t_3).\end{aligned}
+\end{equation} For actual residual primes, the second/third coordinates are no larger than the replacements in the \(w\) formula; monotonicity in those two arguments and the fixed first-argument threshold show these are inherited legal caps. \(T_3\ge T_2\ge T_1\). The three-variable hypothesis \(t_1<\mu\) holds. Below-half initial cap is classical BV; low ranks as in Section~\ref{modulus-factorization}. To obtain a lower at \(z=\alpha,\beta\), apply Buchstab to the root with cutoff \(h\), then expand the first upper marked child to \(h\), then the second lower child to \(h\) only when its parameter is positive. Formula \eqref{eq:buchstab-differential} gives the lower \begin{equation}
+\frac4z\fcal(T_0/z)+g_1(z)+g_2(z)+g_3(z),
+\end{equation}
+For \(j=1,2,3\), let \(\mathcal D_j(z)=\{h\le t_j<\cdots<t_1<z\}\) and write \(d\mathbf t=dt_1\cdots dt_j\) on this domain. For \(j=2,3\), let \(\mathcal D_j^+(z)=\mathcal D_j(z)\cap\{T_2>P_2+2t_2\}\), where the second lower term is positive. The three gains are
+\begin{subequations}\label{eq:unmarked-gains}
+\begin{align}
+g_1(z)&=4\int_{\mathcal D_1(z)}
+\frac{\mathcal F((T_0-t_1)/t_1)-\mathcal F((T_1-t_1)/t_1)}{t_1^2}\,d\mathbf t,\\
+g_2(z)&=4\int_{\mathcal D_2^+(z)}
+\frac{\fcal((T_2-P_2)/t_2)-\fcal((T_1-P_2)/t_2)}{t_1t_2^2}\,d\mathbf t,\\
+g_3(z)&=4\int_{\mathcal D_3^+(z)}
+\frac{\mathcal F((T_2-P_3)/t_3)-\mathcal F((T_3-P_3)/t_3)}{t_1t_2t_3^2}\,d\mathbf t.
+\end{align}
+\end{subequations} At the first upper child, \(T_1-t_1>t_1\); at positive second lower, \(T_2>t_1+3t_2\); at third upper, \(t_1+t_2+2t_3\le t_1+3t_2<T_2\le T_3\). Earlier squares are inherited. For an inactive lower use zero; all positive children of an expanded branch are included even if no improvement is selected. Reference \(T_0>3\beta\), so the first identity also has legal arguments. The program \texttt{root.py} counts only contained boxes satisfying strictly positive improvement and (where needed) positive lower conditions; these are lower bounds for the integrals, so omitted equal-index or boundary boxes are harmless.
+
+\textbf{Single marks.} For \(u\) in its indicated interval, take \(T(u)=\max(v(u),1/2)\) if this exceeds \(2u\), otherwise \(1/2\). Interpret the half-level choice by BV with arbitrarily small slack. All residual upper parameters exceed 1. The marked square and residual square conditions are valid on the above-half choices, and BV controls the other choices without any complete-square requirement. The upper integral is \begin{equation}
+(4/\alpha)\int\mathcal F((T(u)-u)/\alpha)\,du/u.
+\end{equation} For \(S_3\) improve the upper by expanding from \(\alpha\) to \(h\), with second lower cap \(\max(v(t_1),v(t_2),v(t_1+t_2),w(t_1,t_2,t_2))\) in place of \(v(t_1)\). Use the default level on all unselected regions. The certificate uses only boxes with \(v(t_1)>t_1+3\alpha\), and \(t_1<d_0\), so the second lower and all square conditions are legal. The upper saving is the integral of the difference of \(\fcal\) at the new/old residual levels over \(h\le t_2<\alpha\), measure \(4dt_1dt_2/(t_1t_2^2)\), justified by \eqref{eq:buchstab-differential}. All other single marks require no improvement.
+
+\textbf{Double marks.} For \(t_1\le d_0\), put \begin{equation}
+T=\max(v(t_1),v(t_2),v(P_2),w(t_1,t_2,\alpha),w(t_1,\alpha,t_2),1/2).
+\end{equation} For \(t_1>d_0\) take \(\max(v(t_1),1/2)\). If necessary fall back to the classical half level. The third actual residual prime has exponent \(\le\alpha\), so the cap inherits the above three-variable branches. The lower integral is \begin{equation}
+(4/\alpha)\int\fcal((T-P_2)/\alpha)\,dt_1dt_2/(t_1t_2).
+\end{equation} On its positive region \(T>P_2+2\alpha\), the second square holds for \(S_8,S_9,S_{10}\) since \(t_2<\beta<2\alpha\); the first square holds since \(t_1\le\sigma<1/4\). For \(S_{BB}\), \(v(t_1)\ge3t_1\) and all square conditions hold for \(t_1<d_0\). For \(S_8,S_9\), expand the positive lower term from \(\alpha\) to \(h\), then improve the third upper from the inherited cap \(T\) to \(V(t_1,t_2,t_3)\ge T\). Since \(t_3\le\alpha\), \(P_2+2t_3<T\) on the expanded region, so all squares hold. The gain is the integral of the difference of \(\mathcal F\) at old/new levels with measure \(4dt_1dt_2dt_3/(t_1t_2t_3^2)\). Regions without improvement use the inherited cap and regions with nonpositive original lower use zero, as before. This justifies all entries of \texttt{components.py}, \texttt{pair\_gain.py}, \texttt{single\_gain.py} and \texttt{root.py} by \eqref{eq:marked-density} and exact Buchstab identities.
+
+Table~\ref{tab:components} lists the component bounds and separate gains obtained by the method of Section~\ref{numerical-certificate-methodology-and-final-comparison}.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\belowcaptionskip}{8pt}
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{One-sided bounds for the components of the signed sieve sum. Component endpoints are rounded outwards to six decimal places.}\label{tab:components}
+\begin{tabular*}{0.68\linewidth}{@{\hspace{11pt}\extracolsep{\fill}}llr@{\hspace{11pt}}}
+\toprule[0.65pt]
+\textbf{Term} & \textbf{Direction} & \textbf{Endpoint in units of }\(\boldsymbol{H_N}\) \\
+\midrule[0.35pt]
+\(S_{1}\) & lower & 12.475796 \\
+\(S_{2}\) & lower & 6.951911 \\
+\(S_{3}\) & upper & 9.699736 \\
+\(S_{4}\) & upper & 3.259341 \\
+\(S_{5}\) & upper & 0.272400 \\
+\(S_{6}\) & upper & 2.296754 \\
+\(S_{7}\) & upper & 2.207973 \\
+\(S_{8}\) & lower & 1.744428 \\
+\(S_{9}\) & lower & 1.382621 \\
+\(S_{10}\) & lower & 0.712449 \\
+\(S_{BB}\) & lower & 0.228061 \\
+\(S_{3}\) saving & lower & 0.004271 \\
+\(S_{8}\) gain & lower & 0.017663 \\
+\(S_{9}\) gain & lower & 0.005986 \\
+\midrule[0.35pt]
+\(L\) (signed sum) & lower & 5.20025515 \\
+\bottomrule[0.65pt]
+\end{tabular*}\par\medskip
+\begin{minipage}{0.87\linewidth}
+For \eqref{eq:weighted-chen-reduction}, subtract the saving from the upper bound on \(S_3\) and add the respective gains to the lower bounds on \(S_8\) and \(S_9\). The row for \(L\) includes the factor \(1/7\) and uses the full rational endpoints.
+\end{minipage}
+\end{table}
+
+\Needspace{10\baselineskip}
+\section{Geometric mass and correction}\label{geometric-mass-and-correction}
+
+For a fixed rank \(k\) with every prime \(\ge N^\kappa\), consider coordinates \(t_i=\log_N p_i\), \(y=\prod p_i/N\). The tuple counting measure divided by \(N/\log N\) converges on bounded piecewise-constant occupation regions to \begin{equation}
+\frac{dt_1\cdots dt_{k-1}\,dy}{t_1\cdots t_{k-1}(1-\sum_{i<k}t_i)},\quad t_k=1-\sum_{i<k}t_i,\quad 0<y\le1.
+\end{equation} To prove this limit, first restrict to \(y\ge\eta>0\). Fix the first \(k-1\) primes and write \(P\) for their product. The prime number theorem counts the last prime in a radial interval \([aN/P,cN/P]\) as \((1+o(1))(c-a)N/(P\log(N/P))\) uniformly on compact positive exponent regions. Mertens on the other variables gives the integral for rectangles and hence regions with boundary of measure zero. The portion \(y<\eta\) has at most \(O_\kappa(\eta N/\log N)\) tuples: bound the last prime count by \(O(\eta N/(P\log N))\) if its permissible interval is nonempty, then sum reciprocal primes over the fixed positive exponent ranges. Send \(\eta\downarrow0\). Repeated original primes have \(O(N^{1-\kappa})\) integer mass times fixed multiplicity and are negligible.
+
+Apply the product upper bound on the outer Cartesian cover. The product boundary is treated as above. The other boundary boxes have vanishing normalized mass by the tuple measure formula. There are finitely many occupation cases, and the density tolerance in \eqref{eq:marked-density} is chosen before taking \(N\to\infty\). Summing over the cases gives the weighted product estimate with \(K=6.78273257\).
+
+Let the occupation vector be \(v=(v_1,\ldots,v_5)\), with intervals \([\alpha,\beta),[\beta,d_0),[d_0,\sigma),[\sigma,\tau),[\tau,1]\). For \(k=\sum v_i\ge3\), define the simplex region \(\mathcal R_v\) by the indicated fixed allocation of its labelled coordinates to intervals, with \(t_k=1-\sum_{i<k}t_i\). There are \(\prod v_i!\) orderings within the fixed allocation for each squarefree product. Thus the correction mass is \begin{equation}\label{eq:high-rank-mass}
+J=\sum_{k=3}^{11}\sum_{\sum v_i=k}\frac{\max(W(v),0)}{7\prod v_i!}\int_{\mathcal R_v}\frac{dt_1\cdots dt_{k-1}}{t_1\cdots t_k}.
+\end{equation} Applying the product upper bound to \eqref{eq:high-rank-mass} gives \(\limsup \sum_p E(N-p)/(7H_N)\le KJ\).
+
+\Needspace{4\baselineskip}
+The program \texttt{correction.py} supplies the enclosure
+\begin{equation}\label{eq:correction-certificate}
+ J\le\frac{396966088350619}{838252800000000}<0.473563690.
+\end{equation}
+
+For bad semiprimes, restricting products to \(rq\ge N/(\log N)^B\) implies \(r,q\ge N^{\kappa}\) for fixed positive \(\kappa<b/(1+b)\); smaller products contribute \(o(H_N)\). The geometric mass is exactly \begin{equation}\label{eq:excluded-semiprime-mass}
+\int_{b/(1+b)}^{1/2}\frac{dt}{t(1-t)}=\log(1/b),
+\end{equation} since \(t_r+t_q=1\) in the limit and \(bt_q<t_r\le t_q\). Hence \(\limsup B_b(N)/H_N\le K\log(1/b)\).
+
+\section{Directed numerical bounds}\label{numerical-certificate-methodology-and-final-comparison}
+
+The supplementary archive includes seven certificate generators and their transcripts. From the root of the extracted archive, the following command regenerates the transcripts and verifies the V8 bounds with Python and NumPy installed.
+\begin{quote}
+\verb|cd supplement && bash run_all.sh && python verify_refined.py|
+\end{quote}
+The regeneration script also runs the V6 comparison. The final verifier checks the directed endpoints, both count bounds in Theorem~\ref{thm:main}, and the cutoff bracket by exact rational arithmetic. It can also be run directly on the supplied transcripts. Table~\ref{tab:code-map} lists the programs and their outputs.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\belowcaptionskip}{8pt}
+\renewcommand{\arraystretch}{1.08}
+\caption{Correspondence between analytical bounds and the numerical certificate programs.}\label{tab:code-map}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
+\toprule[0.65pt]
+\textbf{Quantity} & \textbf{Program (region grid $M$)} & \textbf{Computational entry points and output}\\
+\midrule[0.35pt]
+$S_1,S_2$; $g_1,g_2,g_3$ & \texttt{root.py} (4000) & \texttt{level1}, \texttt{level2}, \texttt{level3}; module-level gain sums\\
+$S_3$--$S_{10}$, $S_{BB}$ & \texttt{components.py} (32000) & \texttt{step}, \texttt{v}, \texttt{lower\_T\_pair}; component loops\\
+$S_3$ saving & \texttt{single\_gain.py} (5000) & \texttt{v}; \texttt{segments} and derivative-gain loop\\
+$S_8,S_9$ gains & \texttt{pair\_gain.py} (2400) & \texttt{v}, \texttt{levels}, \texttt{base}; derivative-gain loops\\
+$U_*$ in \eqref{eq:four-mark-base} & \texttt{base.py} (4800) & \texttt{step}, \texttt{lev}; compact integral, initial term and tail\\
+$G_4$ & \texttt{four\_endpoint.py} (1000) & \texttt{step}, \texttt{v}, \texttt{level}; fourth-mark gain loop\\
+$J$ & \texttt{correction.py} (32000) & \texttt{poly}, \texttt{euler}, \texttt{comps}; weighted simplex sum (\texttt{upper} mode)\\
+V6 scalar comparison & \texttt{verify.py} & Original comparison run by \texttt{run\_all.sh}\\
+V8 bounds and cutoff & \texttt{verify\_refined.py} & Full rational endpoints and final directed comparisons\\
+\bottomrule[0.65pt]
+\end{tabular}\par\medskip
+\begin{minipage}{0.94\linewidth}
+The region grid has cell width \(1/M\). In the sieve-function tables, \(1/P\) is the grid step in the argument \(s\).
+\end{minipage}
+\end{table}
+
+For the sieve function enclosures, set \(A(s)=s\mathcal F(s),B(s)=s\fcal(s)\). Initial values are exactly 1 and 0 on their respective initial intervals, with derivative equations \(A'=\fcal(s-1)\), \(B'=\mathcal F(s-1)\). The tables use either monotone endpoint rectangles or trapezoids with directed rounding. On each smooth unit branch \(|\mathcal F'|,|\fcal'|\le1\) from the equations and monotonicity, and differentiating gives \(|\mathcal F''|,|\fcal''|\le3\). Each unit branch is aligned with the grid, so the trapezoid error on a step of width \(1/P\) is at most \(1/(4P^3)\). If an argument exceeds the table range, the lower value of \(\fcal\) at the last entry and upper value of \(\mathcal F\) there bound both functions. All divisions and enclosures use exact integer/rational arithmetic, including the outward rounding of nonintegral single-mark interval endpoints.
+
+For differences, put \(Q_F=-s^2\mathcal F'(s)\), \(Q_f=s^2\fcal'(s)\). On the positive domains they are nonnegative and nonincreasing, as \(Q_F'=-s\fcal'(s-1)\), \(Q_f'=s\mathcal F'(s-1)\). Consequently for fixed caps \(L\le M\) the difference \(\mathcal F((L-S)/u)-\mathcal F((M-S)/u)\) is increasing in \(S,u\) on the legal region; a lower bound is obtained using upper old cap, lower new cap, and smallest \(S,u\). For \(\fcal((M-S)/u)-\fcal((L-S)/u)\), the difference is increasing in either coordinate when both parameters exceed 2 and decreasing when the old parameter is below 2. Thus its minimum on a box is attained at a vertex; for an upper bound also include the kink where the old parameter equals 2. This proves the endpoint choices in \texttt{root.py}, \texttt{base.py}, and \texttt{four\_endpoint.py} (for the shifted argument \((L-S)/u-1\) in the triple integral, replace \(s\) by \(s+1\) in the derivative with respect to \(u\); the monotonic conclusions remain true). In \texttt{base.py}, for a crossing box with old cap lower bound \(B\), sum of first two coordinates at most \(S_{\max}\), and last coordinate at least \(z\), the kink occurs at \(u=(B-S)/3\ge\max(z,(B-S_{\max})/3)\); the upper value \(\fcal(2+(\Theta-B)/u)\) is then bounded at the least possible \(u\). The initial reference term in \eqref{eq:four-mark-base} uses \(\fcal(s-1)\le(s-3)/2\) for \(3\le s\le4\), giving \(4/\Theta\,(1+(\Theta/\rho-3)^2/4)\). The tail uses \(\log(\rho/0.01)<3\) and the directed enclosure for \(D(10)\) stated in Section~\ref{four-mark-upper-bound-for-positive-prime-products}.
+
+The derivative-gain scripts integrate on the contained subintervals of the cap range after replacing \(S\) and last coordinate by their lower endpoints. For pair gains, valid lower bounds for \(Q_F\) on \([1,3],[3,13/4],[13/4,7/2],[7/2,15/4],[15/4,4]\) are \(1,23/36,3/10,2/11,1/15\). They follow from \(Q_F(s)\ge1-s\log(s-2)/(s-1)\) for \(3\le s\le4\) and the elementary log upper bounds \(0.25,\ 0.5,\ 0.6,\ 0.7\) at the respective endpoints (e.g.~exponential series). For the single gain use lower endpoints of \(Q_f(s)=s\mathcal F(s-1)-s\fcal(s)\) at the right ends of quarter-step intervals. Substituting \(R=T-S\), a derivative gain integrates \(Q(R/u)/R^2\) in \(R\) against \(4/\prod t_i\). Each segment is thus bounded by the rational \(q(1/R_l-1/R_u)\) times its positive prime-density measure. Other regions are omitted only from nonnegative gains. Upper integrals cover the whole domain. Equal-bin ordering factors (1/2 or 1/6 for repeated indices) give the exact volume of the ordered part of the box by symmetry. The rational endpoints of the affine cap branches are enclosed separately before taking max/min, with strict lower activation and weak upper activation for the \(\psi\) branches.
+
+\Needspace{11\baselineskip}
+For \(J\), the grid cell \(t_i\in[a_i/M,(a_i+1)/M]\) contributes at most \(\prod M/a_i\) times its simplex slice volume. The slice has \(\sum u_i=M-\sum a_i=j\) in fractional coordinates. Eliminating \(u_k\in[0,1]\) gives \(j-1\le\sum_{i<k}u_i\le j\) in the unit \((k-1)\)-cube. By the classical Eulerian-number formula for cube slices \cite[Eq.~(1)]{cube-slices}, the measure in the first \(k-1\) original coordinates is \(\langle k-1,j-1\rangle/(M^{k-1}(k-1)!)\). \texttt{correction.py} includes all cells intersecting each interval, convolves their nonnegative reciprocal sequences with upward rounding, and multiplies by the corresponding Eulerian numbers and occupation weights. This accounts for all boundary cells and counts the entire integral, not a sample of the simplex. The convolution code checks an integer overflow bound before each NumPy convolution. The other integer arrays use scales and grids as specified in the scripts, with denominators/products within signed 64-bit ranges; scalar products in the derivative integrals are Python arbitrary-precision integers.
+
+\section{Proof of Theorem~\ref{thm:main}}
+\begin{proof}
+Using the unrounded endpoints before taking the final directed roundings gives
+\begin{equation}\label{eq:directed-endpoints}
+ L>5.20025515,\qquad J<0.473563690,\qquad U_*-G_4<6.78273257=K.
+\end{equation}
+For the ordinary Chen count, Proposition~\ref{prop:reduction} gives
+\begin{equation}
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_{1,2}(N)}{H_N}
+ \ge L-KJ>5.20025515-6.78273257\cdot 0.473563690>1.98819.
+\end{equation}
+For \(b=93241/125000\), put \(z=(1-b)/(1+b)\). The positive series with explicit upper tail gives
+\begin{equation}\label{eq:logarithm-enclosure}
+ \log(1/b)\le 2\sum_{j=0}^{7}\frac{z^{2j+1}}{2j+1}+\frac{2z^{17}}{17(1-z^2)}.
+\end{equation}
+Inserting \eqref{eq:directed-endpoints} and \eqref{eq:logarithm-enclosure} into the second inequality of \eqref{eq:counting-reduction} gives
+\begin{equation}
+ \liminf_{\substack{N\to\infty\\2\mid N}}\frac{D_b(N)}{H_N}
+ \ge L-KJ-K\log(1/b)>\frac1{400000}.
+\end{equation}
+Since \(H_N\to\infty\), there is an admissible representation for every sufficiently large even \(N\).
+\end{proof}
+
+
+The zero of the expression obtained by using the unrounded certified endpoints for \(L,J,K\) lies in \((0.745927704,0.745927705)\). The choice \(b=0.745928\) leaves the strict positive margin used above.
+
+\Needspace{13\baselineskip}
+\section*{Data and code availability}
+The Zenodo archive at \mbox{\url{https://doi.org/10.5281/zenodo.24737727}} contains the Python~3 and NumPy quadrature programs, rational transcripts, and both verifiers. Use \texttt{verify\_refined.py} to check the numerical bounds in Theorem~\ref{thm:main}. The archive README lists the regeneration commands for Section~\ref{numerical-certificate-methodology-and-final-comparison}.
+
+The main theorem of this paper has been formally verified in Lean~4 \cite{lean4} with Mathlib \cite{mathlib}, building upon well-established classical results in analytic number theory and the theory of automorphic forms, including the Kuznetsov and Petersson trace formulas \cite{iwaniec-spectral}, the Kim–Sarnak and Deligne bounds \cite{kim,deligne}, the Fourier coefficient estimates of Assing–Blomer–Li \cite{abl}, and the Mehler–Sonine integral representation \cite[Eq.~10.9.4]{dlmf}. The complete formalization, numerical certificates, and axiom dependency audit are available at \url{https://github.com/WestriverOfJLU/goldbach-1745928}.
+
+\Needspace{10\baselineskip}
+\section*{Acknowledgments}
+We thank Zhihu for providing a forum for our discussions and the many members of the online community who encouraged and supported our work. We are grateful for the assistance of the AI models used in this research and thank the teams and companies that developed them. We pay special tribute to the late Professor Jingrun Chen, whose pioneering work on the Goldbach conjecture continues to inspire us.
+
+Chaoran Duan from Nanjing University and Xidan Song from Wuhan University assisted in the writing and review of this paper.
+
+\Needspace{8\baselineskip}
+\section*{AI-use declaration}
+This research forms part of a project undertaken by contributors from the Goldbach Open Conjecture Platform and the Zhihu AI4S Community. The main mathematical ideas and proof strategy were developed by the authors. Large language models were used to assist in checking selected mathematical arguments, reproducing numerical certificates, and generating Lean formal proofs.
+
+\Needspace{14\baselineskip}\begin{thebibliography}{99}
+\raggedright
+\bibitem{chen1966} J.-R. Chen, On the representation of a large even integer as the sum of a prime and the product of at most two primes, \emph{Kexue Tongbao} (Foreign Lang. Ed.) \textbf{17} (1966), 385--386. \href{https://www.sciengine.com/doi/pdf/8663c8f4bb65481c80325a4101d215ac}{Original paper}.
+\bibitem{chen} J.-R. Chen, On the representation of a larger even integer as the sum of a prime and the product of at most two primes, \emph{Scientia Sinica} \textbf{16} (1973), 157--176.
+\bibitem{wu2004} J. Wu, Chen's double sieve, Goldbach's conjecture and the twin prime problem, \emph{Acta Arithmetica} \textbf{114} (2004), 215--273.
+\bibitem{wu2008} J. Wu, Chen's double sieve, Goldbach's conjecture and the twin prime problem, 2, \emph{Acta Arithmetica} \textbf{131} (2008), 367--387.
+\bibitem{li-liu} J. Li and J. Liu, Theorem \((1+1.9)\) on the Goldbach conjecture, preprint (2026), \href{https://arxiv.org/abs/2606.05224v2}{arXiv:2606.05224v2}.
+\bibitem{bfi} E. Bombieri, J. B. Friedlander and H. Iwaniec, Primes in arithmetic progressions to large moduli, \emph{Acta Mathematica} \textbf{156} (1986), 203--251. \bibdoi{10.1007/BF02399204}.
+\bibitem{maynard2} J. Maynard, Primes in arithmetic progressions to large moduli II: Well-factorable estimates, \emph{Memoirs of the American Mathematical Society} \textbf{306} (2025), no.~1543. \bibdoi{10.1090/memo/1543}.
+\bibitem{lichtman} J. D. Lichtman, Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier, with an appendix by J. D. Lichtman and S. Drappeau, preprint (2023), \href{https://arxiv.org/abs/2309.08522v1}{arXiv:2309.08522v1}.
+\bibitem{iwaniec} H. Iwaniec, Rosser's sieve, \emph{Acta Arithmetica} \textbf{36} (1980), 171--202.
+\bibitem{friedlander-iwaniec} J. B. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, American Mathematical Society Colloquium Publications, vol.~57, American Mathematical Society, Providence, RI, 2010.
+\bibitem{kim} H. H. Kim, Functoriality for the exterior square of \(\mathrm{GL}_4\) and the symmetric fourth of \(\mathrm{GL}_2\), with Appendix~1 by D. Ramakrishnan and Appendix~2 by H. H. Kim and P. Sarnak, \emph{Journal of the American Mathematical Society} \textbf{16} (2003), 139--183. \bibdoi{10.1090/S0894-0347-02-00410-1}.
+\bibitem{bombieri} E. Bombieri, On the large sieve, \emph{Mathematika} \textbf{12} (1965), 201--225. \bibdoi{10.1112/S0025579300005313}.
+\bibitem{heathbrown} D. R. Heath-Brown, Prime numbers in short intervals and a generalized Vaughan identity, \emph{Canadian Journal of Mathematics} \textbf{34} (1982), 1365--1377. \bibdoi{10.4153/cjm-1982-095-9}.
+\bibitem{buchstab} A. A. Buchstab, Asymptotische Absch\"{a}tzung einer allgemeinen zahlentheoretischen Funktion, \emph{Matematicheskii Sbornik (New Series)} \textbf{2(44)} (1937), 1239--1246. \href{https://www.mathnet.ru/eng/sm5649}{Math-Net.Ru}.
+\bibitem{cube-slices} R. Ehrenborg, M. Readdy and E. Steingr\'{\i}msson, Mixed volumes and slices of the cube, \emph{Journal of Combinatorial Theory, Series A} \textbf{81} (1998), 121--126. \bibdoi{10.1006/jcta.1997.2832}.
+\bibitem{lean4} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction---CADE 28}, Lecture Notes in Computer Science, vol.~12699, Springer, Cham, 2021, 625--635. \bibdoi{10.1007/978-3-030-79876-5_37}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc. 9th ACM SIGPLAN Int. Conf. Certified Programs and Proofs (CPP 2020)}, ACM, New York, 2020, 367--381. \bibdoi{10.1145/3372885.3373824}.
+\bibitem{iwaniec-spectral} H. Iwaniec, \emph{Spectral Methods of Automorphic Forms}, 2nd ed., Graduate Studies in Mathematics, vol.~53, American Mathematical Society, Providence, RI, 2002. \bibdoi{10.1090/gsm/053}.
+\bibitem{deligne} P. Deligne, La conjecture de Weil. I, \emph{Publications Mathématiques de l'IHÉS} \textbf{43} (1974), 273--307. \bibdoi{10.1007/BF02684373}.
+\bibitem{abl} E. Assing, V. Blomer and J. Li, Uniform Titchmarsh divisor problems, \emph{Advances in Mathematics} \textbf{393} (2021), 108076. \bibdoi{10.1016/j.aim.2021.108076}.
+\bibitem{dlmf} F. W. J. Olver et al. (eds.), \emph{NIST Digital Library of Mathematical Functions}, National Institute of Standards and Technology, \href{https://dlmf.nist.gov/10.9.E4}{Eq.~10.9.4}.
+\end{thebibliography}
+\end{document}

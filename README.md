@@ -2,7 +2,7 @@
 
 Research materials for the preprint *The (1+1.745928) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight* by Jianzhao Wang and Taoyu Zhu. V8 is the current manuscript; [V7 is archived on Zenodo](https://doi.org/10.5281/zenodo.24705497).
 
-[English V8 PDF](paper/v8_1745928/Goldbach_1745928_V8_EN.pdf) · [English V8 TeX](paper/v8_1745928/Goldbach_1745928_V8_EN.tex) · [Numerical supplement](numerics/Goldbach_1745928_V7_EN_Numerical_Supplement.zip) (shared with V7)
+[English V8 PDF](paper/v8_1745928/Goldbach_1745928_V8_EN.pdf) · [English V8 TeX](paper/v8_1745928/Goldbach_1745928_V8_EN.tex) · [V8 numerical supplement](numerics/Goldbach_1745928_V8_EN_Numerical_Supplement.zip)
 
 > **Lean status.** The current library proves the reduction from three analytic estimates to the two quantitative bounds and the existence statement. The main theorems still take [RefinedAnalyticBounds](Goldbach1745928/RefinedBound.lean) as a hypothesis. A full unconditional Lean proof of the manuscript is open.
 
@@ -20,7 +20,7 @@ Each manuscript release has its own folder, so the change in the bound is visibl
 | V7 | 2026-12-01 | 1.98805 | 0.745928 | \(1/400000\) | [PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) · [TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) |
 | V8 (current) | 2026-12-02 | 1.98819 | 0.745928 | \(1/400000\) | [PDF](paper/v8_1745928/Goldbach_1745928_V8_EN.pdf) · [TeX](paper/v8_1745928/Goldbach_1745928_V8_EN.tex) |
 
-V7 lowered the factor exponent from \(0.74602\) to \(0.745928\) and the restricted count from \(3/5000\) to \(1/400000\). V8 raises the ordinary Chen count from \(1.98805\) to \(1.98819\) with the refined directed endpoints, keeping the same factor exponent and restricted count; it uses the same numerical supplement as V7. Earlier internal drafts (V1–V5) are not archived here.
+V7 lowered the factor exponent from \(0.74602\) to \(0.745928\) and the restricted count from \(3/5000\) to \(1/400000\). V8 raises the ordinary Chen count from \(1.98805\) to \(1.98819\) with the refined directed endpoints, keeping the same factor exponent and restricted count; its numerical supplement packages the same scripts and transcripts as V7. Earlier internal drafts (V1–V5) are not archived here.
 
 ## Tighter exponent from the V6 certificates
 

@@ -4,7 +4,7 @@ Research materials for the preprint *The (1+1.745928) Bound in Goldbach’s Prob
 
 [English V8 PDF](paper/v8_1745928/Goldbach_1745928_V8_EN.pdf) · [English V8 TeX](paper/v8_1745928/Goldbach_1745928_V8_EN.tex) · [Numerical supplement](numerics/Goldbach_1745928_V7_EN_Numerical_Supplement.zip) (shared with V7)
 
-> **Lean status.** The V7 library proves the reduction from three analytic estimates to the two quantitative bounds and the existence statement. The V7 theorems still take [RefinedAnalyticBounds](Goldbach1745928/RefinedBound.lean) as a hypothesis. A full unconditional Lean proof of the manuscript is open.
+> **Lean status.** The current library proves the reduction from three analytic estimates to the two quantitative bounds and the existence statement. The main theorems still take [RefinedAnalyticBounds](Goldbach1745928/RefinedBound.lean) as a hypothesis. A full unconditional Lean proof of the manuscript is open.
 
 ## Paper
 

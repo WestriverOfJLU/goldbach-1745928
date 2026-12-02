@@ -1,6 +1,6 @@
 # The (1+1.745928) Bound in Goldbach’s Problem
 
-Research materials for the preprint *The (1+1.745928) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight* by Jianzhao Wang and Taoyu Zhu. V8 is the current manuscript; [V7 is archived on Zenodo](https://doi.org/10.5281/zenodo.24705497).
+Research materials for the preprint *The (1+1.745928) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight* by Jianzhao Wang and Taoyu Zhu. V8 is the current manuscript and is [archived on Zenodo](https://doi.org/10.5281/zenodo.24737727).
 
 [English V8 PDF](paper/v8_1745928/Goldbach_1745928_V8_EN.pdf) · [English V8 TeX](paper/v8_1745928/Goldbach_1745928_V8_EN.tex) · [V8 numerical supplement](numerics/Goldbach_1745928_V8_EN_Numerical_Supplement.zip)
 
@@ -84,6 +84,6 @@ The historical V6 library remains available under `Goldbach174602/` and can be b
 
 ## Cite and reuse
 
-Cite [10.5281/zenodo.24705497](https://doi.org/10.5281/zenodo.24705497) for the archived V7 release and its numerical supplement. The [V6 DOI](https://doi.org/10.5281/zenodo.24676275) identifies the previous manuscript. V8 is the current manuscript in this repository and does not yet have a separate DOI.
+Cite [10.5281/zenodo.24737727](https://doi.org/10.5281/zenodo.24737727) for the V8 manuscript and its numerical supplement. The [V7 DOI](https://doi.org/10.5281/zenodo.24705497) and [V6 DOI](https://doi.org/10.5281/zenodo.24676275) identify the previous releases.
 
 The Lean sources and repository documentation are released under [Apache-2.0](LICENSE). The manuscript files in `paper/` and numerical materials in `numerics/` are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The pinned upstream dependencies retain their own licenses.

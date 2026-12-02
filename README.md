@@ -1,25 +1,26 @@
 # The (1+1.745928) Bound in Goldbach’s Problem
 
-Research materials for Jianzhao Wang’s preprint *The (1+1.745928) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight*. [V7 is archived on Zenodo](https://doi.org/10.5281/zenodo.24705497) and updates the exponent using the original directed numerical certificates.
+Research materials for the preprint *The (1+1.745928) Bound in Goldbach’s Problem via a Quadratic Refinement of Chen’s Weight* by Jianzhao Wang and Taoyu Zhu. V8 is the current manuscript; [V7 is archived on Zenodo](https://doi.org/10.5281/zenodo.24705497).
 
-[English V7 PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) · [English V7 TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) · [V7 numerical supplement](numerics/Goldbach_1745928_V7_EN_Numerical_Supplement.zip)
+[English V8 PDF](paper/v8_1745928/Goldbach_1745928_V8_EN.pdf) · [English V8 TeX](paper/v8_1745928/Goldbach_1745928_V8_EN.tex) · [Numerical supplement](numerics/Goldbach_1745928_V7_EN_Numerical_Supplement.zip) (shared with V7)
 
 > **Lean status.** The V7 library proves the reduction from three analytic estimates to the two quantitative bounds and the existence statement. The V7 theorems still take [RefinedAnalyticBounds](Goldbach1745928/RefinedBound.lean) as a hypothesis. A full unconditional Lean proof of the manuscript is open.
 
 ## Paper
 
-The [English V6 PDF](paper/v6_174602/Goldbach_174602_V6_EN.pdf) and [TeX](paper/v6_174602/Goldbach_174602_V6_EN.tex) remain available. The [Chinese companion](paper/zh/Goldbach_174602_CN.pdf) is an earlier reader’s version, with its own [TeX source](paper/zh/Goldbach_174602_CN.tex). The TeX sources use XeLaTeX with Chinese fonts.
+The [V7 PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) and [TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) remain available, as do the [V6 PDF](paper/v6_174602/Goldbach_174602_V6_EN.pdf) and [TeX](paper/v6_174602/Goldbach_174602_V6_EN.tex). The [Chinese companion](paper/zh/Goldbach_174602_CN.pdf) is an earlier reader’s version, with its own [TeX source](paper/zh/Goldbach_174602_CN.tex). The TeX sources use XeLaTeX with Chinese fonts.
 
 ## Version history
 
 Each manuscript release has its own folder, so the change in the bound is visible in the repository tree.
 
-| Version | Date | Factor exponent \(b\) | Restricted count | Manuscript |
-| --- | --- | ---: | ---: | --- |
-| V6 | 2026-11-27 | 0.74602 | \(3/5000\) | [PDF](paper/v6_174602/Goldbach_174602_V6_EN.pdf) · [TeX](paper/v6_174602/Goldbach_174602_V6_EN.tex) |
-| V7 (current) | 2026-12-01 | 0.745928 | \(1/400000\) | [PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) · [TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) |
+| Version | Date | Chen count | Factor exponent \(b\) | Restricted count | Manuscript |
+| --- | --- | ---: | ---: | ---: | --- |
+| V6 | 2026-11-27 | 1.98805 | 0.74602 | \(3/5000\) | [PDF](paper/v6_174602/Goldbach_174602_V6_EN.pdf) · [TeX](paper/v6_174602/Goldbach_174602_V6_EN.tex) |
+| V7 | 2026-12-01 | 1.98805 | 0.745928 | \(1/400000\) | [PDF](paper/v7_1745928/Goldbach_1745928_V7_EN.pdf) · [TeX](paper/v7_1745928/Goldbach_1745928_V7_EN.tex) |
+| V8 (current) | 2026-12-02 | 1.98819 | 0.745928 | \(1/400000\) | [PDF](paper/v8_1745928/Goldbach_1745928_V8_EN.pdf) · [TeX](paper/v8_1745928/Goldbach_1745928_V8_EN.tex) |
 
-V7 lowers the factor exponent from \(0.74602\) to \(0.745928\) and the restricted count coefficient from \(3/5000\) to \(1/400000\), using the same directed numerical certificates. Earlier internal drafts (V1–V5) are not archived here.
+V7 lowered the factor exponent from \(0.74602\) to \(0.745928\) and the restricted count from \(3/5000\) to \(1/400000\). V8 raises the ordinary Chen count from \(1.98805\) to \(1.98819\) with the refined directed endpoints, keeping the same factor exponent and restricted count; it uses the same numerical supplement as V7. Earlier internal drafts (V1–V5) are not archived here.
 
 ## Tighter exponent from the V6 certificates
 
@@ -83,6 +84,6 @@ The historical V6 library remains available under `Goldbach174602/` and can be b
 
 ## Cite and reuse
 
-Cite [10.5281/zenodo.24705497](https://doi.org/10.5281/zenodo.24705497) for the English V7 and its numerical supplement. The [V6 DOI](https://doi.org/10.5281/zenodo.24676275) identifies the previous manuscript.
+Cite [10.5281/zenodo.24705497](https://doi.org/10.5281/zenodo.24705497) for the archived V7 release and its numerical supplement. The [V6 DOI](https://doi.org/10.5281/zenodo.24676275) identifies the previous manuscript. V8 is the current manuscript in this repository and does not yet have a separate DOI.
 
 The Lean sources and repository documentation are released under [Apache-2.0](LICENSE). The manuscript files in `paper/` and numerical materials in `numerics/` are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The pinned upstream dependencies retain their own licenses.
